@@ -87,6 +87,9 @@ footer{text-align:center; color:var(--muted); font-size:12px; padding:20px 0 32p
 <input type="text" id="tracking" placeholder="例：1234-5678-9012">
 </div>
 </div>
+<label for="eta">お届け目安 <span class="opt">（任意・空欄なら入れません）</span></label>
+<input type="text" id="eta" placeholder="例：発送から2〜3日ほど">
+<p class="hint">目安を営業日で書くときは、ご注文日を0日目とし、土日祝を除いて数えます（例：金曜日のご注文→翌営業日は月曜日）。</p>
 <label>文面のトーン</label>
 <div class="radio-group">
 <span class="radio-chip"><input type="radio" name="tone" id="tone-normal" value="normal" checked><label for="tone-normal">通常</label></span>
@@ -162,6 +165,7 @@ var shop = val("shop");
 var item = val("item") || "ご注文の商品";
 var carrier = document.getElementById("carrier").value;
 var tracking = val("tracking") || "（追跡番号）";
+var eta = val("eta");
 var tone = document.querySelector('input[name="tone"]:checked').value;
 
 var lines = [];
@@ -176,6 +180,7 @@ lines.push("");
 lines.push("■ 商品名：" + item);
 lines.push("■ 配送会社：" + carrier);
 lines.push("■ 追跡番号：" + tracking);
+if (eta) lines.push("■ お届け目安：" + eta);
 lines.push("");
 lines.push(carrierGuide[carrier]);
 lines.push("到着まで今しばらくお待ちいただけますと幸いです。");
@@ -193,6 +198,7 @@ lines.push("");
 lines.push("■ 商品名：" + item);
 lines.push("■ 配送会社：" + carrier);
 lines.push("■ 追跡番号：" + tracking);
+if (eta) lines.push("■ お届け目安：" + eta);
 lines.push("");
 lines.push(carrierGuide[carrier]);
 lines.push("到着まで今しばらくお待ちください。届きましたら内容のご確認をお願いします。");
