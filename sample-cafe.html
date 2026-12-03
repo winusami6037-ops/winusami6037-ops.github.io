@@ -78,6 +78,10 @@ header.scrolled .nav-cta:hover{background:var(--ink);color:#fff}
   animation:kenburns 24s ease-in-out infinite alternate;
   transform-origin:center;
 }
+.hero-bg video{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+}
 @keyframes kenburns{
   from{transform:scale(1) translateY(0)}
   to{transform:scale(1.12) translateY(-1.5%)}
@@ -351,7 +355,10 @@ footer .copy{margin-top:26px;font-size:11.5px;color:#8a755c;letter-spacing:.14em
 <!-- ===== HERO ===== -->
 <div class="hero" id="top">
   <div class="hero-bg">
-    <img src="https://images.pexels.com/photos/2067640/pexels-photo-2067640.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="湯気の立つエスプレッソマシンとカップ" fetchpriority="high">
+    <img src="https://images.pexels.com/photos/34939015/pexels-photo-34939015.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="湯気の立つコーヒーカップ" fetchpriority="high">
+    <video autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/photos/34939015/pexels-photo-34939015.jpeg?auto=compress&cs=tinysrgb&w=1920">
+      <source src="hero-cafe-web.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="hero-inner">
     <div class="hero-copy">
