@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Maru ｜ 名古屋・円頓寺商店街のカフェ</title>
+<meta name="description" content="名古屋・円頓寺商店街のカフェ「Cafe Maru」。白と木を基調とした明るい店内で、黒糖シロップのドレスプリンと数量限定のパン・オ・ショコラを。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --cream:#fbfaf6; --cream2:#f2ede3; --ink:#33302b; --ink-soft:#6b655c;
+  --brown:#6d5f4c; --accent:#8a7a5f; --accent-deep:#6d5c41;
+  --line:#e2d9c8; --white:#fffdf9; --shadow:0 20px 50px rgba(59,47,39,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:var(--cream);line-height:1.9;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.mincho{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+.en{font-family:"Cormorant Garamond",serif;letter-spacing:.28em;text-transform:uppercase}
+header{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,4vw,56px);transition:background .4s ease,box-shadow .4s ease,padding .4s ease;color:#fff}
+header.scrolled{background:rgba(250,246,239,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line);padding-top:12px;padding-bottom:12px}
+.logo{font-family:"Shippori Mincho",serif;font-size:22px;font-weight:700;letter-spacing:.14em;white-space:nowrap}
+.logo small{display:block;font-family:"Cormorant Garamond",serif;font-size:10px;letter-spacing:.34em;font-weight:500;opacity:.85}
+nav.main-nav{display:flex;gap:34px;font-size:13px;letter-spacing:.18em}
+nav.main-nav a{position:relative;padding:4px 0;white-space:nowrap}
+nav.main-nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .35s ease}
+nav.main-nav a:hover::after{width:100%}
+.nav-cta{border:1px solid currentColor;border-radius:999px;padding:8px 20px;font-size:13px;letter-spacing:.14em;transition:background .3s,color .3s;white-space:nowrap}
+header:not(.scrolled) .nav-cta:hover{background:#fff;color:var(--ink)}
+header.scrolled .nav-cta:hover{background:var(--ink);color:#fff}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kenburns 24s ease-in-out infinite alternate;transform-origin:center}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,12,.34) 0%,rgba(30,20,12,.05) 40%,rgba(30,20,12,.55) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding:0 clamp(20px,6vw,80px) clamp(56px,9vh,96px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px}
+.hero-copy .hero-loc{display:inline-block;margin-top:20px;font-size:12px;opacity:.92;border-top:1px solid rgba(255,255,255,.5);padding-top:12px}
+.hero-copy h1{font-family:"Shippori Mincho",serif;font-weight:700;font-size:clamp(44px,8vw,92px);line-height:1.22;letter-spacing:.08em;margin:14px 0 18px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero-copy p.lead{font-size:clamp(15px,1.6vw,18px);letter-spacing:.08em;max-width:34em;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.hero-chips{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.chip{display:flex;align-items:center;gap:10px;background:rgba(255,253,249,.14);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);padding:10px 18px;border-radius:999px;font-size:13.5px;letter-spacing:.1em;white-space:nowrap}
+.chip b{font-weight:700}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:#9fd08a;box-shadow:0 0 0 4px rgba(159,208,138,.25)}
+.scroll-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;font-size:10px;letter-spacing:.4em;opacity:.85;text-align:center}
+.scroll-hint::after{content:"";display:block;width:1px;height:44px;margin:8px auto 0;background:linear-gradient(#fff,transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+section{padding:clamp(72px,11vw,130px) clamp(20px,6vw,80px)}
+.wrap{max-width:1160px;margin:0 auto}
+.sec-head{margin-bottom:clamp(36px,5vw,60px)}
+.sec-head .h-en{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-size:13px;font-weight:600;margin-left:16px;vertical-align:middle;white-space:nowrap}
+.sec-head h2{font-family:"Shippori Mincho",serif;font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:.1em;margin-top:8px;line-height:1.5}
+.sec-head h2 .rule{display:inline-block;width:56px;height:1px;background:var(--accent);vertical-align:middle;margin-left:18px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+.concept-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.concept-photo{position:relative}
+.concept-photo .main-img{border-radius:6px;box-shadow:var(--shadow);aspect-ratio:4/4.6;object-fit:cover;width:100%}
+.concept-photo .sub-img{position:absolute;right:-26px;bottom:-38px;width:52%;border-radius:6px;border:8px solid var(--cream);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.concept-text p{color:var(--ink-soft);margin-bottom:1.4em;font-size:16.5px}
+.concept-text p.lead-p::first-letter{font-family:"Shippori Mincho",serif;font-size:2.6em;line-height:1;color:var(--accent-deep);float:left;padding:6px 10px 0 0}
+.concept-points{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.cpoint{flex:1;min-width:140px;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:16px 14px;text-align:center}
+.cpoint .num{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--accent);font-weight:600}
+.cpoint p{font-size:13px;color:var(--ink-soft);line-height:1.7;margin:4px 0 0}
+#menu{background:var(--cream2)}
+.menu-feature{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,30px);margin-bottom:clamp(44px,6vw,70px)}
+.mcard{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:0 12px 34px rgba(59,47,39,.09);transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1)}
+.mcard:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(59,47,39,.16)}
+.mcard .ph{overflow:hidden;aspect-ratio:4/3}
+.mcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.mcard:hover .ph img{transform:scale(1.07)}
+.mcard .body{padding:22px 22px 26px}
+.mcard .mrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.mcard .cat{font-family:"Cormorant Garamond",serif;letter-spacing:.24em;font-size:10.5px;color:var(--accent-deep);text-transform:uppercase;font-weight:600;border:1px solid var(--accent);border-radius:999px;padding:3px 11px;white-space:nowrap;margin-top:7px}
+.mcard h3{font-family:"Shippori Mincho",serif;font-size:20px;letter-spacing:.06em;line-height:1.6}
+.mcard p{font-size:14px;color:var(--ink-soft);line-height:1.8}
+.mcard .price{font-family:"Shippori Mincho",serif;font-size:19px;color:var(--accent-deep);margin-top:12px}
+.mcard .price small{font-size:12px;color:var(--ink-soft)}
+.menu-lists{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,54px)}
+.mlist h3{font-family:"Shippori Mincho",serif;font-size:20px;letter-spacing:.14em;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
+.mlist h3 .en{font-size:11px;color:var(--accent)}
+.mlist li{list-style:none;padding:13px 2px;border-bottom:1px dotted var(--line)}
+.mlist .row{display:flex;align-items:baseline;gap:10px}
+.mlist .name{font-size:15.5px;font-weight:500;letter-spacing:.04em}
+.mlist .dots{flex:1;border-bottom:1px dotted #cbb894}
+.mlist .yen{font-family:"Shippori Mincho",serif;font-size:16px;white-space:nowrap}
+.mlist .desc{font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin-top:2px}
+.menu-note{margin-top:36px;font-size:13px;color:var(--ink-soft);text-align:center;letter-spacing:.06em}
+.banner{position:relative;height:58vh;min-height:400px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.banner-bg{position:absolute;inset:-14% 0}
+.banner-bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%;will-change:transform}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,12,.38),rgba(30,20,12,.18) 45%,rgba(30,20,12,.42))}
+.banner-copy{position:relative;z-index:2;padding:0 20px}
+.banner-copy p{font-family:"Shippori Mincho",serif;font-size:clamp(27px,4.6vw,46px);font-weight:600;letter-spacing:.14em;line-height:1.7;text-shadow:0 4px 34px rgba(0,0,0,.5)}
+.banner-copy span{display:inline-block;margin-top:20px;font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.42em;text-transform:uppercase;opacity:.92;border-top:1px solid rgba(255,255,255,.55);padding-top:14px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px;grid-auto-flow:dense}
+.gitem{overflow:hidden;border-radius:6px;position:relative}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s ease}
+.gitem:hover img{transform:scale(1.08)}
+.gitem.tall{grid-row:span 2}
+.gitem.wide{grid-column:span 2}
+.gitem .cap{position:absolute;inset:auto 0 0 0;padding:26px 16px 12px;color:#fff;font-size:12.5px;letter-spacing:.14em;background:linear-gradient(transparent,rgba(30,20,12,.55));opacity:0;transition:opacity .4s}
+.gitem:hover .cap{opacity:1}
+#news{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.insta-strip .strip-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.insta-strip .strip-head .en{font-size:12px;color:var(--accent);font-weight:600}
+.insta-strip .strip-head span{font-size:13.5px;color:var(--ink-soft);letter-spacing:.08em}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.strip a{border-radius:6px;overflow:hidden;aspect-ratio:1;display:block;position:relative}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+.strip a:hover img{transform:scale(1.07)}
+.access-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.access-photo{border-radius:6px;overflow:hidden;box-shadow:var(--shadow)}
+.access-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.info-table{width:100%;border-collapse:collapse}
+.info-table th,.info-table td{text-align:left;padding:16px 6px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.info-table th{width:32%;font-family:"Shippori Mincho",serif;letter-spacing:.14em;font-weight:600;color:var(--brown);white-space:nowrap}
+.info-table td{color:var(--ink-soft)}
+.info-table td b{color:var(--ink);font-weight:700}
+.cta-box{margin-top:clamp(52px,7vw,80px);background:linear-gradient(135deg,#4a4238,#6b5d49);color:#fdf8ef;border-radius:10px;padding:clamp(36px,5vw,58px);text-align:center;position:relative;overflow:hidden}
+.cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 0%,rgba(255,220,170,.18),transparent 60%),radial-gradient(600px 300px at 85% 100%,rgba(255,220,170,.12),transparent 60%)}
+.cta-box h3{font-family:"Shippori Mincho",serif;font-size:clamp(24px,3.4vw,34px);letter-spacing:.1em;position:relative}
+.cta-box p{position:relative;color:#e9dcc6;font-size:15px;margin:14px auto 28px;max-width:36em}
+.cta-btns{position:relative;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:16px 34px;font-size:15px;letter-spacing:.12em;font-weight:700;transition:transform .3s,box-shadow .3s,background .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-tel{background:#fdf8ef;color:#4a3826;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.btn-line{background:transparent;color:#fdf8ef;border:1.5px solid rgba(253,248,239,.7)}
+.btn-line:hover{background:rgba(253,248,239,.12)}
+footer{background:#2e241b;color:#cbb99f;padding:56px clamp(20px,6vw,80px) 110px;text-align:center}
+footer .flogo{font-family:"Shippori Mincho",serif;font-size:24px;color:#f3e9d7;letter-spacing:.16em}
+footer .flogo small{display:block;font-family:"Cormorant Garamond",serif;font-size:10px;letter-spacing:.36em;margin-top:4px;color:#a68f6e}
+footer nav{display:flex;gap:28px;justify-content:center;margin:26px 0;font-size:13px;letter-spacing:.16em;flex-wrap:wrap}
+footer nav a:hover{color:#fff}
+footer .finfo{font-size:13px;line-height:2;color:#a68f6e}
+footer .sample-note{margin:34px auto 0;max-width:640px;border:1px solid rgba(203,185,159,.35);border-radius:6px;padding:14px 20px;font-size:12.5px;color:#cbb99f;letter-spacing:.05em}
+footer .copy{margin-top:26px;font-size:11.5px;color:#8a755c;letter-spacing:.14em}
+.mobile-bar{position:fixed;inset:auto 0 0 0;z-index:99;display:none;background:rgba(255,253,249,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.mobile-bar a{flex:1;text-align:center;padding:13px 0;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.1em;white-space:nowrap}
+.mobile-bar .b1{background:var(--ink);color:#fff}
+.mobile-bar .b2{border:1.5px solid var(--ink);color:var(--ink)}
+@media (max-width:900px){
+  .concept-grid,.access-grid{grid-template-columns:1fr}
+  .concept-photo{margin-bottom:26px}
+  .concept-photo .sub-img{right:0}
+  .menu-feature{grid-template-columns:1fr}
+  .menu-lists{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  nav.main-nav{display:none}
+  .hero-inner{padding-bottom:86px}
+  .hero-chips{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+  .mobile-bar{display:flex}
+  footer{padding-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-bg img{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+</style>
+</head>
+<body>
+
+<header id="header">
+  <a class="logo" href="#top">Cafe Maru<small>CAFE MARU — ENDOJI</small></a>
+  <nav class="main-nav">
+    <a href="#concept">コンセプト</a>
+    <a href="#menu">メニュー</a>
+    <a href="#gallery">ギャラリー</a>
+    <a href="#access">アクセス</a>
+  </nav>
+  <a class="nav-cta" href="#access">店舗情報</a>
+</header>
+
+<!-- ===== HERO ===== -->
+<div class="hero" id="top">
+  <div class="hero-bg">
+    <img src="https://images.pexels.com/videos/6683734/pexels-photo-6683734.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="ラテアートのカフェラテ" fetchpriority="high">
+    <video autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/videos/6683734/pexels-photo-6683734.jpeg?auto=compress&cs=tinysrgb&w=1920">
+      <source src="https://videos.pexels.com/video-files/6683734/6683734-hd_1920_1080_25fps.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Cafe<br>Maru</h1>
+      <p class="lead">白と木の、明るい店内。<br>黒糖シロップのドレスプリンと、数量限定のパン・オ・ショコラ。</p>
+      <span class="en hero-loc">Nagoya, Nishi-ku, Endoji Shopping Street</span>
+    </div>
+    <div class="hero-chips">
+      <div class="chip"><span class="dot"></span>営業時間 <b>日〜木 11:00 – 19:00</b></div>
+      <div class="chip">金・土 <b>11:00 – 24:00</b></div>
+      <div class="chip">Google <b>★4.2（209件）</b></div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</div>
+
+<!-- ===== CONCEPT ===== -->
+<section id="concept">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>円頓寺商店街の、ほっとする一角<span class="h-en">Concept</span><span class="rule"></span></h2>
+    </div>
+    <div class="concept-grid">
+      <div class="concept-photo reveal">
+        <img class="main-img" src="https://images.pexels.com/photos/34104248/pexels-photo-34104248/free-photo-of-cozy-indoor-cafe-with-wooden-interior-decor.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="木の温もりを感じる明るいカフェの店内" loading="lazy">
+        <img class="sub-img" src="https://images.pexels.com/photos/40461732/pexels-photo-40461732/free-photo-of-cozy-cafe-interior-with-wooden-furniture.jpeg?auto=compress&cs=tinysrgb&w=800" alt="木の家具が並ぶ落ち着いたカフェの席" loading="lazy">
+      </div>
+      <div class="concept-text reveal d1">
+        <p class="lead-p">「Cafe Maru」は、円頓寺商店街にあるカフェ。白と木を基調とした明るい店内で、ゆったりとした時間を過ごせます。</p>
+        <p>看板メニューは、黒糖シロップをかけるドレスプリン。数量限定のパン・オ・ショコラや、シューアラクレーム、パンナコッタ、小倉トースト、抹茶プリンも並びます。</p>
+        <p>金曜日と土曜日は夜カフェ（19:00〜23:00）も営業。昼のカフェとは少し違う、夜の静かな時間も楽しめます。</p>
+        <div class="concept-points">
+          <div class="cpoint"><div class="num">01</div><p>白と木を基調とした<br>明るい店内</p></div>
+          <div class="cpoint"><div class="num">02</div><p>黒糖シロップの<br>ドレスプリン</p></div>
+          <div class="cpoint"><div class="num">03</div><p>金・土は夜カフェ<br>19:00〜23:00</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>本日のおすすめ<span class="h-en">Menu</span><span class="rule"></span></h2>
+    </div>
+
+    <div class="menu-feature">
+      <article class="mcard reveal">
+        <div class="ph"><img src="https://images.pexels.com/photos/15735980/pexels-photo-15735980/free-photo-of-caramel-custard-on-a-plate.jpeg?auto=compress&cs=tinysrgb&w=900" alt="カラメルソースのプリン" loading="lazy"></div>
+        <div class="body">
+          <div class="mrow"><h3>ドレスプリン</h3><span class="cat">Sweets</span></div>
+          <p>黒糖シロップをかけて味わう、なめらかなプリンです。</p>
+        </div>
+      </article>
+      <article class="mcard reveal d1">
+        <div class="ph"><img src="https://images.pexels.com/photos/17581159/pexels-photo-17581159/free-photo-of-sweet-croissants-with-filling-on-a-plate.jpeg?auto=compress&cs=tinysrgb&w=900" alt="フィリング入りのクロワッサン" loading="lazy"></div>
+        <div class="body">
+          <div class="mrow"><h3>パン・オ・ショコラ</h3><span class="cat">Bread</span></div>
+          <p>数量限定の焼き菓子。焼き上がりのタイミングはお早めに。</p>
+        </div>
+      </article>
+      <article class="mcard reveal d2">
+        <div class="ph"><img src="https://images.pexels.com/photos/3301907/pexels-photo-3301907.jpeg?auto=compress&cs=tinysrgb&w=900" alt="ベリーとミントのパンナコッタ" loading="lazy"></div>
+        <div class="body">
+          <div class="mrow"><h3>パンナコッタ</h3><span class="cat">Sweets</span></div>
+          <p>ベリーとミントを添えた、さっぱりとした口あたりのデザートです。</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="menu-lists">
+      <div class="mlist reveal">
+        <h3>スイーツ <span class="en">Sweets</span></h3>
+        <ul>
+          <li><div class="row"><span class="name">ドレスプリン</span><span class="dots"></span></div><p class="desc">黒糖シロップをかけて</p></li>
+          <li><div class="row"><span class="name">シューアラクレーム</span><span class="dots"></span></div><p class="desc">軽やかなシュー生地のデザート</p></li>
+          <li><div class="row"><span class="name">パンナコッタ</span><span class="dots"></span></div><p class="desc">なめらかな口あたりのデザート</p></li>
+          <li><div class="row"><span class="name">抹茶プリン</span><span class="dots"></span></div><p class="desc">抹茶の香るプリン</p></li>
+        </ul>
+      </div>
+      <div class="mlist reveal d1">
+        <h3>パン・軽食 <span class="en">Bread</span></h3>
+        <ul>
+          <li><div class="row"><span class="name">パン・オ・ショコラ</span><span class="dots"></span></div><p class="desc">数量限定の焼き菓子</p></li>
+          <li><div class="row"><span class="name">小倉トースト</span><span class="dots"></span></div><p class="desc">名古屋らしい甘さのトースト</p></li>
+        </ul>
+      </div>
+      <div class="mlist reveal d2">
+        <h3>夜カフェ <span class="en">Night Cafe</span></h3>
+        <ul>
+          <li><div class="row"><span class="name">カフェ</span></div><p class="desc">11:00〜18:00</p></li>
+          <li><div class="row"><span class="name">夜カフェ</span></div><p class="desc">19:00〜23:00（金・土のみ）</p></li>
+          <li><div class="row"><span class="name">定休日</span></div><p class="desc">不定休</p></li>
+        </ul>
+      </div>
+    </div>
+    <p class="menu-note">※ 価格は店頭でご確認ください。</p>
+  </div>
+</section>
+
+<!-- ===== BANNER ===== -->
+<div class="banner reveal">
+  <div class="banner-bg"><img id="bannerImg" src="https://images.pexels.com/photos/9060062/pexels-photo-9060062.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="キャラメルデザートとカプチーノ" loading="lazy"></div>
+  <div class="banner-copy">
+    <p>白と木の空間で、<br>甘いひとときを。</p>
+    <span>Cafe Maru</span>
+  </div>
+</div>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>ギャラリー<span class="h-en">Gallery</span><span class="rule"></span></h2>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gitem tall reveal"><img src="https://images.pexels.com/photos/34006322/pexels-photo-34006322/free-photo-of-cozy-indoor-cafe-corner-with-green-plants.jpeg?auto=compress&cs=tinysrgb&w=900" alt="緑のあるカフェのコーナー" loading="lazy"><figcaption class="cap">緑のある席</figcaption></figure>
+      <figure class="gitem reveal d1"><img src="https://images.pexels.com/photos/37122057/pexels-photo-37122057/free-photo-of-cozy-indoor-cafe-with-ambient-lighting.jpeg?auto=compress&cs=tinysrgb&w=900" alt="温かい灯りのカフェの店内" loading="lazy"><figcaption class="cap">温かい灯り</figcaption></figure>
+      <figure class="gitem reveal d2"><img src="https://images.pexels.com/photos/20825644/pexels-photo-20825644/free-photo-of-brown-chairs-standing-next-to-a-countertop-with-decorations-inside-the-fahriye-cafe.jpeg?auto=compress&cs=tinysrgb&w=900" alt="カウンターと椅子のある店内" loading="lazy"><figcaption class="cap">カウンターの席</figcaption></figure>
+      <figure class="gitem wide reveal"><img src="https://images.pexels.com/photos/32166402/pexels-photo-32166402/free-photo-of-stylish-cafe-interior-with-modern-lighting.jpeg?auto=compress&cs=tinysrgb&w=900" alt="モダンな照明のカフェの店内" loading="lazy"><figcaption class="cap">モダンな店内</figcaption></figure>
+      <figure class="gitem reveal d1"><img src="https://images.pexels.com/photos/34746696/pexels-photo-34746696/free-photo-of-cozy-art-filled-coffee-shop-interior.jpeg?auto=compress&cs=tinysrgb&w=900" alt="アートのあるコーヒーショップの店内" loading="lazy"><figcaption class="cap">アートのある店内</figcaption></figure>
+      <figure class="gitem reveal d2"><img src="https://images.pexels.com/photos/31358983/pexels-photo-31358983/free-photo-of-cozy-indoor-cafe-with-green-decor-and-wooden-details.jpeg?auto=compress&cs=tinysrgb&w=900" alt="緑と木のカフェの店内" loading="lazy"><figcaption class="cap">緑と木の店内</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTAGRAM ===== -->
+<section id="news">
+  <div class="wrap">
+    <div class="insta-strip reveal">
+      <div class="strip-head">
+        <span class="en">Instagram</span>
+        <span>@cafe_maru_endoji — 日々の様子を更新中</span>
+      </div>
+      <div class="strip">
+        <a href="https://www.instagram.com/cafe_maru_endoji" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/27860686/pexels-photo-27860686/free-photo-of-coffee-cup.jpeg?auto=compress&cs=tinysrgb&w=700" alt="カプチーノ" loading="lazy"></a>
+        <a href="https://www.instagram.com/cafe_maru_endoji" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/39537967/pexels-photo-39537967/free-photo-of-artistic-latte-with-heart-foam-design.jpeg?auto=compress&cs=tinysrgb&w=700" alt="ハートのラテアート" loading="lazy"></a>
+        <a href="https://www.instagram.com/cafe_maru_endoji" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/2226091/pexels-photo-2226091.jpeg?auto=compress&cs=tinysrgb&w=700" alt="白いカップのラテ" loading="lazy"></a>
+        <a href="https://www.instagram.com/cafe_maru_endoji" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/765162/pexels-photo-765162.jpeg?auto=compress&cs=tinysrgb&w=700" alt="大理石のカウンターのコーヒー" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCESS ===== -->
+<section id="access">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>店舗情報・アクセス<span class="h-en">Access</span><span class="rule"></span></h2>
+    </div>
+    <div class="access-grid">
+      <div class="access-photo reveal">
+        <img src="https://images.pexels.com/photos/2079452/pexels-photo-2079452.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="本棚のある温かいカフェの店内" loading="lazy">
+      </div>
+      <div class="reveal d1">
+        <table class="info-table">
+          <tr><th>店名</th><td><b>Cafe Maru</b></td></tr>
+          <tr><th>住所</th><td>愛知県名古屋市西区那古野2-19-23<br>ZERO-NEXT 1F（円頓寺商店街）</td></tr>
+          <tr><th>営業時間</th><td><b>日〜木 11:00 – 19:00</b><br><b>金・土 11:00 – 24:00</b><br>カフェ 11:00 – 18:00／夜カフェ 19:00 – 23:00（金・土のみ）</td></tr>
+          <tr><th>定休日</th><td>不定休</td></tr>
+          <tr><th>Instagram</th><td>@cafe_maru_endoji</td></tr>
+          <tr><th>Google評価</th><td>★4.2（209件）</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta-box reveal">
+      <h3>Instagramで最新情報をチェック</h3>
+      <p>その日のスイーツや営業のお知らせは、Instagramで発信しています。お気軽にフォローしてお確かめください。</p>
+      <div class="cta-btns">
+        <a class="btn btn-tel" href="https://www.instagram.com/cafe_maru_endoji" target="_blank" rel="noopener">Instagramを見る</a>
+        <a class="btn btn-line" href="#menu">メニューを見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="flogo">Cafe Maru<small>CAFE MARU — ENDOJI</small></div>
+  <nav>
+    <a href="#concept">コンセプト</a>
+    <a href="#menu">メニュー</a>
+    <a href="#gallery">ギャラリー</a>
+    <a href="#access">アクセス</a>
+  </nav>
+  <p class="finfo">愛知県名古屋市西区那古野2-19-23 ZERO-NEXT 1F（円頓寺商店街）<br>営業時間 日〜木 11:00 – 19:00 ／ 金・土 11:00 – 24:00 ／ 定休日 不定休</p>
+  <div class="sample-note">このページはホームページ制作のデモサンプルです。Cafe Maruの公式サイトではありません。掲載写真はフリー素材（Pexels）を使用しています。</div>
+  <p class="copy">© 2026 CAFE MARU — ENDOJI — DEMO SAMPLE</p>
+</footer>
+
+<div class="mobile-bar">
+  <a class="b1" href="https://www.instagram.com/cafe_maru_endoji" target="_blank" rel="noopener">Instagramを見る</a>
+  <a class="b2" href="#menu">メニューを見る</a>
+</div>
+
+
+<script>
+(function(){
+  var header=document.getElementById('header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY>40); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  setTimeout(function(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top < window.innerHeight) el.classList.add('in');
+    });
+  },1600);
+  var heroImg=document.querySelector('.hero-bg img');
+  var banner=document.querySelector('.banner');
+  var bannerImg=document.getElementById('bannerImg');
+  var ticking=false;
+  var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion) window.addEventListener('scroll',function(){
+    if(!ticking){
+      requestAnimationFrame(function(){
+        var y=window.scrollY;
+        if(y < window.innerHeight && heroImg){
+          heroImg.style.translate='0 '+(y*0.18)+'px';
+        }
+        if(banner && bannerImg){
+          var r=banner.getBoundingClientRect();
+          if(r.top < window.innerHeight && r.bottom > 0){
+            var p=(r.top + r.height/2 - window.innerHeight/2) * -0.07;
+            bannerImg.style.translate='0 '+p.toFixed(1)+'px';
+          }
+        }
+        ticking=false;
+      });
+      ticking=true;
+    }
+  },{passive:true});
+})();
+</script>
+
+</body>
+</html>
