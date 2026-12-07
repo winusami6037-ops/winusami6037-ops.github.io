@@ -231,6 +231,10 @@ section{padding:clamp(72px,11vh,120px) 0}
 .menu-list .row .dots{flex:1}
 .menu-list .row .price{font-family:"Shippori Mincho",serif;color:var(--gold-soft);font-size:17px;font-weight:700;white-space:nowrap}
 .menu-list .row .price small{font-size:11px;color:rgba(246,239,227,.55);font-weight:400}
+.menu-group{margin-bottom:38px}
+.menu-group:last-of-type{margin-bottom:10px}
+.menu-group h3{font-family:"Shippori Mincho",serif;font-size:19px;font-weight:700;color:var(--gold-soft);letter-spacing:.14em;border-bottom:1px solid rgba(200,149,47,.35);padding-bottom:9px;margin-bottom:6px}
+.menu-group h3 small{font-size:12px;color:rgba(246,239,227,.55);letter-spacing:.05em;margin-left:10px;font-weight:400}
 .menu-note{margin-top:22px;font-size:12px;color:rgba(246,239,227,.5);letter-spacing:.04em}
 
 /* gallery */
@@ -381,7 +385,7 @@ footer .copy{margin-top:26px;font-size:11px;color:rgba(246,239,227,.4)}
     <div class="sec-head reveal">
       <span class="en">MENU</span>
       <h2>お品書き</h2>
-      <p>おばんざいは日替わりです。ここでは、よくご注文いただく定番の一品をご紹介します。</p>
+      <p>お店のお品書きです。おばんざいは日替わりで、その日の一品が並びます。</p>
     </div>
     <div class="menu-cards">
       <article class="menu-card reveal">
@@ -414,15 +418,80 @@ footer .copy{margin-top:26px;font-size:11px;color:rgba(246,239,227,.4)}
       <figure><img src="img-chiwa/menchi.jpg" alt="メンチカツ"><figcaption>メンチカツ</figcaption></figure>
       <figure><img src="img-chiwa/kobukuro.jpg" alt="こぶくろピリ辛煮"><figcaption>こぶくろピリ辛煮 ¥600</figcaption></figure>
     </div>
-    <div class="menu-list reveal">
-      <div class="row"><span class="name">名古屋コーチン はつのお刺身</span><span class="dots"></span><span class="price">¥1,200</span></div>
-      <div class="row"><span class="name">名古屋コーチン レバー刺し</span><span class="dots"></span><span class="price">¥1,200</span></div>
-      <div class="row"><span class="name">さわら西京焼き</span><span class="dots"></span><span class="price">¥600</span></div>
-      <div class="row"><span class="name">チューリップの唐揚げ</span><span class="dots"></span><span class="price">¥600</span></div>
-      <div class="row"><span class="name">こぶくろピリ辛煮</span><span class="dots"></span><span class="price">¥600</span></div>
-      <div class="row"><span class="name">台湾メンチカツ</span><span class="dots"></span><span class="price">¥350</span></div>
-      <div class="row"><span class="name">カレーライス</span><span class="dots"></span><span class="price">¥700</span></div>
-      <div class="row"><span class="name">鍋・コース</span><span class="dots"></span><span class="price"><small>事前予約制・</small>要相談</span></div>
+    <div class="menu-group reveal">
+      <h3>馬刺し</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">赤身</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      <div class="row"><span class="name">霜ふり中トロ</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      <div class="row"><span class="name">ふたえご</span><span class="dots"></span><span class="price">¥1,500</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>名古屋コーチン</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">はつのお刺身</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      <div class="row"><span class="name">レバー刺し</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      <div class="row"><span class="name">地どりのたたき</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>お刺身</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">盛り合わせ（1人前）</span><span class="dots"></span><span class="price">¥1,300</span></div>
+      <div class="row"><span class="name">たたきとろ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">生がきポンズ</span><span class="dots"></span><span class="price">¥600</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>とりあえず一品</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">梅くらげ</span><span class="dots"></span><span class="price">¥300</span></div>
+      <div class="row"><span class="name">くらげポンズ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">いかの塩から</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">いか明太子</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">ほたるいか沖漬け</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">ジーマーミ豆腐</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">まぐろとアボカドのわさびじょうゆ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">あん肝ポンズ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">セロリの浅漬け</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">えいひれ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">まぐろの山かけ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">白菜の漬け物</span><span class="dots"></span><span class="price">¥400</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>本日のおばんざい<small>日替わり</small></h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">豚角煮チャーハン</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">煮込みハンバーグ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">大根と豚バラ煮込み</span><span class="dots"></span><span class="price">¥500</span></div>
+      <div class="row"><span class="name">ちくぜん煮</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">塩肉じゃが</span><span class="dots"></span><span class="price">¥500</span></div>
+      <div class="row"><span class="name">たこときゅうりとわかめの酢の物</span><span class="dots"></span><span class="price">―</span></div>
+      <div class="row"><span class="name">アスパラ肉巻き</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">ベーコンとほうれん草と卵のサラダ</span><span class="dots"></span><span class="price">―</span></div>
+      <div class="row"><span class="name">タルタル焼き</span><span class="dots"></span><span class="price">¥700</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>一品料理</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">鶏おでん</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">若鶏のカレー南ばん</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">サイコロステーキ</span><span class="dots"></span><span class="price">¥800</span></div>
+      <div class="row"><span class="name">白身の中華あんかけ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">スンドゥブ（海鮮入り）</span><span class="dots"></span><span class="price">¥700</span></div>
+      <div class="row"><span class="name">鮭カマ焼き</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">大粒カキフライ（2ケ）</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">あさりの酒むし</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">いかリング揚げ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">鮭ハラス</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">海鮮フライタルタル</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">台湾ミンチ冷ややっこ</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">アスパラ肉巻きフライ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">山いもの磯辺揚げ</span><span class="dots"></span><span class="price">¥500</span></div>
+      <div class="row"><span class="name">いかとキャベツのバターしょうゆ炒め</span><span class="dots"></span><span class="price">¥600</span></div>
+      </div>
     </div>
     <p class="menu-note">※ おばんざいなど日替わりメニューの内容・価格は、仕入れ状況により変わります。最新のメニューは店頭とInstagramでご確認ください。</p>
   </div>
