@@ -8,6 +8,8 @@
 <meta property="og:title" content="EC自動化の無料ツール集｜発送通知・返信テンプレ・棚卸し・利益計算・発注タイミング">
 <meta property="og:description" content="EC運営の繰り返し作業を短くする無料ツール集。発送通知文ジェネレータ、問い合わせ返信テンプレ生成、棚卸しチェック、利益計算、発注タイミング計算の5ツールを、登録不要・無料でブラウザからそのまま使えます。自動化テンプレートや受託サービスへの入口もまとめています。">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <style>
 :root{
 --navy:#14304D;
@@ -208,19 +210,91 @@ section{margin-top:64px;}
 .rv{opacity:1;transform:none;}
 html{scroll-behavior:auto;}
 }
+/* ================= v3 upgrades ================= */
+:root{--fd:"Clash Display","General Sans","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;
+--fs:"General Sans","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;}
+/* --- Fontshare display type: Latin + numerals --- */
+.brand,.eyebrow,.sec-label,.live-pill{font-family:var(--fd);}
+.stat .num,.price,.tcard .no,.svc-row .p{font-family:var(--fd);letter-spacing:.01em;}
+h1,h2,.tcard h3,.pcard h3{font-family:var(--fd);font-weight:600;}
+/* --- scroll progress --- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+background:linear-gradient(90deg,var(--teal),var(--teal-bright),#5FD3F3);
+box-shadow:0 0 12px rgba(43,216,196,.7);}
+/* --- cinematic hero depth --- */
+.beam{position:absolute;top:-30%;height:170%;width:340px;pointer-events:none;
+background:linear-gradient(100deg,transparent,rgba(43,216,196,.10) 45%,rgba(95,211,243,.13) 55%,transparent);
+filter:blur(28px);transform:rotate(8deg);}
+.beam.be1{left:6%;animation:sway 13s ease-in-out infinite alternate;}
+.beam.be2{right:2%;width:220px;animation:sway 17s ease-in-out infinite alternate-reverse;}
+@keyframes sway{from{transform:rotate(6deg) translateX(0);}to{transform:rotate(11deg) translateX(46px);}}
+header::after{content:"";position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);
+width:min(880px,92%);height:190px;pointer-events:none;
+background:radial-gradient(50% 100% at 50% 100%,rgba(18,181,165,.20),transparent 70%);}
+.bg-word{position:absolute;z-index:0;top:-58px;right:-30px;pointer-events:none;user-select:none;
+font-family:var(--fd);font-weight:700;font-size:clamp(90px,15vw,168px);line-height:1;letter-spacing:.02em;
+color:transparent;-webkit-text-stroke:1px rgba(143,240,226,.13);
+animation:wordIn 1.6s var(--ease) .15s both;}
+@keyframes wordIn{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+/* --- hero entrance (staggered, on load) --- */
+.hero-copy .eyebrow,.hero-copy h1,.hero-copy .lead,.hero-copy .hero-cta{animation:riseIn .95s var(--ease) both;}
+.hero-copy .eyebrow{animation-delay:.10s;}
+.hero-copy h1{animation-delay:.22s;}
+.hero-copy .lead{animation-delay:.36s;}
+.hero-copy .hero-cta{animation-delay:.50s;}
+@keyframes riseIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+h1{font-size:clamp(36px,6.2vw,64px);line-height:1.32;}
+.scroll-hint{margin-top:46px;display:flex;align-items:center;gap:12px;color:var(--muted2);
+font-family:var(--fd);font-size:11px;letter-spacing:.34em;font-weight:600;}
+.scroll-hint::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,var(--teal),transparent);
+animation:hintSlide 2.4s ease-in-out infinite;}
+@keyframes hintSlide{0%,100%{transform:scaleX(.55);transform-origin:left;opacity:.5;}50%{transform:scaleX(1);opacity:1;}}
+/* --- CTA hierarchy (CTA Gallery style) --- */
+.btn{position:relative;overflow:hidden;}
+.btn.main::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;pointer-events:none;
+background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);
+transform:skewX(-18deg);transition:left.65s var(--ease);}
+.btn.main:hover::after{left:130%;}
+.btn.hero-main{padding:16px 36px;font-size:16.5px;box-shadow:0 18px 38px -10px rgba(18,181,165,.6);}
+.btn.hero-main:hover{transform:translateY(-3px) scale(1.02);}
+.btn.ghost{background:transparent;}
+.price{display:flex;align-items:baseline;gap:2px;}
+.price small{font-family:var(--fs);}
+.pcard{transition:transform.45s var(--ease),box-shadow.45s var(--ease),border-color.45s var(--ease);}
+.pcard:hover{border-color:rgba(18,181,165,.55);}
+.pcard .price{transition:transform.45s var(--ease);}
+.pcard:hover .price{transform:translateX(4px);}
+.pcard.featured{padding-top:48px;border-color:rgba(18,181,165,.5);
+background:linear-gradient(160deg,rgba(18,181,165,.14),rgba(255,255,255,.03) 60%);
+box-shadow:0 22px 50px -16px rgba(18,181,165,.35);}
+.badge-rec{position:absolute;top:16px;right:16px;font-family:var(--fd);font-size:10.5px;font-weight:700;
+letter-spacing:.14em;color:#042B26;background:linear-gradient(120deg,var(--teal-bright),var(--teal));
+padding:3px 11px;border-radius:999px;}
+/* --- reveal variants --- */
+.rv-l{opacity:0;transform:translateX(-34px);transition:opacity.85s var(--ease),transform.85s var(--ease);transition-delay:var(--d,0s);}
+.rv-r{opacity:0;transform:translateX(34px);transition:opacity.85s var(--ease),transform.85s var(--ease);transition-delay:var(--d,0s);}
+.rv-l.in,.rv-r.in{opacity:1;transform:none;}
+@media (max-width:900px){.bg-word{display:none;}}
+@media (prefers-reduced-motion:reduce){
+.hero-copy .eyebrow,.hero-copy h1,.hero-copy .lead,.hero-copy .hero-cta,.bg-word{animation:none!important;}
+.rv-l,.rv-r{opacity:1;transform:none;}
+}
 </style>
 </head>
 <body>
 <div class="bg-fx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div class="grid-fx"></div>
+<div class="progress" id="progress"></div>
 <div class="wrap">
 
 <header>
+<div class="beam be1"></div><div class="beam be2"></div>
 <div class="topbar">
 <div class="brand">ROI <span class="dot">｜</span> EC AUTOMATION</div>
 <span class="live-pill">無料ツール5本 公開中</span>
 </div>
 <div class="hero-stage">
+<div class="bg-word" aria-hidden="true">AUTOMATE</div>
 <div class="chip3d c1"><small>発送通知文</small>1件 5分 → 1分</div>
 <div class="chip3d c2"><small>利益計算</small>利益率がその場で出る</div>
 <div class="chip3d c3"><small>発注タイミング</small>判断は数字で</div>
@@ -229,15 +303,16 @@ html{scroll-behavior:auto;}
 <h1>EC運営の繰り返し作業を、<br>テンプレートと自動化で<span class="grad">短く</span>する。</h1>
 <p class="lead">在庫チェック、問い合わせ返信、売上集計、価格改定——毎日の手作業を「コピペで使えるテンプレート」と「小さな自動化」に置き換える実務情報を、noteで毎日公開しています。このページでは、実際に触れる無料サンプルと、販売中の商品・サービスをまとめています。</p>
 <div class="hero-cta">
-<a class="btn main" href="#tools">無料ツールを触ってみる <span class="arr">→</span></a>
-<a class="btn" href="#line">LINEで受け取る</a>
+<a class="btn main hero-main" href="#tools">無料ツールを触ってみる <span class="arr">→</span></a>
+<a class="btn ghost" href="#line">LINEで受け取る</a>
 </div>
+<div class="scroll-hint">SCROLL</div>
 </div>
 </div>
 <div class="stats">
-<div class="stat rv"><div class="num"><em>5</em>本</div><div class="cap">無料ツール（登録不要）</div></div>
-<div class="stat rv" style="--d:.08s"><div class="num">全<em>31</em>本</div><div class="cap">自動化テンプレート集</div></div>
-<div class="stat rv" style="--d:.16s"><div class="num"><em>¥980</em>〜</div><div class="cap">買ってそのまま使える実務キット</div></div>
+<div class="stat rv"><div class="num"><em data-count="5">5</em>本</div><div class="cap">無料ツール（登録不要）</div></div>
+<div class="stat rv" style="--d:.08s"><div class="num">全<em data-count="31">31</em>本</div><div class="cap">自動化テンプレート集</div></div>
+<div class="stat rv" style="--d:.16s"><div class="num"><em>¥<span data-count="980">980</span></em>〜</div><div class="cap">買ってそのまま使える実務キット</div></div>
 <div class="stat rv" style="--d:.24s"><div class="num"><em>毎日</em></div><div class="cap">noteで実務情報を公開</div></div>
 </div>
 </header>
@@ -323,7 +398,7 @@ html{scroll-behavior:auto;}
 </div>
 
 <div class="mini-row">
-<div class="tcard rv">
+<div class="tcard rv-l">
 <h3>在庫チェックシート（Webツール）</h3>
 <p>現在庫と発注点を入れるだけで、発注が必要な商品・発注目安数・在庫金額が自動で出ます。サンプル10商品入り。</p>
 <p class="benefit">「発注すべきか」をその場で判断できるので、毎朝の在庫確認で悩む時間がなくなります。</p>
@@ -332,7 +407,7 @@ html{scroll-behavior:auto;}
 <a class="btn" href="https://usamiwin.gumroad.com/l/wgjrcm">Excel版（無料）を入手</a>
 </div>
 </div>
-<div class="tcard rv" style="--d:.08s">
+<div class="tcard rv-r" style="--d:.08s">
 <h3>返信テンプレ組み立てデモ</h3>
 <p>「送料はいくらですか？」への返信を、パターンを選んで組み立てる体験デモです。完成文のコピーまでできます。</p>
 <p class="benefit">返信文を毎回ゼロから考えなくてよくなります。</p>
@@ -380,7 +455,8 @@ html{scroll-behavior:auto;}
 </div>
 </article>
 
-<article class="pcard rv">
+<article class="pcard featured rv">
+<span class="badge-rec">ALL 31 SET</span>
 <h3>EC自動化テンプレート集 全31本コンプリート版</h3>
 <div class="price">¥2,480</div>
 <p>前編9本・中編8本・後編14本の、全31本を1つにまとめた合本版です。</p>
@@ -481,10 +557,33 @@ roi｜EC自動化 — EC運営の自動化・業務効率化の実務情報を�
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
 es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
 },{threshold:.1,rootMargin:"0px 0px -6% 0px"}):null;
-document.querySelectorAll(".rv").forEach(function(el){
+document.querySelectorAll(".rv,.rv-l,.rv-r").forEach(function(el){
 if(io){io.observe(el);}else{el.classList.add("in");}
 });
-setTimeout(function(){document.querySelectorAll(".rv:not(.in)").forEach(function(el){el.classList.add("in");});},1600);
+setTimeout(function(){document.querySelectorAll(".rv:not(.in),.rv-l:not(.in),.rv-r:not(.in)").forEach(function(el){el.classList.add("in");});},1600);
+/* count-up numbers (Transitions.dev style pop-in) */
+var calmNow=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el){
+var target=parseInt(el.getAttribute("data-count"),10);
+if(isNaN(target))return;
+if(calmNow||!("requestAnimationFrame" in window)){el.textContent=target.toLocaleString("en-US");return;}
+var dur=950,t0=null;
+function step(ts){
+if(!t0)t0=ts;
+var p=Math.min((ts-t0)/dur,1);
+var eased=1-Math.pow(1-p,3);
+el.textContent=Math.round(target*eased).toLocaleString("en-US");
+if(p<1)requestAnimationFrame(step);
+}
+el.textContent="0";
+requestAnimationFrame(step);
+}
+var cio=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target);}});
+},{threshold:.4}):null;
+document.querySelectorAll("[data-count]").forEach(function(el){
+if(cio){cio.observe(el);}else{countUp(el);}
+});
 /* 3D tilt on tool cards (fine pointers only) */
 var fine=window.matchMedia("(pointer:fine)").matches;
 var calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -518,6 +617,8 @@ requestAnimationFrame(function(){
 var y=window.scrollY||0;
 if(b1)b1.style.marginTop=(y*.06)+"px";
 if(b2)b2.style.marginTop=(y*-.04)+"px";
+var bar=document.getElementById("progress");
+if(bar){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(y/max)*100:0)+"%";}
 tick=false;
 });
 },{passive:true});
