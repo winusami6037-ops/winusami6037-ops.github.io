@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>居酒屋 一（はじめ）｜名古屋市北区如意のアットホームな居酒屋</title>
+<meta name="description" content="名古屋市北区如意の居酒屋 一（はじめ）。新鮮なお刺身と牛たたき丼が人気のアットホームな居酒屋です。ご予約はお電話で。">
+<!--
+  v2（2026-12-09）：Httpster勉強ノートの適用ルール6項目で作り直し。
+  v1（demo-hajime.html）は残したまま。こちらは作り直し版ドラフト。
+  事実は v1 と同一。Google評価 ★4.1（クチコミ112件）は店舗情報に記載。
+  意図した省略：v1の「アルバイトも募集中です」1行と3点カード（新鮮なお魚／
+  牛たたき丼／団体さま歓迎）、料理タグ4つ、ヒーローのバッジ3つ。
+  ランチ情報は v1・v2ともになし。
+  変更点：見出しを画面幅いっぱいの「一」1文字だけに／朱色を面で使う／
+  写真は全てモノクロ調に統一／余白を約1.8倍に／崩しは「一」の傾き1か所だけ。
+-->
+<style>
+  :root{
+    --bg:#171310;
+    --bg2:#1e1712;
+    --ink:#f3ead9;
+    --ink-dim:#c9b998;
+    --red:#b5432e;      /* 朱色：この1色だけを面で使う */
+    --line:rgba(243,234,217,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+    line-height:2.1;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  /* 写真はすべて色調統一（ルール3）：モノクロ＋コントラスト */
+  .mono{filter:saturate(1.05) contrast(1.04) brightness(.97)}
+
+  /* ---------- hero：言うことは「一」だけ（ルール1） ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    padding:40px 24px;
+    text-align:center;
+  }
+  .hero .glyph{
+    /* 崩しはここ1か所だけ（ルール5）：わずかに傾けた「一」 */
+    font-size:clamp(200px,58vw,560px);
+    line-height:1;
+    letter-spacing:0;
+    transform:rotate(-3deg);
+    animation:rise 1.6s cubic-bezier(.22,.8,.3,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:rotate(-3deg) translateY(48px)}to{opacity:1;transform:rotate(-3deg) translateY(0)}}
+  .hero .name{
+    margin-top:8px;
+    font-size:clamp(15px,2.6vw,20px);
+    letter-spacing:.55em;text-indent:.55em;
+    animation:fadein 1.6s ease .35s both;
+  }
+  .hero .sub{
+    margin-top:22px;
+    font-size:clamp(14px,2vw,16px);
+    color:var(--ink-dim);letter-spacing:.14em;
+    animation:fadein 1.6s ease .55s both;
+  }
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .hero .scroll{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    font-size:11px;letter-spacing:.4em;color:var(--ink-dim);
+  }
+  .hero .scroll::after{
+    content:"";display:block;width:1px;height:44px;margin:10px auto 0;
+    background:var(--ink-dim);animation:drop 2.2s ease-in-out infinite;
+  }
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- photo band：全幅1枚、モノクロ ---------- */
+  .band{position:relative;height:72vh;min-height:420px;overflow:hidden}
+  .band img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:bandZoom 18s ease-out forwards}
+  @keyframes bandZoom{to{transform:scale(1)}}
+  .band::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(23,19,16,0) 55%,rgba(23,19,16,.55) 100%);
+  }
+  .band figcaption{
+    position:absolute;left:32px;bottom:26px;z-index:2;
+    font-size:12px;letter-spacing:.3em;color:var(--ink);
+    text-shadow:0 1px 10px rgba(0,0,0,.7);
+  }
+
+  /* ---------- 朱色の面（ルール2）：一言だけ ---------- */
+  .redband{
+    background:var(--red);
+    color:#f8efe2;
+    padding:170px 24px;
+    text-align:center;
+  }
+  .redband h2{
+    font-size:clamp(34px,8vw,84px);
+    font-weight:600;line-height:1.35;letter-spacing:.06em;
+  }
+  .redband p{
+    margin-top:34px;font-size:clamp(14px,2vw,17px);letter-spacing:.1em;
+    opacity:.92;
+  }
+
+  /* ---------- common：余白は従来の約1.8倍（ルール4） ---------- */
+  section{padding:170px 24px}
+  .wrap{max-width:980px;margin:0 auto}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  /* ---------- about：文章だけ、詰め込まない ---------- */
+  .about p{font-size:clamp(16px,2.4vw,19px);max-width:640px}
+  .about p + p{margin-top:28px}
+  .about .sign{
+    margin-top:56px;font-size:13px;letter-spacing:.32em;color:var(--ink-dim);
+  }
+
+  /* ---------- menu ---------- */
+  .menu-head{margin-bottom:90px}
+  .menu-head .en{font-size:11px;letter-spacing:.42em;color:var(--ink-dim);margin-bottom:18px}
+  .menu-head h2{font-size:clamp(30px,5vw,44px);letter-spacing:.08em;font-weight:600}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:88px 64px}
+  @media(max-width:760px){.menu-grid{grid-template-columns:1fr;gap:72px}}
+  .dish img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .dish h3{font-size:clamp(20px,3vw,24px);letter-spacing:.08em;margin-top:26px;font-weight:600}
+  .dish p{font-size:14px;color:var(--ink-dim);margin-top:10px;line-height:1.9}
+  .menu-note{margin-top:110px;text-align:center;color:var(--ink-dim);font-size:14px;letter-spacing:.06em}
+
+  /* ---------- info ---------- */
+  .info{background:var(--bg2)}
+  .info h2{font-size:clamp(26px,4vw,34px);letter-spacing:.1em;font-weight:600;margin-bottom:80px}
+  table.spec{width:100%;border-collapse:collapse;font-size:16px}
+  table.spec th,table.spec td{
+    padding:26px 4px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;
+  }
+  table.spec th{width:30%;color:var(--ink-dim);font-weight:400;letter-spacing:.2em;font-size:13px;padding-top:30px}
+  table.spec td span{color:var(--ink-dim);font-size:13px}
+  .map-link{
+    display:inline-block;margin-top:44px;font-size:14px;letter-spacing:.08em;
+    color:var(--ink-dim);text-decoration:none;border-bottom:1px solid var(--ink-dim);padding-bottom:2px;
+  }
+
+  /* ---------- cta：ボタンは小さく静かに（ルール4） ---------- */
+  .cta{text-align:center}
+  .cta .label{font-size:12px;letter-spacing:.4em;color:var(--ink-dim);margin-bottom:26px}
+  .cta a.tel{
+    font-size:clamp(28px,6vw,44px);letter-spacing:.1em;text-decoration:none;
+    border-bottom:2px solid var(--red);padding-bottom:6px;
+  }
+  .cta p{margin-top:30px;color:var(--ink-dim);font-size:14px}
+  .cta .ig{margin-top:56px;font-size:13px;letter-spacing:.14em;color:var(--ink-dim)}
+  .cta .ig a{text-decoration:none;border-bottom:1px solid var(--ink-dim);padding-bottom:2px}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:44px 24px;text-align:center;color:var(--ink-dim);font-size:12px;letter-spacing:.12em;line-height:2;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="glyph">一</div>
+  <div class="name">居酒屋 はじめ</div>
+  <p class="sub">北区・如意。刺身と牛たたき丼の店。</p>
+  <div class="scroll">SCROLL</div>
+</header>
+
+<figure class="band" id="band">
+  <img class="mono" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q_48ImUycD8Wyy3SlhelsEJVgWICGxQtLFRUqUYKzX9rPkeYLoW0Hyx7d-zabmr2zRnZ2jktRkYWnVvy6Jqnh6XP62w2h5t22Pwc4epNg0_eudhtKhJjqtGKiNZxg1aWTWhMHmeA=w1600-h1600-k-no" alt="日本酒と伊勢海老">
+  <figcaption>名古屋市北区如意</figcaption>
+</figure>
+
+<section class="redband" id="redband">
+  <div class="wrap reveal">
+    <h2>刺身と、牛たたき丼。</h2>
+    <p>どれを頼んでもクオリティが高いと、褒めていただける店です。</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap reveal">
+    <p>日ごろの慌ただしさを忘れて、ゆったり過ごせる店づくりにこだわった居酒屋です。お魚・お刺身・煮魚が特におすすめ。牛たたき丼も人気です。</p>
+    <p>和食から鍋料理まで、豊富なメニューをご用意しています。コースメニューもあるので、団体さまのご利用もお気軽にどうぞ。</p>
+    <div class="sign">居酒屋 一（はじめ）</div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <div class="en">MENU</div>
+      <h2>おすすめのお料理</h2>
+    </div>
+    <div class="menu-grid">
+      <article class="dish reveal">
+        <img class="mono" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tg_ahSPO8UqgeUhhU4FK1ZkVTXs9O56o9kx74HWHwzNqX8WNADJRJJ2esyCr-pI18EXpMl9lkfnnfypWfxNFF3lFk_Ke6KnlzlB7sUdRrxV75DdzqWTcnwakDyppuV6ynqvSbrJlIBxqMb=w1600-h1200-k-no" alt="お刺身の盛り合わせ">
+        <h3>お刺身の盛り合わせ</h3>
+        <p>その日の新鮮なお魚を盛り合わせで。魚の旨さをいちばん感じられる、当店の看板です。</p>
+      </article>
+      <article class="dish reveal">
+        <img class="mono" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9THUigswjOd8STMr3l31HVpE8RxSQR4ZHKIHFEuO7bQ729DF9sFaVY41u3zyh5pq7Dl66PCe3q8HOERx_6mk1v-AWLO58y-S-4gF45HhF3UiSDPpAJgaOUftAGVD9HlDB66I-ME=w1600-h1200-k-no" alt="刺身定食">
+        <h3>刺身定食</h3>
+        <p>お刺身にご飯・味噌汁・小鉢がついた満足定食。しっかり食べたい日にどうぞ。</p>
+      </article>
+      <article class="dish reveal">
+        <img class="mono" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q13JnFEMRgeOW5yhR2iAjdaYYPt3Ywd8nj7Ob9hmxpMAwSnqcaxtYCVTACBHdmvkKORUMdKB5kvIymiI7hZLeKgAbe-s8d1x908yuzTgLRuny_p8Ns3trXZlTwcxwC=w1600-h1200-k-no" alt="牛たたき丼">
+        <h3>牛たたき丼</h3>
+        <p>香ばしく仕上げた牛たたきを贅沢にのせた丼。卵黄をからめてどうぞ。当店名物の一品です。</p>
+      </article>
+      <article class="dish reveal">
+        <img class="mono" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TQp1-grWeggyFh7rwihLGEyulKs-FqjVTeWKdXBLimfFmeyJLswoMV4rdRDhd-2QqlOmwfdVY_RMAXEuWy7_URegTWmRk6Jzyqul3rzL0LI_vqOflOYyp8uwg6ANn6KhHZIPU=w1600-h900-k-no" alt="盛り合わせ・コース料理">
+        <h3>盛り合わせ・コース料理</h3>
+        <p>ローストビーフとお刺身の盛り合わせなど、人数に合わせたコースもご用意。ご宴会はお電話でご相談ください。</p>
+      </article>
+    </div>
+    <p class="menu-note reveal">このほか和食から鍋料理まで多数ご用意しています。仕入れにより内容が変わりますので、詳しくはお電話でお気軽にどうぞ。</p>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap reveal">
+    <h2>店舗情報</h2>
+    <table class="spec">
+      <tr><th>店舗名</th><td>居酒屋 一（はじめ）</td></tr>
+      <tr><th>住所</th><td>〒462-0007<br>愛知県名古屋市北区如意一丁目11 メゾンベル103</td></tr>
+      <tr><th>電話番号</th><td>090-4852-6668<br><span>ご予約はお電話で承ります</span></td></tr>
+      <tr><th>営業時間</th><td>17:00－22:30</td></tr>
+      <tr><th>定休日</th><td>水曜日</td></tr>
+      <tr><th>駐車場</th><td>専用駐車場あり</td></tr>
+      <tr><th>Google評価</th><td>★4.1（クチコミ112件）</td></tr>
+      <tr><th>Instagram</th><td>@izakaya_hajime_nyoi<br><span>日々のお知らせはInstagramで</span></td></tr>
+    </table>
+    <a class="map-link" href="https://www.google.com/maps/place/%E5%B1%85%E9%85%92%E5%B1%8B+%E4%B8%80/@35.2328134,136.9168055,17z" target="_blank" rel="noopener">Googleマップで場所を見る →</a>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap reveal">
+    <div class="label">ご予約・お問い合わせ</div>
+    <a class="tel" href="tel:09048526668">090-4852-6668</a>
+    <p>お席のご予約、コース・ご宴会のご相談は、お電話でお気軽にどうぞ。</p>
+    <div class="ig">Instagram → <a href="https://www.instagram.com/izakaya_hajime_nyoi" target="_blank" rel="noopener">@izakaya_hajime_nyoi</a></div>
+  </div>
+</section>
+
+<footer>
+  居酒屋 一（はじめ）<br>
+  〒462-0007 愛知県名古屋市北区如意一丁目11 メゾンベル103 ／ 090-4852-6668
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
