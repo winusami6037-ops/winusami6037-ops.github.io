@@ -206,7 +206,7 @@ section{padding:clamp(96px,15vh,160px) 0}
 .obanzai-tx p b{color:var(--paper);font-weight:700}
 
 /* ---------- yaki (串 sticky) ---------- */
-.yaki{height:290vh;position:relative;padding:0;background:var(--ink)}
+.yaki{height:250vh;position:relative;padding:0;background:var(--ink)}
 .yaki-stage{
   position:sticky;top:0;height:100svh;overflow:hidden;
   display:grid;grid-template-columns:1.05fr .95fr;
@@ -717,11 +717,11 @@ function updateYaki(){
     yGrilled.style.opacity = 1; yStep1.style.opacity = 0; yStep2.style.opacity = 1; yBar.style.width = '100%';
     return;
   }
-  const fade = clamp01((p - 0.12) / 0.68);
+  const fade = clamp01((p - 0.08) / 0.36);
   yGrilled.style.opacity = fade.toFixed(3);
   yGrilled.style.transform = 'scale(' + (1.06 - fade * 0.06).toFixed(4) + ')';
-  yStep1.style.opacity = clamp01(1 - (p - 0.3) / 0.25).toFixed(3);
-  yStep2.style.opacity = clamp01((p - 0.5) / 0.25).toFixed(3);
+  yStep1.style.opacity = clamp01(1 - (p - 0.16) / 0.2).toFixed(3);
+  yStep2.style.opacity = clamp01((p - 0.28) / 0.2).toFixed(3);
   yBar.style.width = (p * 100).toFixed(1) + '%';
 }
 
