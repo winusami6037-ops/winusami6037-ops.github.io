@@ -265,6 +265,10 @@ section{padding:clamp(96px,15vh,160px) 0}
 /* ---------- menu ---------- */
 .menu-sec{background:var(--ink2)}
 .menu-feat{border-top:1px solid var(--hair);margin-bottom:clamp(48px,8vh,72px)}
+.movie{margin:0 auto clamp(48px,8vh,72px)}
+.movie video{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--hair);background:#000}
+.movie-cap{margin-top:12px;text-align:center;color:var(--paper-dim);font-size:.85rem;letter-spacing:.08em}
+.movie-portrait{max-width:400px}
 .menu-feat .frow{
   display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,40px);align-items:baseline;
   padding:26px 4px;border-bottom:1px solid var(--hair);
@@ -511,6 +515,10 @@ footer .copy{margin-top:28px;font-size:11px;color:var(--paper-faint)}
       <h2>お品書き</h2>
       <p>お店のお品書きです。おばんざいは日替わりで、その日の一品が並びます。</p>
     </div>
+    <div class="movie movie-portrait reveal">
+      <video src="video-chiwa/menu.mp4" autoplay muted loop playsinline></video>
+      <p class="movie-cap">手書きのメニュー表から、その日の一品が飛び出します</p>
+    </div>
     <div class="menu-feat reveal">
       <div class="frow">
         <span class="f-name">その日のおばんざい</span>
@@ -633,6 +641,10 @@ footer .copy{margin-top:28px;font-size:11px;color:var(--paper-faint)}
         <p class="hours-note">※ 営業時間・定休日は変更になる場合があります。ご来店前に最新情報をご確認ください。</p>
         <a class="ig-btn" style="border-color:var(--gold-soft);color:var(--gold-soft);margin-top:22px" href="https://www.instagram.com/chiwa_0519/" target="_blank" rel="noopener">Instagram @chiwa_0519 を見る</a>
       </div>
+    </div>
+    <div class="movie reveal" style="margin-top:clamp(48px,8vh,72px);margin-bottom:0">
+      <video src="video-chiwa/access.mp4" autoplay muted loop playsinline></video>
+      <p class="movie-cap">名鉄味美駅からお店までの道のり</p>
     </div>
   </div>
 </section>
