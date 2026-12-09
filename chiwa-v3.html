@@ -63,35 +63,38 @@ nav.main-nav a:hover{color:var(--gold-soft)}
 @media(max-width:820px){nav.main-nav{display:none}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--ink)}
+.hero{display:flex;flex-direction:column;min-height:100svh;background:var(--ink)}
+.hero-ph{position:relative;flex:0 0 64svh;overflow:hidden;margin-top:92px}
 .hero-bg{position:absolute;inset:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .hero-bg::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(18,16,13,.42) 0%,rgba(18,16,13,.05) 34%,rgba(18,16,13,.12) 62%,rgba(18,16,13,.88) 100%),
-             linear-gradient(90deg,rgba(18,16,13,.55) 0%,rgba(18,16,13,0) 46%);
+  background:linear-gradient(180deg,rgba(18,16,13,.38) 0%,rgba(18,16,13,0) 32%,rgba(18,16,13,0) 74%,rgba(18,16,13,.42) 100%);
+}
+.hero-panel{
+  flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(26px,4.5vh,40px) clamp(20px,4.5vw,60px) clamp(26px,4vh,38px);
+  border-top:1px solid var(--hair);
 }
 .hero-name{
-  --hn:clamp(76px,17svh,158px);
+  --hn:clamp(72px,15.5svh,148px);
   position:absolute;inset:0;z-index:3;pointer-events:none;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:clamp(16px,2.2vw,34px);
+  padding-right:clamp(18px,5.5vw,84px);box-sizing:border-box;
   text-shadow:0 6px 44px rgba(0,0,0,.65);
   opacity:0;animation:heroIn 1.4s ease .25s forwards;
 }
 .hero-name .hn-main{
-  position:absolute;top:50%;right:clamp(18px,5.5vw,84px);transform:translateY(-50%);
   font-family:"Shippori Mincho",serif;font-weight:800;
   font-size:var(--hn);line-height:1.04;letter-spacing:.14em;
 }
 .hero-name .hn-sub{
-  position:absolute;top:50%;transform:translateY(-50%);
-  right:calc(clamp(18px,5.5vw,84px) + var(--hn) + clamp(16px,2.2vw,34px));
   font-family:"Shippori Mincho",serif;font-weight:600;
   font-size:clamp(15px,2.4svh,22px);letter-spacing:.62em;color:var(--gold-soft);
 }
 @keyframes heroIn{from{opacity:0}to{opacity:1}}
-.hero-copy{
-  position:absolute;z-index:3;left:clamp(20px,4.5vw,60px);bottom:clamp(88px,13svh,120px);max-width:600px;color:#fff;
-}
+.hero-copy{position:relative;z-index:3;max-width:640px;color:#fff}
 .hero-kicker{
   display:inline-flex;align-items:center;gap:12px;
   font-size:11.5px;letter-spacing:.36em;color:var(--gold-soft);font-weight:700;
@@ -101,7 +104,7 @@ nav.main-nav a:hover{color:var(--gold-soft)}
 .hero-copy h1{
   font-family:"Shippori Mincho",serif;font-weight:700;
   font-size:clamp(27px,4.4vw,46px);line-height:1.55;letter-spacing:.05em;
-  margin:16px 0 12px;text-shadow:0 4px 30px rgba(0,0,0,.55);
+  margin:16px 0 12px;
   opacity:0;animation:fadeUp 1s ease .8s forwards;
 }
 .hero-sub{
@@ -109,7 +112,7 @@ nav.main-nav a:hover{color:var(--gold-soft)}
   opacity:0;animation:fadeUp 1s ease 1.05s forwards;
 }
 .hero-meta{
-  position:absolute;z-index:3;left:clamp(20px,4.5vw,60px);bottom:34px;
+  position:relative;z-index:3;margin-top:24px;padding-top:18px;border-top:1px solid rgba(236,229,216,.16);
   display:flex;flex-wrap:wrap;gap:8px 26px;
   font-size:12.5px;letter-spacing:.1em;color:rgba(255,255,255,.82);
   opacity:0;animation:fadeUp 1s ease 1.3s forwards;
@@ -124,11 +127,10 @@ nav.main-nav a:hover{color:var(--gold-soft)}
 .scroll-hint::after{content:"";width:1px;height:54px;background:linear-gradient(180deg,var(--gold-soft),transparent);animation:drip 2.2s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(max-width:820px){
-  .hero-name{--hn:clamp(60px,14.5svh,110px)}
-  .hero-name .hn-main{right:14px}
-  .hero-name .hn-sub{right:calc(14px + var(--hn) + 14px)}
-  .hero-copy{bottom:204px}
-  .hero-meta{bottom:98px}
+  .hero-ph{flex-basis:54svh;margin-top:88px}
+  .hero-bg img{object-position:38% 40%}
+  .hero-name{--hn:clamp(54px,12.5svh,92px);padding-right:12px;gap:12px}
+  .hero-panel{padding-top:24px;padding-bottom:96px}
   .scroll-hint{display:none}
 }
 
@@ -374,13 +376,17 @@ footer .copy{margin-top:28px;font-size:11px;color:var(--paper-faint)}
 </header>
 
 <div class="hero" id="top">
-  <div class="hero-bg">
-    <img class="photo" src="img-chiwa/storefront.jpg" alt="小料理屋 千和の店舗外観。木の看板と黄色いのれん">
+  <div class="hero-ph">
+    <div class="hero-bg">
+      <img class="photo" src="img-chiwa/storefront.jpg" alt="小料理屋 千和の店舗外観。木の看板と黄色いのれん">
+    </div>
+    <div class="hero-name v-text" aria-label="小料理屋 千和">
+      <span class="hn-main">千和</span>
+      <span class="hn-sub">小料理屋</span>
+    </div>
+    <div class="scroll-hint">SCROLL</div>
   </div>
-  <div class="hero-name v-text" aria-label="小料理屋 千和">
-    <span class="hn-main">千和</span>
-    <span class="hn-sub">小料理屋</span>
-  </div>
+  <div class="hero-panel">
   <div class="hero-copy">
     <span class="hero-kicker">春日井・味美の小料理屋</span>
     <h1>旬のおばんざいと、<br>名古屋コーチンの小さな店。</h1>
@@ -391,7 +397,7 @@ footer .copy{margin-top:28px;font-size:11px;color:var(--paper-faint)}
     <span>名鉄味美駅から <b>徒歩3分</b></span>
     <span>お一人様 <b>¥4,000〜¥5,000</b> 目安</span>
   </div>
-  <div class="scroll-hint">SCROLL</div>
+  </div>
 </div>
 
 <section class="enter" id="enter">
@@ -571,9 +577,7 @@ footer .copy{margin-top:28px;font-size:11px;color:var(--paper-faint)}
       <div class="row"><span class="name">大根と豚バラ煮込み</span><span class="dots"></span><span class="price">¥500</span></div>
       <div class="row"><span class="name">ちくぜん煮</span><span class="dots"></span><span class="price">¥400</span></div>
       <div class="row"><span class="name">塩肉じゃが</span><span class="dots"></span><span class="price">¥500</span></div>
-      <div class="row"><span class="name">たこときゅうりとわかめの酢の物</span><span class="dots"></span><span class="price">―</span></div>
       <div class="row"><span class="name">アスパラ肉巻き</span><span class="dots"></span><span class="price">¥600</span></div>
-      <div class="row"><span class="name">ベーコンとほうれん草と卵のサラダ</span><span class="dots"></span><span class="price">―</span></div>
       <div class="row"><span class="name">タルタル焼き</span><span class="dots"></span><span class="price">¥700</span></div>
       </div>
     </div>
