@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小料理屋 千和｜春日井・味美のおばんざいと名古屋コーチン</title>
+<meta name="description" content="春日井市味美町の小料理屋「千和」。旬のおばんざい、お刺身盛り合わせ、名古屋コーチンの小料理を、こじんまりとしたアットホームな店内で。名鉄味美駅から徒歩3分。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12100d;
+  --ink2:#1a1712;
+  --ink3:#221e17;
+  --paper:#ece5d8;
+  --paper-dim:rgba(236,229,216,.64);
+  --paper-faint:rgba(236,229,216,.42);
+  --gold:#c8952f;
+  --gold-soft:#e3b959;
+  --hair:rgba(200,149,47,.32);
+  --shadow:0 30px 70px rgba(0,0,0,.5);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  color:var(--paper);
+  background:var(--ink);
+  line-height:1.95;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,figure,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.mincho{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+.v-text{writing-mode:vertical-rl}
+.photo{filter:saturate(1.05) contrast(1.05) brightness(.93)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.22,.8,.32,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.14s}.reveal.d2{transition-delay:.28s}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px clamp(20px,4vw,52px);
+  transition:background .45s ease,padding .45s ease,border-color .45s ease;
+  border-bottom:1px solid transparent;color:#fff;
+}
+header.scrolled{background:rgba(18,16,13,.9);backdrop-filter:blur(12px);padding-top:11px;padding-bottom:11px;border-bottom-color:var(--hair)}
+.logo{font-family:"Shippori Mincho",serif;font-size:23px;font-weight:800;letter-spacing:.32em;line-height:1.25}
+.logo small{display:block;font-size:9.5px;letter-spacing:.5em;font-weight:500;color:var(--gold-soft)}
+nav.main-nav{display:flex;gap:34px;font-size:12.5px;letter-spacing:.18em;color:var(--paper-dim)}
+nav.main-nav a{padding:4px 0;transition:color .3s}
+nav.main-nav a:hover{color:var(--gold-soft)}
+.nav-tel{font-family:"Shippori Mincho",serif;font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--gold-soft);white-space:nowrap}
+@media(max-width:820px){nav.main-nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(18,16,13,.42) 0%,rgba(18,16,13,.05) 34%,rgba(18,16,13,.12) 62%,rgba(18,16,13,.88) 100%),
+             linear-gradient(90deg,rgba(18,16,13,.55) 0%,rgba(18,16,13,0) 46%);
+}
+.hero-name{
+  --hn:clamp(76px,17svh,158px);
+  position:absolute;inset:0;z-index:3;pointer-events:none;color:#fff;
+  text-shadow:0 6px 44px rgba(0,0,0,.65);
+  opacity:0;animation:heroIn 1.4s ease .25s forwards;
+}
+.hero-name .hn-main{
+  position:absolute;top:50%;right:clamp(18px,5.5vw,84px);transform:translateY(-50%);
+  font-family:"Shippori Mincho",serif;font-weight:800;
+  font-size:var(--hn);line-height:1.04;letter-spacing:.14em;
+}
+.hero-name .hn-sub{
+  position:absolute;top:50%;transform:translateY(-50%);
+  right:calc(clamp(18px,5.5vw,84px) + var(--hn) + clamp(16px,2.2vw,34px));
+  font-family:"Shippori Mincho",serif;font-weight:600;
+  font-size:clamp(15px,2.4svh,22px);letter-spacing:.62em;color:var(--gold-soft);
+}
+@keyframes heroIn{from{opacity:0}to{opacity:1}}
+.hero-copy{
+  position:absolute;z-index:3;left:clamp(20px,4.5vw,60px);bottom:clamp(88px,13svh,120px);max-width:600px;color:#fff;
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:11.5px;letter-spacing:.36em;color:var(--gold-soft);font-weight:700;
+  opacity:0;animation:fadeUp 1s ease .55s forwards;
+}
+.hero-kicker::before{content:"";width:40px;height:1px;background:var(--gold-soft)}
+.hero-copy h1{
+  font-family:"Shippori Mincho",serif;font-weight:700;
+  font-size:clamp(27px,4.4vw,46px);line-height:1.55;letter-spacing:.05em;
+  margin:16px 0 12px;text-shadow:0 4px 30px rgba(0,0,0,.55);
+  opacity:0;animation:fadeUp 1s ease .8s forwards;
+}
+.hero-sub{
+  font-size:clamp(13.5px,1.6vw,15.5px);letter-spacing:.05em;color:rgba(255,255,255,.88);max-width:480px;
+  opacity:0;animation:fadeUp 1s ease 1.05s forwards;
+}
+.hero-meta{
+  position:absolute;z-index:3;left:clamp(20px,4.5vw,60px);bottom:34px;
+  display:flex;flex-wrap:wrap;gap:8px 26px;
+  font-size:12.5px;letter-spacing:.1em;color:rgba(255,255,255,.82);
+  opacity:0;animation:fadeUp 1s ease 1.3s forwards;
+}
+.hero-meta b{color:var(--gold-soft);font-weight:700}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.scroll-hint{
+  position:absolute;left:clamp(20px,4.5vw,60px);top:110px;z-index:3;
+  writing-mode:vertical-rl;font-size:10.5px;letter-spacing:.44em;color:rgba(255,255,255,.66);
+  display:flex;align-items:center;gap:12px;
+}
+.scroll-hint::after{content:"";width:1px;height:54px;background:linear-gradient(180deg,var(--gold-soft),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:820px){
+  .hero-name{--hn:clamp(60px,14.5svh,110px)}
+  .hero-name .hn-main{right:14px}
+  .hero-name .hn-sub{right:calc(14px + var(--hn) + 14px)}
+  .hero-copy{bottom:204px}
+  .hero-meta{bottom:98px}
+  .scroll-hint{display:none}
+}
+
+/* ---------- sections common ---------- */
+section{padding:clamp(96px,15vh,160px) 0}
+.sec-head{margin-bottom:clamp(44px,7vh,64px)}
+.sec-tag{
+  font-size:11px;letter-spacing:.5em;color:var(--gold-soft);font-weight:700;
+  display:flex;align-items:center;gap:14px;
+}
+.sec-tag::after{content:"";width:52px;height:1px;background:var(--hair)}
+.sec-head h2{
+  font-family:"Shippori Mincho",serif;font-weight:700;
+  font-size:clamp(30px,5.4vw,52px);letter-spacing:.06em;line-height:1.5;margin-top:18px;
+}
+.sec-head p{color:var(--paper-dim);margin-top:16px;max-width:660px}
+
+/* ---------- enter (入店) ---------- */
+.enter{padding-top:0}
+.enter-ph{position:relative;height:92svh;overflow:hidden}
+.enter-ph img.ph-zoom{width:100%;height:100%;object-fit:cover;object-position:50% 30%;will-change:transform;transform:scale(1.01)}
+.enter-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,13,.34) 0%,rgba(18,16,13,0) 30%,rgba(18,16,13,0) 62%,rgba(18,16,13,.66) 100%)}
+.enter-cap{
+  position:absolute;z-index:2;top:clamp(28px,6vh,64px);right:clamp(20px,4.5vw,60px);
+  font-family:"Shippori Mincho",serif;font-weight:700;color:#fff;
+  font-size:clamp(24px,3.6vw,38px);letter-spacing:.3em;
+  text-shadow:0 4px 30px rgba(0,0,0,.6);
+}
+/* Google評価カウントアップ（現行サイトの要素を踏襲） */
+.rate-badge{
+  position:absolute;z-index:2;left:clamp(20px,4.5vw,60px);bottom:clamp(26px,5vh,52px);
+  background:rgba(18,16,13,.8);backdrop-filter:blur(8px);
+  border:1px solid var(--hair);border-radius:4px;
+  padding:18px 28px 15px;color:#fff;box-shadow:var(--shadow);
+}
+.rate-badge .rb-num{font-family:"Shippori Mincho",serif;font-size:42px;font-weight:800;color:var(--gold-soft);line-height:1.1}
+.rate-badge .rb-num small{font-size:16px;color:rgba(255,255,255,.75);font-weight:500}
+.rate-badge .rb-label{font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.88);margin-top:2px}
+.rate-badge .rb-sub{font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.55)}
+.enter-body{padding-top:clamp(72px,11vh,120px)}
+.about-points{margin-top:34px;border-top:1px solid var(--hair)}
+.about-points li{
+  display:flex;gap:clamp(18px,3vw,34px);align-items:baseline;
+  padding:20px 4px;border-bottom:1px solid var(--hair);
+}
+.about-points li b{
+  font-family:"Shippori Mincho",serif;font-weight:700;letter-spacing:.1em;
+  color:var(--gold-soft);white-space:nowrap;font-size:17px;min-width:118px;
+}
+.about-points li span{color:var(--paper-dim)}
+.enter-body .lead{
+  font-family:"Shippori Mincho",serif;font-size:clamp(20px,2.8vw,26px);
+  font-weight:600;letter-spacing:.05em;line-height:1.8;max-width:760px;
+}
+.enter-body .txt{color:var(--paper-dim);margin-top:20px;max-width:700px}
+
+/* ---------- obanzai ---------- */
+.obanzai{background:var(--ink2)}
+.obanzai-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(30px,5vw,72px);align-items:center}
+@media(max-width:860px){.obanzai-grid{grid-template-columns:1fr}}
+.obanzai-ph{position:relative}
+.obanzai-ph img{width:100%;aspect-ratio:4/3.1;object-fit:cover;box-shadow:var(--shadow)}
+.obanzai-ph .v-cap{
+  position:absolute;top:-24px;left:-8px;
+  font-family:"Shippori Mincho",serif;font-weight:700;font-size:19px;letter-spacing:.34em;color:var(--gold-soft);
+  text-shadow:0 2px 18px rgba(0,0,0,.7);
+}
+.obanzai-tx h2{
+  font-family:"Shippori Mincho",serif;font-weight:700;
+  font-size:clamp(26px,3.8vw,40px);letter-spacing:.06em;line-height:1.6;
+}
+.obanzai-tx p{color:var(--paper-dim);margin-top:20px}
+.obanzai-tx p b{color:var(--paper);font-weight:700}
+
+/* ---------- yaki (串 sticky) ---------- */
+.yaki{height:290vh;position:relative;padding:0;background:var(--ink)}
+.yaki-stage{
+  position:sticky;top:0;height:100svh;overflow:hidden;
+  display:grid;grid-template-columns:1.05fr .95fr;
+}
+.yaki-photos{position:relative;overflow:hidden}
+.yaki-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.yaki-photos .y-grilled{opacity:0;will-change:opacity,transform}
+.yaki-photos::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,13,0) 55%,rgba(18,16,13,.55) 100%),linear-gradient(0deg,rgba(18,16,13,.4),rgba(18,16,13,0) 40%)}
+.yaki-copy{
+  position:relative;display:flex;flex-direction:column;justify-content:center;
+  padding:0 clamp(24px,4.5vw,64px);
+  background:radial-gradient(120% 90% at 80% 10%,var(--ink3) 0%,var(--ink) 60%);
+}
+.yaki-tag{font-size:11px;letter-spacing:.5em;color:var(--gold-soft);font-weight:700}
+.yaki-copy h2{
+  font-family:"Shippori Mincho",serif;font-weight:800;
+  font-size:clamp(40px,6.4vw,74px);letter-spacing:.06em;line-height:1.35;margin:20px 0 8px;
+}
+.yaki-steps{position:relative;margin-top:30px;min-height:132px}
+.y-step{position:absolute;inset:0 auto auto 0;max-width:420px;transition:opacity .18s linear}
+.y-step .st{
+  font-family:"Shippori Mincho",serif;font-weight:700;font-size:19px;letter-spacing:.16em;color:var(--gold-soft);
+}
+.y-step p{color:var(--paper-dim);margin-top:10px;font-size:15px}
+.y-step .price{font-family:"Shippori Mincho",serif;color:var(--gold-soft);font-weight:700}
+#yStep2{opacity:0}
+.y-bar{margin-top:26px;width:min(300px,70%);height:2px;background:rgba(236,229,216,.16)}
+.y-bar i{display:block;height:100%;width:0;background:var(--gold)}
+@media(max-width:860px){
+  .yaki-stage{grid-template-columns:1fr;grid-template-rows:52svh 48svh}
+  .yaki-photos::after{background:linear-gradient(0deg,rgba(18,16,13,.72),rgba(18,16,13,0) 46%)}
+  .yaki-copy{padding:10px 22px 0}
+  .yaki-copy h2{font-size:clamp(32px,9vw,44px);margin:12px 0 4px}
+  .yaki-steps{min-height:118px;margin-top:16px}
+}
+
+/* ---------- dishes ---------- */
+.dish{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,76px);align-items:center;
+  padding:clamp(40px,7vh,72px) 0;border-top:1px solid var(--hair);
+}
+.dish:first-of-type{border-top:none;padding-top:6px}
+.dish:nth-child(even) .dish-ph{order:2}
+@media(max-width:860px){.dish{grid-template-columns:1fr}.dish:nth-child(even) .dish-ph{order:0}}
+.dish-ph{overflow:hidden;box-shadow:var(--shadow)}
+.dish-ph img{width:100%;aspect-ratio:3/2.9;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,.8,.32,1)}
+.dish:hover .dish-ph img{transform:scale(1.05)}
+.dish-no{font-size:11px;letter-spacing:.44em;color:var(--gold-soft);font-weight:700}
+.dish-tx h3{
+  font-family:"Shippori Mincho",serif;font-weight:800;
+  font-size:clamp(34px,5.2vw,58px);letter-spacing:.08em;line-height:1.3;margin:14px 0 6px;
+}
+.dish-price{font-family:"Shippori Mincho",serif;font-size:clamp(20px,2.6vw,27px);font-weight:700;color:var(--gold-soft);letter-spacing:.08em}
+.dish-tx p.txt{color:var(--paper-dim);margin-top:14px;max-width:440px}
+
+/* ---------- menu ---------- */
+.menu-sec{background:var(--ink2)}
+.menu-feat{border-top:1px solid var(--hair);margin-bottom:clamp(48px,8vh,72px)}
+.menu-feat .frow{
+  display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,40px);align-items:baseline;
+  padding:26px 4px;border-bottom:1px solid var(--hair);
+}
+.menu-feat .f-name{font-family:"Shippori Mincho",serif;font-weight:700;font-size:clamp(22px,3.4vw,32px);letter-spacing:.06em;white-space:nowrap}
+.menu-feat .f-txt{color:var(--paper-dim);font-size:14.5px}
+.menu-feat .f-price{font-family:"Shippori Mincho",serif;font-weight:700;font-size:clamp(19px,2.6vw,25px);color:var(--gold-soft);white-space:nowrap}
+@media(max-width:860px){.menu-feat .frow{grid-template-columns:1fr auto}.menu-feat .f-txt{grid-column:1/-1;order:3}}
+.menu-group{margin-bottom:44px}
+.menu-group:last-of-type{margin-bottom:8px}
+.menu-group h3{
+  font-family:"Shippori Mincho",serif;font-size:20px;font-weight:700;color:var(--gold-soft);
+  letter-spacing:.18em;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--hair);
+}
+.menu-group h3 small{font-size:12px;color:var(--paper-faint);letter-spacing:.06em;margin-left:12px;font-weight:400}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+@media(max-width:860px){.menu-list{grid-template-columns:1fr}}
+.menu-list .row{display:flex;align-items:baseline;gap:14px;padding:12.5px 2px;border-bottom:1px solid rgba(236,229,216,.07)}
+.menu-list .row .name{font-family:"Shippori Mincho",serif;font-size:17px;letter-spacing:.05em}
+.menu-list .row .dots{flex:1;border-bottom:1px dotted rgba(200,149,47,.35);transform:translateY(-4px)}
+.menu-list .row .price{font-family:"Shippori Mincho",serif;color:var(--gold-soft);font-size:16.5px;font-weight:700;white-space:nowrap}
+.menu-note{margin-top:24px;font-size:12px;color:var(--paper-faint);letter-spacing:.04em}
+
+/* ---------- info ---------- */
+.hours-big{
+  font-family:"Shippori Mincho",serif;font-weight:600;
+  font-size:clamp(25px,4.4vw,40px);letter-spacing:.06em;line-height:1.75;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+  padding:clamp(26px,4vh,40px) 4px;margin-bottom:clamp(40px,6vh,56px);
+}
+.hours-big b{font-weight:800;color:var(--gold-soft);letter-spacing:.1em}
+.hours-big .closed{color:var(--paper-faint);font-size:.62em;letter-spacing:.14em}
+.info-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,72px)}
+@media(max-width:860px){.info-grid{grid-template-columns:1fr}}
+.info-list{display:grid;grid-template-columns:104px 1fr;row-gap:0}
+.info-list dt{
+  font-family:"Shippori Mincho",serif;font-weight:700;letter-spacing:.16em;color:var(--gold-soft);
+  padding:15px 0;border-bottom:1px solid rgba(236,229,216,.09);font-size:15px;
+}
+.info-list dd{padding:15px 0 15px 10px;border-bottom:1px solid rgba(236,229,216,.09)}
+.info-list dd small{color:var(--paper-dim)}
+.map-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+  font-size:14.5px;letter-spacing:.06em;color:var(--gold-soft);font-weight:700;
+  border-bottom:1px solid var(--gold);padding-bottom:3px;transition:opacity .3s;
+}
+.map-link:hover{opacity:.65}
+.hours-note{font-size:12.5px;color:var(--paper-faint);margin-top:16px}
+
+/* ---------- CTA (gold surface) ---------- */
+.cta-sec{background:var(--gold);color:var(--ink);padding:clamp(72px,11vh,110px) 0}
+.cta-sec .c-tag{font-size:11px;letter-spacing:.5em;font-weight:700;color:rgba(18,16,13,.66)}
+.cta-sec h2{
+  font-family:"Shippori Mincho",serif;font-weight:800;
+  font-size:clamp(30px,5vw,48px);letter-spacing:.07em;line-height:1.45;margin-top:16px;
+}
+.cta-sec p{color:rgba(18,16,13,.78);margin-top:14px;max-width:560px;font-weight:500}
+.tel-big{
+  display:inline-block;margin-top:26px;
+  font-family:"Shippori Mincho",serif;font-weight:800;
+  font-size:clamp(34px,6.4vw,56px);letter-spacing:.08em;line-height:1.2;color:var(--ink);
+  border-bottom:3px solid var(--ink);padding-bottom:4px;
+  transition:opacity .3s,transform .3s;
+}
+.tel-big:hover{opacity:.72;transform:translateY(-2px)}
+.ig-btn{
+  display:inline-flex;align-items:center;gap:10px;margin-top:28px;
+  border:1.5px solid var(--ink);border-radius:999px;padding:11px 26px;
+  font-size:13.5px;font-weight:700;letter-spacing:.1em;color:var(--ink);
+  transition:background .3s,color .3s;
+}
+.ig-btn:hover{background:var(--ink);color:var(--gold-soft)}
+
+/* ---------- footer ---------- */
+footer{background:#0c0a08;color:var(--paper-dim);padding:60px 0 44px;text-align:center}
+footer .f-logo{font-family:"Shippori Mincho",serif;font-size:27px;font-weight:800;letter-spacing:.34em;color:#fff}
+footer .f-logo small{display:block;font-size:10px;letter-spacing:.44em;color:var(--gold-soft);margin-top:7px;font-weight:500}
+footer p{font-size:12.5px;margin-top:18px;letter-spacing:.08em}
+footer .copy{margin-top:28px;font-size:11px;color:var(--paper-faint)}
+
+/* ---------- mobile call bar ---------- */
+.callbar{
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:90;display:none;
+  background:var(--gold);color:var(--ink);border-radius:999px;
+  padding:14px 20px;text-align:center;font-weight:700;letter-spacing:.12em;font-size:15px;
+  box-shadow:0 16px 38px rgba(0,0,0,.55);
+}
+@media(max-width:820px){.callbar{display:block}body{padding-bottom:78px}}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero-name,.hero-kicker,.hero-copy h1,.hero-sub,.hero-meta{animation:none;opacity:1}
+  .scroll-hint::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <a class="logo" href="#top">千和<small>小料理屋</small></a>
+  <nav class="main-nav">
+    <a href="#enter">千和について</a>
+    <a href="#yaki">串の仕込み</a>
+    <a href="#dishes">看板料理</a>
+    <a href="#menu">お品書き</a>
+    <a href="#info">営業時間・アクセス</a>
+  </nav>
+  <a class="nav-tel" href="tel:09018269848">090-1826-9848</a>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-bg">
+    <img class="photo" src="img-chiwa/storefront.jpg" alt="小料理屋 千和の店舗外観。木の看板と黄色いのれん">
+  </div>
+  <div class="hero-name v-text" aria-label="小料理屋 千和">
+    <span class="hn-main">千和</span>
+    <span class="hn-sub">小料理屋</span>
+  </div>
+  <div class="hero-copy">
+    <span class="hero-kicker">春日井・味美の小料理屋</span>
+    <h1>旬のおばんざいと、<br>名古屋コーチンの小さな店。</h1>
+    <p class="hero-sub">その日の仕入れで変わるおばんざいとお刺身を、明るい女将がテキパキと。常連さんに愛される、こじんまりとしたアットホームな一軒です。</p>
+  </div>
+  <div class="hero-meta">
+    <span>Google評価 <b>★4.6</b>（クチコミ21件）</span>
+    <span>名鉄味美駅から <b>徒歩3分</b></span>
+    <span>お一人様 <b>¥4,000〜¥5,000</b> 目安</span>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</div>
+
+<section class="enter" id="enter">
+  <div class="enter-ph">
+    <img class="photo ph-zoom" id="enterZoom" src="img-chiwa/storefront-day.jpg" alt="昼間の小料理屋 千和の店舗正面">
+    <p class="enter-cap v-text">のれんを、くぐる。</p>
+    <div class="rate-badge">
+      <div class="rb-num"><span data-count="4.6" data-decimals="1">0.0</span><small> / 5.0</small></div>
+      <p class="rb-label">Googleクチコミ評価</p>
+      <p class="rb-sub">クチコミ21件</p>
+    </div>
+  </div>
+  <div class="enter-body">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">ABOUT</span>
+        <h2>「何を食べても美味しい」、<br>そう言ってもらえる店に。</h2>
+      </div>
+      <p class="lead reveal">女将の手づくりおばんざいが、カウンターに並ぶ夕方。</p>
+      <p class="txt reveal">千和は、春日井市味美町にある小さな小料理屋です。メニューの中心は、その日のおばんざい。仕入れに合わせて内容が変わるので、来るたびに新しい一品に出会えます。</p>
+      <ul class="about-points reveal d1">
+        <li><b>おばんざい</b><span>その日のメニューはInstagramでもお知らせしています</span></li>
+        <li><b>名古屋コーチン</b><span>はつのお刺身、レバー刺しなど鮮度が自慢の一品</span></li>
+        <li><b>鍋・コース</b><span>鍋は事前予約制。ご宴会のご相談もお気軽に</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="obanzai">
+  <div class="wrap">
+    <div class="obanzai-grid">
+      <div class="obanzai-tx reveal">
+        <span class="sec-tag">OBANZAI</span>
+        <h2 style="margin-top:18px">煮物、焼き物、和え物。<br>その日の小鉢が並びます。</h2>
+        <p>お刺身盛り合わせや名古屋コーチンの刺身など、素材の鮮度にこだわった料理もご用意。料理の提供が早く、ふらっと一杯にも、しっかり食事にも使える店です。</p>
+        <p>女将の手づくり小鉢は、<b>少しずつ色々楽しめる盛り合わせ</b>が人気。その日の一品は、店頭とInstagramでお知らせしています。</p>
+      </div>
+      <div class="obanzai-ph reveal d1">
+        <img class="photo" src="img-chiwa/obanzai.jpg" alt="千和のおばんざい小鉢とドリンク">
+        <span class="v-cap v-text">その日のおばんざい</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="yaki" id="yaki">
+  <div class="yaki-stage">
+    <div class="yaki-photos">
+      <img class="photo" src="img-chiwa/skewers-raw.jpg" alt="千和の串もの。肉巻き串と鶏ハツの串">
+      <img class="photo y-grilled" id="yGrilled" src="img-chiwa/skewers-grilled.jpg" alt="焼きたての串焼き">
+    </div>
+    <div class="yaki-copy">
+      <span class="yaki-tag">KUSHI ― 串の仕込み</span>
+      <h2>火入れで、<br>変わる。</h2>
+      <div class="yaki-steps">
+        <div class="y-step" id="yStep1">
+          <span class="st">一 ― 仕込み</span>
+          <p>肉巻き串に鶏ハツの串。串ものは、その日の仕込みで顔ぶれが変わります。名古屋コーチンの<span class="price">はつのお刺身・レバー刺し（各¥1,200）</span>も、鮮度があってこそ出せる味です。</p>
+        </div>
+        <div class="y-step" id="yStep2">
+          <span class="st">二 ― 焼き上がり</span>
+          <p>注文を受けてから焼き上げる串焼き。つくねなど、その日の仕込みで変わります。お酒のお供にどうぞ。</p>
+        </div>
+      </div>
+      <div class="y-bar"><i id="yBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="dishes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">SIGNATURE</span>
+      <h2>看板料理</h2>
+      <p>おばんざいと並ぶ、千和の一品。写真はすべて、実際の料理です。</p>
+    </div>
+    <article class="dish reveal">
+      <div class="dish-ph"><img class="photo" src="img-chiwa/steak.jpg" alt="牛ステーキ"></div>
+      <div class="dish-tx">
+        <p class="dish-no">一品 ― 壱</p>
+        <h3>牛ステーキ</h3>
+        <p class="dish-price">サイコロステーキ　¥800</p>
+        <p class="txt">一品料理のサイコロステーキ。お酒の進む、しっかりした味わいです。</p>
+      </div>
+    </article>
+    <article class="dish reveal">
+      <div class="dish-ph"><img class="photo" src="img-chiwa/menchi.jpg" alt="メンチカツ"></div>
+      <div class="dish-tx">
+        <p class="dish-no">一品 ― 弐</p>
+        <h3>メンチカツ</h3>
+        <p class="txt">女将の手づくり。おばんざいと並ぶ、千和の一品です。</p>
+      </div>
+    </article>
+    <article class="dish reveal">
+      <div class="dish-ph"><img class="photo" src="img-chiwa/kobukuro.jpg" alt="こぶくろピリ辛煮"></div>
+      <div class="dish-tx">
+        <p class="dish-no">一品 ― 参</p>
+        <h3>こぶくろピリ辛煮</h3>
+        <p class="dish-price">¥600</p>
+        <p class="txt">ピリ辛の煮込みは、お酒のお供に。とりあえず一品にもどうぞ。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">MENU</span>
+      <h2>お品書き</h2>
+      <p>お店のお品書きです。おばんざいは日替わりで、その日の一品が並びます。</p>
+    </div>
+    <div class="menu-feat reveal">
+      <div class="frow">
+        <span class="f-name">その日のおばんざい</span>
+        <span class="f-txt">煮物、焼き物、和え物まで、女将の手づくり小鉢が並びます。少しずつ色々楽しめる盛り合わせが人気です。</span>
+        <span class="f-price">日替わり</span>
+      </div>
+      <div class="frow">
+        <span class="f-name">はつのお刺身・レバー刺し</span>
+        <span class="f-txt">地元の誇り、名古屋コーチン。鮮度があってこそ出せる味です。</span>
+        <span class="f-price">各 ¥1,200</span>
+      </div>
+      <div class="frow">
+        <span class="f-name">焼きたての串焼き</span>
+        <span class="f-txt">注文を受けてから焼き上げる串焼き。つくねなど、その日の仕込みで変わります。</span>
+        <span class="f-price">仕込み次第</span>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>馬刺し</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">赤身</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      <div class="row"><span class="name">霜ふり中トロ</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      <div class="row"><span class="name">ふたえご</span><span class="dots"></span><span class="price">¥1,500</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>名古屋コーチン</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">はつのお刺身</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      <div class="row"><span class="name">レバー刺し</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      <div class="row"><span class="name">地どりのたたき</span><span class="dots"></span><span class="price">¥1,200</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>お刺身</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">盛り合わせ（1人前）</span><span class="dots"></span><span class="price">¥1,300</span></div>
+      <div class="row"><span class="name">たたきとろ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">生がきポンズ</span><span class="dots"></span><span class="price">¥600</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>とりあえず一品</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">梅くらげ</span><span class="dots"></span><span class="price">¥300</span></div>
+      <div class="row"><span class="name">くらげポンズ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">いかの塩から</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">いか明太子</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">ほたるいか沖漬け</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">ジーマーミ豆腐</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">まぐろとアボカドのわさびじょうゆ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">あん肝ポンズ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">セロリの浅漬け</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">えいひれ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">まぐろの山かけ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">白菜の漬け物</span><span class="dots"></span><span class="price">¥400</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>本日のおばんざい<small>日替わり</small></h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">豚角煮チャーハン</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">煮込みハンバーグ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">大根と豚バラ煮込み</span><span class="dots"></span><span class="price">¥500</span></div>
+      <div class="row"><span class="name">ちくぜん煮</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">塩肉じゃが</span><span class="dots"></span><span class="price">¥500</span></div>
+      <div class="row"><span class="name">たこときゅうりとわかめの酢の物</span><span class="dots"></span><span class="price">―</span></div>
+      <div class="row"><span class="name">アスパラ肉巻き</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">ベーコンとほうれん草と卵のサラダ</span><span class="dots"></span><span class="price">―</span></div>
+      <div class="row"><span class="name">タルタル焼き</span><span class="dots"></span><span class="price">¥700</span></div>
+      </div>
+    </div>
+    <div class="menu-group reveal">
+      <h3>一品料理</h3>
+      <div class="menu-list">
+      <div class="row"><span class="name">鶏おでん</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">若鶏のカレー南ばん</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">サイコロステーキ</span><span class="dots"></span><span class="price">¥800</span></div>
+      <div class="row"><span class="name">白身の中華あんかけ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">スンドゥブ（海鮮入り）</span><span class="dots"></span><span class="price">¥700</span></div>
+      <div class="row"><span class="name">鮭カマ焼き</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">大粒カキフライ（2ケ）</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">あさりの酒むし</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">いかリング揚げ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">鮭ハラス</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">海鮮フライタルタル</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">台湾ミンチ冷ややっこ</span><span class="dots"></span><span class="price">¥400</span></div>
+      <div class="row"><span class="name">アスパラ肉巻きフライ</span><span class="dots"></span><span class="price">¥600</span></div>
+      <div class="row"><span class="name">山いもの磯辺揚げ</span><span class="dots"></span><span class="price">¥500</span></div>
+      <div class="row"><span class="name">いかとキャベツのバターしょうゆ炒め</span><span class="dots"></span><span class="price">¥600</span></div>
+      </div>
+    </div>
+    <p class="menu-note">※ おばんざいなど日替わりメニューの内容・価格は、仕入れ状況により変わります。最新のメニューは店頭とInstagramでご確認ください。</p>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">INFORMATION</span>
+      <h2>営業時間・アクセス</h2>
+    </div>
+    <div class="hours-big reveal">
+      <p>月・火・水　<b>17:00〜22:00</b></p>
+      <p>金・土　<b>17:00〜23:00</b></p>
+      <p class="closed">木曜日・日曜日 ― 定休日</p>
+    </div>
+    <div class="info-grid">
+      <div class="reveal">
+        <dl class="info-list">
+          <dt>店名</dt><dd>小料理屋 千和（ちわ）</dd>
+          <dt>住所</dt><dd>〒486-0968<br>愛知県春日井市味美町1丁目22<br><small>名鉄味美駅から徒歩3分ほど。木の看板と黄色いのれんが目印です</small></dd>
+          <dt>営業時間</dt><dd>月・火・水　17:00〜22:00<br>金・土　17:00〜23:00</dd>
+          <dt>定休日</dt><dd>木曜日・日曜日</dd>
+          <dt>お支払い</dt><dd>クレジットカード / 電子マネー / QRコード決済 可</dd>
+          <dt>その他</dt><dd>テイクアウト可・ご予約可・お子様連れ可<br><small>駐車場はございません。近隣のコインパーキングをご利用ください</small></dd>
+        </dl>
+        <a class="map-link" href="https://www.google.com/maps/place/%E5%8D%83%E5%92%8C/@35.2356592,136.9381762,17z" target="_blank" rel="noopener">Googleマップで場所を見る →</a>
+      </div>
+      <div class="reveal d1">
+        <p style="color:var(--paper-dim)">ふらっと一杯にも、ご宴会にも。鍋は事前予約制ですので、お電話でご相談ください。当日のおばんざいはInstagramでもお知らせしています。</p>
+        <p class="hours-note">※ 営業時間・定休日は変更になる場合があります。ご来店前に最新情報をご確認ください。</p>
+        <a class="ig-btn" style="border-color:var(--gold-soft);color:var(--gold-soft);margin-top:22px" href="https://www.instagram.com/chiwa_0519/" target="_blank" rel="noopener">Instagram @chiwa_0519 を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="wrap reveal">
+    <span class="c-tag">RESERVATION</span>
+    <h2>ご予約・お問い合わせは、<br>お電話でどうぞ。</h2>
+    <p>お席のご予約、鍋・コースのご相談はお電話で。当日のおばんざいはInstagramでもお知らせしています。</p>
+    <a class="tel-big" href="tel:09018269848">090-1826-9848</a>
+    <br>
+    <a class="ig-btn" href="https://www.instagram.com/chiwa_0519/" target="_blank" rel="noopener">Instagram @chiwa_0519 を見る</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-logo">千和<small>小料理屋</small></div>
+    <p>〒486-0968 愛知県春日井市味美町1丁目22 ／ TEL 090-1826-9848<br>月・火・水 17:00〜22:00 ／ 金・土 17:00〜23:00 ／ 木・日 定休日</p>
+    <p class="copy">© 小料理屋 千和</p>
+  </div>
+</footer>
+
+<a class="callbar" href="tel:09018269848">電話で予約する　090-1826-9848</a>
+
+<script>
+// header state
+const header = document.getElementById('header');
+addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 40);
+}, {passive:true});
+
+// scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Google評価カウントアップ（現行サイトと同じ実装：1400ms・easeOutCubic・小数1桁）
+const counters = document.querySelectorAll('[data-count]');
+const io2 = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || 0);
+    const t0 = performance.now(), dur = 1400;
+    const tick = now => {
+      const p = Math.min((now - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * ease).toFixed(dec);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    io2.unobserve(el);
+  });
+}, {threshold:.5});
+counters.forEach(el => io2.observe(el));
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 入店写真の緩やかなズーム
+const enterSec = document.querySelector('.enter-ph');
+const enterImg = document.getElementById('enterZoom');
+function updateEnter(){
+  if (reduceMotion || !enterSec) return;
+  const r = enterSec.getBoundingClientRect();
+  const total = r.height + innerHeight;
+  const p = Math.min(Math.max((innerHeight - r.top) / total, 0), 1);
+  enterImg.style.transform = 'scale(' + (1.01 + p * 0.1).toFixed(4) + ')';
+}
+
+// 串：生→焼き上がりのスクロール連動
+const yaki = document.querySelector('.yaki');
+const yGrilled = document.getElementById('yGrilled');
+const yStep1 = document.getElementById('yStep1');
+const yStep2 = document.getElementById('yStep2');
+const yBar = document.getElementById('yBar');
+const clamp01 = v => Math.min(Math.max(v, 0), 1);
+function updateYaki(){
+  if (!yaki) return;
+  const r = yaki.getBoundingClientRect();
+  const p = clamp01(-r.top / (r.height - innerHeight));
+  if (reduceMotion){
+    yGrilled.style.opacity = 1; yStep1.style.opacity = 0; yStep2.style.opacity = 1; yBar.style.width = '100%';
+    return;
+  }
+  const fade = clamp01((p - 0.12) / 0.68);
+  yGrilled.style.opacity = fade.toFixed(3);
+  yGrilled.style.transform = 'scale(' + (1.06 - fade * 0.06).toFixed(4) + ')';
+  yStep1.style.opacity = clamp01(1 - (p - 0.3) / 0.25).toFixed(3);
+  yStep2.style.opacity = clamp01((p - 0.5) / 0.25).toFixed(3);
+  yBar.style.width = (p * 100).toFixed(1) + '%';
+}
+
+let ticking = false;
+function onScroll(){
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { updateEnter(); updateYaki(); ticking = false; });
+}
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', onScroll);
+updateEnter(); updateYaki();
+</script>
+</body>
+</html>
