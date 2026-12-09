@@ -746,6 +746,15 @@ function onScroll(){
 addEventListener('scroll', onScroll, {passive:true});
 addEventListener('resize', onScroll);
 updateEnter(); updateYaki();
+
+// 動画の自動再生（画面に入ったら再生、外れたら停止。iOS向けにmutedをJSでも設定）
+const ioV = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+  });
+}, {threshold:.25});
+document.querySelectorAll('.movie video').forEach(v => { v.muted = true; ioV.observe(v); });
 </script>
 </body>
 </html>
