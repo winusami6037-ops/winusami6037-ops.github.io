@@ -754,7 +754,11 @@ const ioV = new IntersectionObserver(entries => {
     if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
   });
 }, {threshold:.25});
-document.querySelectorAll('.movie video').forEach(v => { v.muted = true; ioV.observe(v); });
+document.querySelectorAll('.movie video').forEach(v => {
+  v.muted = true;
+  ioV.observe(v);
+  v.addEventListener('click', () => { if (v.paused) { v.play().catch(() => {}); } else { v.pause(); } });
+});
 </script>
 </body>
 </html>
