@@ -12,6 +12,8 @@
   昼営業の表記は本文・alt ともになし（外観写真内の黒板は実物の写り込み）。
   設計：藍鉄×生成りのベースに、灯りの山吹色を「面」で使う。
   モチーフは「一の払い」＝見出し下を横に走る山吹の線＋角判の漢数字。
+  v3.1（2026-12-10）：お店のInstagram写真を追加。仕入れバンドを食材5カットの帯に、
+  おばんざいに日替わり小鉢のギャラリー（8点）を新設。品名は写真で同定できる範囲のみ。
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,15 +167,24 @@
   .showcase .progress i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:var(--amber);display:block}
   .showcase .count{max-width:1080px;margin:14px auto 0;width:100%;font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--ink-dim);position:relative;z-index:3}
 
-  /* ---------- 写真バンド ---------- */
-  .band{position:relative;height:74vh;min-height:400px;overflow:hidden;background:var(--ai2)}
-  .band img{width:100%;height:116%;object-fit:cover;object-position:center 30%;will-change:transform}
-  .band figcaption{
-    position:absolute;left:clamp(20px,5vw,56px);bottom:26px;z-index:2;color:var(--ink);
-    font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;
-    text-shadow:0 1px 12px rgba(0,0,0,.8);
+  /* ---------- 仕入れバンド：食材カットの帯 ---------- */
+  .band{position:relative;height:58vh;min-height:360px;overflow:hidden;background:var(--ai2)}
+  @media(max-width:700px){.band{height:36vh;min-height:230px}}
+  .band .track{display:grid;grid-template-columns:repeat(5,1fr);height:100%}
+  .band .cell{position:relative;overflow:hidden}
+  .band .cell img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;will-change:transform}
+  .band .cell::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,20,28,.16),rgba(13,20,28,0) 36%,rgba(13,20,28,0) 58%,rgba(13,20,28,.55))}
+  .band .cell span{
+    position:absolute;left:12px;bottom:12px;z-index:2;color:var(--ink);
+    font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;
+    text-shadow:0 1px 10px rgba(0,0,0,.9);white-space:nowrap;
   }
-  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,20,28,.35),rgba(13,20,28,0) 30%,rgba(13,20,28,0) 70%,rgba(13,20,28,.45))}
+  @media(max-width:700px){.band .cell span{font-size:9px;letter-spacing:.12em;left:8px;bottom:9px}}
+  .band figcaption{
+    position:absolute;left:clamp(20px,5vw,56px);top:22px;z-index:3;color:var(--ink);
+    background:rgba(13,20,28,.78);padding:8px 16px;
+    font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;
+  }
 
   /* ---------- おばんざいとコース ---------- */
   .obanzai .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:70px;align-items:center}
@@ -187,6 +198,17 @@
   .obanzai .points div:last-child{border-bottom:1px solid var(--line-l)}
   .obanzai .points b{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;color:var(--amber-deep);font-size:14px;letter-spacing:.1em;white-space:nowrap}
   .obanzai .points span{font-size:15px}
+
+  /* ---------- おばんざいギャラリー：日替わりの小鉢 ---------- */
+  .obanzai .gallery{margin-top:clamp(64px,9vw,96px)}
+  .obanzai .gallery .g-head{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+  .obanzai .gallery .g-head h3{font-size:clamp(20px,3vw,27px);font-weight:800;letter-spacing:.05em;line-height:1.5}
+  .obanzai .gallery .g-head p{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--ink-dark-dim)}
+  .obanzai .g-grid{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,22px)}
+  @media(max-width:820px){.obanzai .g-grid{grid-template-columns:repeat(2,1fr)}}
+  .obanzai .g-grid figure{margin:0}
+  .obanzai .g-grid img{width:100%;aspect-ratio:3/3.5;object-fit:cover}
+  .obanzai .g-grid figcaption{margin-top:10px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--ink-dark-dim);line-height:1.7}
 
   /* ---------- お品書き：山吹の面 ---------- */
   .menuwrap{background:var(--amber);color:#221806}
@@ -342,10 +364,16 @@
   </div>
 </div>
 
-<!-- 写真バンド -->
+<!-- 仕入れバンド：食材カットの帯 -->
 <figure class="band">
-  <img class="tone" id="bandImg" src="img-hajime/food-iseebi-ig.jpg" alt="その日の仕入れの鮮魚">
-  <figcaption>仕入れにより、内容は日替わりです</figcaption>
+  <div class="track">
+    <div class="cell"><img class="tone" src="img-hajime/food-iseebi-ig.jpg" alt="仕入れの伊勢海老"><span>伊勢海老</span></div>
+    <div class="cell"><img class="tone" src="img-hajime/ig-shimaaji-1.jpg" alt="仕入れの天然シマアジ" loading="lazy"><span>天然シマアジ</span></div>
+    <div class="cell"><img class="tone" src="img-hajime/ig-tataki-1.jpg" alt="仕入れの黒毛和牛" loading="lazy"><span>黒毛和牛</span></div>
+    <div class="cell"><img class="tone" src="img-hajime/ig-sekogani-1.jpg" alt="仕入れのせこがに" loading="lazy"><span>せこがに</span></div>
+    <div class="cell"><img class="tone" src="img-hajime/ig-matsutake-1.jpg" alt="仕入れの松茸" loading="lazy"><span>松茸</span></div>
+  </div>
+  <figcaption>その日の仕入れ ― 内容は日替わりです</figcaption>
 </figure>
 
 <!-- おばんざいとコース -->
@@ -373,6 +401,22 @@
           <div><b>コース</b><span>人数に合わせた盛り合わせをご用意します</span></div>
           <div><b>ご宴会</b><span>団体さまのご利用はお電話でご相談ください</span></div>
         </div>
+      </div>
+    </div>
+    <div class="gallery reveal">
+      <div class="g-head">
+        <h3>日替わりの小鉢、いろいろ。</h3>
+        <p>お店のInstagramより</p>
+      </div>
+      <div class="g-grid">
+        <figure><img class="tone" src="img-hajime/ig-takenoko-nimono-1.jpg" alt="たけのこと根菜の煮物" loading="lazy"><figcaption>たけのこと根菜の煮物</figcaption></figure>
+        <figure><img class="tone" src="img-hajime/ig-goya-champuru-1.jpg" alt="ゴーヤチャンプル" loading="lazy"><figcaption>ゴーヤチャンプル</figcaption></figure>
+        <figure><img class="tone" src="img-hajime/ig-hijiki-1.jpg" alt="ひじきの煮物" loading="lazy"><figcaption>ひじきの煮物</figcaption></figure>
+        <figure><img class="tone" src="img-hajime/ig-potesara-1.jpg" alt="自家製ポテトサラダ" loading="lazy"><figcaption>自家製ポテトサラダ</figcaption></figure>
+        <figure><img class="tone" src="img-hajime/ig-nasu-miso-1.jpg" alt="茄子の味噌炒め" loading="lazy"><figcaption>茄子の味噌炒め</figcaption></figure>
+        <figure><img class="tone" src="img-hajime/ig-kinpira-1.jpg" alt="きんぴらごぼう" loading="lazy"><figcaption>きんぴらごぼう</figcaption></figure>
+        <figure><img class="tone" src="img-hajime/ig-koimo-1.jpg" alt="小芋と白菜の煮物" loading="lazy"><figcaption>小芋と白菜の煮物</figcaption></figure>
+        <figure><img class="tone" src="img-hajime/ig-sunagimo-ninnikunome-1.jpg" alt="砂肝とニンニクの芽の炒め物" loading="lazy"><figcaption>砂肝とニンニクの芽の炒め物</figcaption></figure>
       </div>
     </div>
   </div>
@@ -488,14 +532,15 @@
   window.addEventListener('resize', paintShowcase);
   paintShowcase();
 
-  /* 写真バンド：ゆるやかなパララックス */
+  /* 仕入れバンド：ゆるやかなパララックス */
   const band = document.querySelector('.band');
-  const bandImg = document.getElementById('bandImg');
+  const bandImgs = [...band.querySelectorAll('.cell img')];
   function paintBand(){
     const r = band.getBoundingClientRect();
     if(r.bottom < 0 || r.top > window.innerHeight) return;
     const p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
-    bandImg.style.transform = 'translateY(' + ((p - .5) * -8).toFixed(2) + '%)';
+    const y = 'translateY(' + ((p - .5) * -4).toFixed(2) + '%)';
+    bandImgs.forEach(img => { img.style.transform = y; });
   }
   window.addEventListener('scroll', ()=>requestAnimationFrame(paintBand), {passive:true});
   paintBand();
