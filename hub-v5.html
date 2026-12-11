@@ -260,11 +260,68 @@ footer .big{font-family:"Clash Display",sans-serif;font-weight:700;font-size:cla
 footer .big span{color:var(--teal-bright);}
 footer p{margin-top:22px;max-width:760px;}
 footer .fine{margin-top:34px;padding-top:26px;border-top:1px solid var(--rule-d);display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;}
+
+/* ===== motion v5.1 : 動きの追加（transform/opacity/clip-pathのみ） ===== */
+/* FV ロード時の段差登場 */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+.anim .kicker{animation:fadeUp .8s var(--ease) .05s both;}
+.anim .kicker::before{transform-origin:left;animation:growLine .7s var(--ease) .25s both;}
+@keyframes growLine{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+.anim .hero-lead{animation:fadeUp .9s var(--ease) .5s both;}
+.anim .hero-cta{animation:fadeUp .9s var(--ease) .65s both;}
+.anim .vtext{animation:fadeUp 1.1s var(--ease) .8s both;}
+.anim h1 .mark{animation:markWipe .65s cubic-bezier(.65,0,.35,1) .62s both;}
+@keyframes markWipe{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0 0 0 0);}}
+/* セクション見出し：行マスクせり上がり */
+h2 .hl{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
+h2 .hli{display:inline-block;will-change:transform;}
+.anim h2 .hli{transform:translateY(112%);transition:transform .95s cubic-bezier(.16,1,.3,1);}
+.anim h2.in .hli{transform:none;}
+.anim .sec-kicker{opacity:0;transform:translateX(-18px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.anim .sec-head.in .sec-kicker,.anim .reveal.in .sec-kicker{opacity:1;transform:none;}
+/* 行・カードのスタッガー登場 */
+.anim .rv{opacity:0;transform:translateY(34px);}
+.anim .rv.in{opacity:1;transform:none;}
+.anim .pain-row.rv,.anim .prod-row.rv,.anim .demo-row.rv{transition:opacity .8s var(--ease),transform .8s var(--ease),background .4s,padding-left .4s var(--ease);}
+.anim .tool-row.rv,.anim .svc-row.rv{transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.anim .stat.rv,.anim .sub-card.rv,.anim .proof li.rv,.anim details.rv{transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.anim .sub-card.rv.in{transition:opacity .8s var(--ease),transform .45s var(--ease),border-color .4s,background .4s;}
+/* 価格数字ポップ */
+.anim .price.rv,.anim .svc-price.rv{transform:translateY(22px) scale(.94);transform-origin:left bottom;transition:opacity .7s var(--ease),transform .7s cubic-bezier(.16,1,.3,1);}
+.anim .price.rv.in,.anim .svc-price.rv.in{transform:none;}
+/* 課題提起の番号：スクロールで色が満ちる */
+.anim .pain-row .no{transition:color .9s var(--ease) .25s;}
+.anim .pain-row.in .no{color:var(--teal);}
+/* 色面のワイプ登場 */
+.anim .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.05s cubic-bezier(.65,0,.35,1);}
+.anim .wipe.in{clip-path:inset(0 0 0 0);}
+.anim .bridge .arr{display:inline-block;}
+.anim .bridge.in .arr{animation:arrNudge 1.6s var(--ease) 1s 2;}
+@keyframes arrNudge{0%,100%{transform:translateX(0);}40%{transform:translateX(12px);}}
+/* FAQ 回答のフェードスライド */
+.anim details[open] .ans{animation:fadeUp .55s var(--ease) both;}
+/* 2本目のマーキー（逆方向・ゆっくり） */
+.marquee2{background:transparent;color:var(--ink);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden;padding:14px 0;}
+.marquee2 .marquee-track{animation:slideRev 52s linear infinite;}
+.marquee2 span{font-family:"Clash Display",sans-serif;font-weight:600;font-size:15px;letter-spacing:.34em;padding:0 28px;white-space:nowrap;}
+.marquee2 i{color:var(--teal);font-style:normal;align-self:center;}
+@keyframes slideRev{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+/* マグネティックボタン（JSがtransformを付ける間はtransitionを短く） */
+.btn.magnet{transition:transform .18s ease-out,background .35s,color .35s,box-shadow .35s;will-change:transform;}
+/* カーソル追従（PCのみ・控えめ） */
+#cursorDot,#cursorRing{position:fixed;top:0;left:0;pointer-events:none;z-index:70;border-radius:50%;opacity:0;}
+#cursorDot{width:8px;height:8px;background:var(--teal);}
+#cursorRing{width:38px;height:38px;border:1.5px solid rgba(14,156,140,.55);transition:opacity .3s;}
+@media(pointer:coarse){#cursorDot,#cursorRing{display:none;}}
 @media(prefers-reduced-motion:reduce){
 *{animation:none!important;transition:none!important;}
 h1 .line>span{transform:none;}
 .reveal{opacity:1;transform:none;}
 .marquee-track{animation:none;}
+.anim .rv,.anim .sec-kicker{opacity:1;transform:none;}
+.anim h2 .hli{transform:none;}
+.anim .wipe{clip-path:none;}
+#cursorDot,#cursorRing{display:none;}
 }
 </style>
 </head>
@@ -660,6 +717,7 @@ h1 .line>span{transform:none;}
 
 <!-- 連絡先 -->
 <section id="contact" style="padding-bottom:110px;">
+  <div class="ghost sec-ghost" data-para="0.05">CONTACT</div>
   <div class="wrap">
     <div class="sec-head reveal" style="margin-bottom:44px;">
       <div class="sec-kicker">CONTACT</div>
@@ -675,6 +733,13 @@ h1 .line>span{transform:none;}
     </div>
   </div>
 </section>
+
+
+<div class="marquee2" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack2">
+    <span>FREE TOOLS</span><i>●</i><span>TEMPLATES</span><i>●</i><span>SERVICES</span><i>●</i><span>DEMOS</span><i>●</i><span>LINE</span><i>●</i><span>NOTE</span><i>●</i><span>EC AUTOMATION</span><i>●</i>
+  </div>
+</div>
 
 <!-- 最終CTA -->
 <section id="start">
@@ -718,10 +783,12 @@ h1 .line>span{transform:none;}
     var h=document.documentElement;
     var max=h.scrollHeight-h.clientHeight;
     bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
-    ghosts.forEach(function(g){
+    ghosts.forEach(function(g,i){
       var r=g.parentElement.getBoundingClientRect();
-      var off=(r.top+r.height/2-innerHeight/2)*parseFloat(g.dataset.para);
-      g.style.transform='translateY('+off.toFixed(1)+'px)';
+      var rel=(r.top+r.height/2-innerHeight/2);
+      var off=rel*parseFloat(g.dataset.para);
+      var x=rel*parseFloat(g.dataset.para)*(i%2? -0.55:0.55);
+      g.style.transform='translate('+x.toFixed(1)+'px,'+off.toFixed(1)+'px)';
     });
     ticking=false;
   }
@@ -753,6 +820,95 @@ h1 .line>span{transform:none;}
     });
   },{threshold:.5});
   els.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
+  document.documentElement.classList.add('anim');
+
+  /* marquee2 duplicate */
+  var t2=document.getElementById('marqueeTrack2');
+  if(t2) t2.innerHTML+=t2.innerHTML;
+
+  /* h2 を行単位に分割してマスクリビール */
+  document.querySelectorAll('h2').forEach(function(h){
+    var parts=h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML=parts.map(function(p,i){
+      return '<span class="hl"><span class="hli" style="transition-delay:'+(i*0.13)+'s">'+p+'</span></span>';
+    }).join('');
+  });
+
+  /* スタッガー対象に rv を付与（グループ内 60ms ずらし） */
+  var groups=['.stats .stat','.pain-rows .pain-row','.tool-rows .tool-row','.sub-tools .sub-card',
+    '.prod-rows .prod-row','.svc-rows .svc-row','.proof li','.faq-list details'];
+  groups.forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el,i){
+      el.classList.add('rv');
+      el.style.transitionDelay=(Math.min(i,7)*0.06)+'s,'+(Math.min(i,7)*0.06)+'s,0s,0s';
+    });
+  });
+  /* デモ行は既存 reveal に遅延だけ足す */
+  document.querySelectorAll('.demo-grid .demo-row').forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i%5,4)*0.07)+'s';
+  });
+  /* 価格ポップ・色面ワイプ */
+  document.querySelectorAll('.price,.svc-price').forEach(function(el){el.classList.add('rv');});
+  document.querySelectorAll('.bridge,.prod-feature').forEach(function(el){el.classList.add('wipe');});
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.rv,.wipe,h2,.sec-head').forEach(function(el){io.observe(el);});
+
+  /* スクロール速度でマーキーを僅かに傾ける（奥行き） */
+  var mq=document.querySelector('.marquee'), lastY=scrollY, skew=0, rafId=null;
+  function skewLoop(){
+    skew*=0.88;
+    if(mq) mq.style.transform='rotate(-.6deg) scale(1.02) skewX('+skew.toFixed(2)+'deg)';
+    if(Math.abs(skew)>0.02){rafId=requestAnimationFrame(skewLoop);}
+    else{rafId=null; if(mq) mq.style.transform='';}
+  }
+  addEventListener('scroll',function(){
+    var dy=scrollY-lastY; lastY=scrollY;
+    skew=Math.max(-2.4,Math.min(2.4,skew+dy*0.012));
+    if(!rafId) rafId=requestAnimationFrame(skewLoop);
+  },{passive:true});
+
+  /* PCのみ：マグネティックボタン＋カーソル追従 */
+  if(matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.btn').forEach(function(b){
+      b.addEventListener('mousemove',function(ev){
+        var r=b.getBoundingClientRect();
+        var x=(ev.clientX-r.left-r.width/2)*0.22;
+        var y=(ev.clientY-r.top-r.height/2)*0.32;
+        b.classList.add('magnet');
+        b.style.transform='translate('+x.toFixed(1)+'px,'+(y-3).toFixed(1)+'px)';
+      });
+      b.addEventListener('mouseleave',function(){
+        b.classList.remove('magnet'); b.style.transform='';
+      });
+    });
+    var dot=document.createElement('div'); dot.id='cursorDot';
+    var ring=document.createElement('div'); ring.id='cursorRing';
+    document.body.appendChild(dot); document.body.appendChild(ring);
+    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,scale=1,targetScale=1,shown=false;
+    addEventListener('mousemove',function(ev){
+      mx=ev.clientX; my=ev.clientY;
+      if(!shown){shown=true;dot.style.opacity='1';ring.style.opacity='1';}
+      targetScale = ev.target.closest && ev.target.closest('a,summary') ? 1.7 : 1;
+    },{passive:true});
+    (function follow(){
+      rx+=(mx-rx)*0.16; ry+=(my-ry)*0.16; scale+=(targetScale-scale)*0.18;
+      dot.style.transform='translate('+(mx-4)+'px,'+(my-4)+'px)';
+      ring.style.transform='translate('+(rx-19)+'px,'+(ry-19)+'px) scale('+scale.toFixed(3)+')';
+      requestAnimationFrame(follow);
+    })();
+  }
 })();
 </script>
 </body>
