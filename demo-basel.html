@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手作りパン工房 Basel（バーゼル）｜春日井市東野町</title>
+<meta name="description" content="春日井市東野町の手作りパン工房 Basel（バーゼル）。ドイツ製石窯で焼くハード系パン。明太子フィセル、クリームパン、カマンベールチーズパン。水〜日 7:00–18:00、月・火定休。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#211c17;        /* チャコール */
+  --char2:#2b251f;
+  --rye:#e9dcc4;         /* ライ麦ベージュ */
+  --rye2:#f2e9d8;
+  --amber:#d97c1e;       /* 焼き色アンバー */
+  --amber-deep:#b45f10;
+  --ink:#2a231b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;background:var(--char);color:var(--rye2);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.04) brightness(.99)}
+a{color:inherit;text-decoration:none}
+.mincho{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif}
+.oswald{font-family:"Oswald",sans-serif}
+
+/* ---------- ナビ（小さく静かに） ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,48px);background:rgba(33,28,23,.78);backdrop-filter:blur(10px);color:var(--rye2)}
+nav .brand{font-weight:900;letter-spacing:.14em;font-size:15px}
+nav .brand span{font-family:"Oswald",sans-serif;letter-spacing:.3em;margin-right:.7em}
+nav ul{display:flex;gap:clamp(16px,3vw,36px);list-style:none;font-size:13px;font-weight:700;letter-spacing:.12em}
+nav ul a{opacity:.85;transition:opacity .25s}
+nav ul a:hover{opacity:1}
+@media(max-width:640px){nav ul{display:none}}
+
+/* ---------- ヒーロー：石窯の熱 ---------- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--char);overflow:hidden}
+.hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:120px clamp(24px,6vw,88px) 140px}
+.hero .shop{font-size:15px;font-weight:900;letter-spacing:.42em;color:var(--amber);margin-bottom:28px}
+.hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(40px,5.2vw,80px);line-height:1.28;letter-spacing:.02em;color:var(--rye2)}
+.hero h1 .line{display:block;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lead{margin-top:34px;font-size:clamp(15px,1.5vw,18px);font-weight:500;color:#d8cbb2;max-width:30em}
+.hero .hours{margin-top:48px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.hero .hours .time{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,68px);line-height:1;color:var(--rye2);letter-spacing:.04em}
+.hero .hours .days{font-weight:900;letter-spacing:.18em;font-size:15px;color:var(--amber)}
+.hero-photo{position:relative;min-height:60svh}
+.hero-photo img{object-position:50% 74%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--char) 0%,transparent 22%)}
+.ghost{position:absolute;z-index:1;left:-.04em;bottom:-.14em;font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(130px,21vw,340px);line-height:.9;letter-spacing:.02em;color:transparent;-webkit-text-stroke:2px rgba(233,220,196,.20);pointer-events:none;white-space:nowrap}
+@media(max-width:860px){
+  .hero .shop{letter-spacing:.24em;font-size:13px}
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:104px 24px 40px}
+  .hero-photo{min-height:52svh;order:2}
+  .hero-photo::after{background:linear-gradient(to bottom,var(--char) 0%,transparent 26%)}
+  .ghost{font-size:23vw;left:1vw;bottom:-.06em;top:auto;letter-spacing:0;-webkit-text-stroke-width:1px}
+}
+
+/* ---------- アンバーの面：一言 ---------- */
+.statement{background:var(--amber);color:var(--char);padding:clamp(90px,14vw,180px) clamp(24px,6vw,88px)}
+.statement h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(36px,5.6vw,84px);line-height:1.45;max-width:14em}
+.statement .facts{margin-top:clamp(56px,8vw,96px);display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:3px solid var(--char)}
+.statement .fact{padding:26px 28px 4px 0}
+.statement .fact+.fact{border-left:1px solid rgba(33,28,23,.35);padding-left:28px}
+.statement .fact b{display:block;font-family:"Shippori Mincho B1",serif;font-size:clamp(22px,2.6vw,34px);font-weight:800;line-height:1.4}
+.statement .fact p{font-size:14px;font-weight:700;margin-top:8px;color:rgba(33,28,23,.78)}
+@media(max-width:760px){.statement .facts{grid-template-columns:1fr}.statement .fact+.fact{border-left:none;padding-left:0;border-top:1px solid rgba(33,28,23,.35)}}
+
+/* ---------- 手：成形と窯入れ ---------- */
+.hands{background:var(--rye);color:var(--ink);padding:clamp(100px,15vw,200px) clamp(24px,6vw,88px);display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,7vw,110px);align-items:center}
+.hands .photo{aspect-ratio:4/5;max-height:78vh}
+.hands h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(40px,5.4vw,80px);line-height:1.4}
+.hands h2 em{font-style:normal;color:var(--amber-deep)}
+.hands p{margin-top:36px;font-size:clamp(15px,1.5vw,18px);max-width:32em;color:#4a3f30}
+.hands .sign{margin-top:48px;font-weight:900;letter-spacing:.3em;font-size:14px}
+.hands .sign::before{content:"";display:block;width:64px;height:4px;background:var(--amber);margin-bottom:20px}
+@media(max-width:860px){.hands{grid-template-columns:1fr}.hands .photo{aspect-ratio:4/3;order:2}}
+
+/* ---------- スクロール連動：棚に積み上がる ---------- */
+.stack{background:var(--char);position:relative}
+.stack-track{height:280vh;position:relative}
+.stack-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px clamp(24px,6vw,88px) 60px;overflow:hidden}
+.stack-stage h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(32px,4.8vw,68px);line-height:1.45;color:var(--rye2);position:relative;z-index:3}
+.stack-stage h2 em{font-style:normal;color:var(--amber)}
+.pile{position:relative;z-index:2;margin-top:clamp(28px,5vh,56px);display:flex;flex-direction:column-reverse;align-items:center;gap:10px}
+.loaf{position:relative;height:clamp(64px,11vh,104px);border-radius:999px;overflow:hidden;flex:none;will-change:transform,opacity;box-shadow:0 18px 34px rgba(0,0,0,.45)}
+.loaf img{filter:saturate(1.08) contrast(1.05) brightness(.96)}
+.loaf span{position:absolute;right:26px;top:50%;transform:translateY(-50%);font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(16px,2.2vw,26px);letter-spacing:.08em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75);white-space:nowrap}
+.loaf:nth-child(1){width:min(880px,92%)}
+.loaf:nth-child(2){width:min(760px,84%)}
+.loaf:nth-child(3){width:min(640px,74%)}
+.loaf:nth-child(4){width:min(520px,62%)}
+.shelf{width:min(960px,100%);height:10px;background:var(--amber);margin:18px auto 0;border-radius:2px}
+.stack-note{margin-top:26px;text-align:center;font-weight:900;letter-spacing:.34em;font-size:14px;color:var(--amber);opacity:0;transition:opacity .5s}
+.stack-note.on{opacity:1}
+
+/* ---------- 一品：3品を大きく ---------- */
+.items{background:var(--rye2);color:var(--ink);padding:clamp(100px,15vw,200px) clamp(24px,6vw,88px) clamp(70px,10vw,130px)}
+.items>h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(40px,5.6vw,84px);line-height:1.4;margin-bottom:clamp(70px,10vw,130px)}
+.items>h2 em{font-style:normal;color:var(--amber-deep)}
+.item{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,96px);align-items:center;padding:clamp(44px,6vw,72px) 0;border-top:2px solid #d9c9a8}
+.item.flip{grid-template-columns:.85fr 1.15fr}
+.item.flip .photo{order:2}
+.item .photo{aspect-ratio:16/10}
+.item .num{font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(56px,7vw,104px);line-height:1;color:var(--amber)}
+.item h3{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(34px,4.4vw,62px);line-height:1.35;margin-top:14px}
+.item p{margin-top:22px;font-size:clamp(15px,1.5vw,18px);color:#4a3f30;max-width:26em}
+.item .tag{display:inline-block;margin-top:28px;background:var(--char);color:var(--rye);font-weight:900;letter-spacing:.22em;font-size:13px;padding:10px 22px}
+@media(max-width:860px){.item,.item.flip{grid-template-columns:1fr}.item.flip .photo{order:0}}
+
+/* ---------- 店舗情報 ---------- */
+.info{background:var(--char);display:grid;grid-template-columns:.95fr 1.05fr}
+.info .photo{min-height:520px}
+.info-body{padding:clamp(90px,12vw,160px) clamp(24px,6vw,88px)}
+.info h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(34px,4.3vw,62px);line-height:1.4;color:var(--rye2)}
+.info .big-time{font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(52px,6.6vw,100px);white-space:nowrap;line-height:1.05;color:var(--amber);letter-spacing:.03em;margin-top:36px}
+.info .big-time small{font-size:.32em;letter-spacing:.24em;color:var(--rye);font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900}
+.info dl{margin-top:52px;border-top:1px solid rgba(233,220,196,.28)}
+.info .row{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid rgba(233,220,196,.28);font-size:16px}
+.info dt{font-weight:900;letter-spacing:.2em;color:var(--amber);font-size:13px;padding-top:4px}
+.info dd{color:var(--rye2);font-weight:500}
+.info dd a{border-bottom:1px solid var(--amber);padding-bottom:1px;transition:color .25s}
+.info dd a:hover{color:var(--amber)}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:48px}
+.btn{display:inline-block;font-weight:900;letter-spacing:.14em;font-size:15px;padding:16px 34px;border-radius:999px;transition:transform .25s,background .25s,color .25s}
+.btn-amber{background:var(--amber);color:var(--char)}
+.btn-amber:hover{background:var(--rye);transform:translateY(-2px)}
+.btn-line{border:2px solid var(--rye);color:var(--rye)}
+.btn-line:hover{background:var(--rye);color:var(--char);transform:translateY(-2px)}
+@media(max-width:860px){.info{grid-template-columns:1fr}.info .photo{min-height:320px;order:2}}
+
+/* ---------- フッター ---------- */
+footer{background:var(--amber);color:var(--char);padding:clamp(70px,10vw,120px) clamp(24px,6vw,88px) 44px;overflow:hidden}
+footer .f-name{font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(72px,15vw,220px);line-height:.95;letter-spacing:.02em}
+footer .f-shop{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(20px,2.6vw,30px);margin-top:18px}
+footer .f-meta{margin-top:14px;font-weight:700;font-size:14px;color:rgba(33,28,23,.8)}
+footer .demo-note{margin-top:clamp(48px,7vw,80px);padding-top:22px;border-top:2px solid rgba(33,28,23,.4);font-size:13px;font-weight:700;color:rgba(33,28,23,.85);line-height:1.9}
+
+/* 出現アニメ（静かに） */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .stack-note{opacity:1}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.stack-note{opacity:1}#pile .loaf{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top"><span>BASEL</span>手作りパン工房 バーゼル</a>
+  <ul>
+    <li><a href="#hands">手仕事</a></li>
+    <li><a href="#items">一品</a></li>
+    <li><a href="#info">店舗情報</a></li>
+    <li><a href="tel:0568564551">0568-56-4551</a></li>
+  </ul>
+</nav>
+
+<!-- 石窯の熱・朝の空気 -->
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <p class="shop">手作りパン工房 Basel（バーゼル）</p>
+    <h1><span class="line">石窯で焼く、</span><span class="line"><em>ハード系</em>のパン。</span></h1>
+    <p class="lead">春日井市東野町。ドイツ製の石窯で焼き上げる、噛みごたえのあるパンが並ぶ工房です。</p>
+    <div class="hours">
+      <span class="time">7:00–18:00</span>
+      <span class="days">水〜日曜　月・火曜定休</span>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="https://images.pexels.com/photos/11209137/pexels-photo-11209137.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="石窯の中で焼けるパンと炎" fetchpriority="high">
+  </div>
+  <div class="ghost" aria-hidden="true">BASEL</div>
+</header>
+
+<!-- アンバーの面 -->
+<section class="statement">
+  <h2 class="reveal">噛むほどに、<br>粉と火の味がする。</h2>
+  <div class="facts reveal">
+    <div class="fact"><b>ドイツ製の石窯</b><p>窯の熱で焼き上げるパンづくり</p></div>
+    <div class="fact"><b>ハード系が主役</b><p>皮の香ばしさと、中のしっとり感</p></div>
+    <div class="fact"><b>朝7時から</b><p>水曜から日曜まで、18時まで</p></div>
+  </div>
+</section>
+
+<!-- 手：成形・窯入れ -->
+<section class="hands" id="hands">
+  <div class="photo reveal">
+    <img src="https://images.pexels.com/photos/10009355/pexels-photo-10009355.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="粉をまぶした手で生地を整える" loading="lazy">
+  </div>
+  <div class="reveal">
+    <h2>手で整え、<br><em>窯へ</em>入れる。</h2>
+    <p>店名のとおり、手作りのパン工房です。生地に触れる手の感覚と、石窯の熱。その二つで、一つひとつのパンの焼き上がりが決まります。</p>
+    <p>ハード系のしっかりした食感は、朝食にも、食事のお供にも。まずは人気の明太子フィセルからどうぞ。</p>
+    <p class="sign">手作りパン工房 Basel</p>
+  </div>
+</section>
+
+<!-- スクロール連動：棚にパンが積み上がる -->
+<section class="stack" id="stack" aria-label="棚にパンが積み上がる様子">
+  <div class="stack-track" id="stackTrack">
+    <div class="stack-stage">
+      <h2>棚に、焼き上がりが<br><em>積み上がる。</em></h2>
+      <div class="pile" id="pile">
+        <div class="loaf"><img src="https://images.pexels.com/photos/4881596/pexels-photo-4881596.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="ハード系の丸パン" loading="lazy"><span>ハード系パン</span></div>
+        <div class="loaf"><img src="https://images.pexels.com/photos/6594899/pexels-photo-6594899.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="細長いフィセル状のパン" loading="lazy"><span>明太子フィセル</span></div>
+        <div class="loaf"><img src="https://images.pexels.com/photos/32590848/pexels-photo-32590848.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="クリームを挟んだ丸い菓子パン" loading="lazy"><span>クリームパン</span></div>
+        <div class="loaf"><img src="https://images.pexels.com/photos/33637714/pexels-photo-33637714.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="カマンベールチーズパン" loading="lazy"><span>カマンベールチーズパン</span></div>
+      </div>
+      <div class="shelf"></div>
+      <p class="stack-note" id="stackNote">棚いっぱいに、どうぞ</p>
+    </div>
+  </div>
+</section>
+
+<!-- 一品：3品を大きく -->
+<section class="items" id="items">
+  <h2 class="reveal">まず手に取る、<em>三品。</em></h2>
+
+  <article class="item reveal">
+    <div class="photo"><img src="https://images.pexels.com/photos/8332843/pexels-photo-8332843.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="フィセル状のハード系パン" loading="lazy"></div>
+    <div>
+      <p class="num">01</p>
+      <h3>明太子フィセル</h3>
+      <p>バーゼルの人気の一品。細長いフィセルの噛みごたえに、明太子の旨みが重なります。初めての方は、まずこちらから。</p>
+      <span class="tag">人気の一品</span>
+    </div>
+  </article>
+
+  <article class="item flip reveal">
+    <div class="photo"><img src="https://images.pexels.com/photos/32590846/pexels-photo-32590846.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="クリームをたっぷり挟んだ丸い菓子パン" loading="lazy"></div>
+    <div>
+      <p class="num">02</p>
+      <h3>クリームパン</h3>
+      <p>ハード系の並ぶ棚に、やさしい甘さのクリームパンも。おやつにも、朝のひとつにも。</p>
+    </div>
+  </article>
+
+  <article class="item reveal">
+    <div class="photo"><img src="https://images.pexels.com/photos/14968024/pexels-photo-14968024.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="チーズのパン" loading="lazy"></div>
+    <div>
+      <p class="num">03</p>
+      <h3>カマンベール<br>チーズパン</h3>
+      <p>カマンベールの濃くと、石窯で焼いた生地の香ばしさ。チーズ好きの方に。</p>
+    </div>
+  </article>
+</section>
+
+<!-- 店舗情報 -->
+<section class="info" id="info">
+  <div class="photo">
+    <img src="https://images.pexels.com/photos/29380151/pexels-photo-29380151.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="パンが並ぶ店内の棚" loading="lazy">
+  </div>
+  <div class="info-body">
+    <h2 class="reveal">朝の東野町で、<br>お待ちしています。</h2>
+    <p class="big-time reveal">7:00–18:00<br><small>水曜〜日曜　月・火曜定休</small></p>
+    <dl class="reveal">
+      <div class="row"><dt>店名</dt><dd>手作りパン工房 Basel（バーゼル）</dd></div>
+      <div class="row"><dt>住所</dt><dd>〒486-0817　愛知県春日井市東野町2-1-21</dd></div>
+      <div class="row"><dt>営業時間</dt><dd>水曜〜日曜　7:00–18:00</dd></div>
+      <div class="row"><dt>定休日</dt><dd>月曜・火曜</dd></div>
+      <div class="row"><dt>電話</dt><dd><a href="tel:0568564551">0568-56-4551</a></dd></div>
+      <div class="row"><dt>Instagram</dt><dd><a href="https://www.instagram.com/basel_.1994/" target="_blank" rel="noopener">@basel_.1994</a></dd></div>
+    </dl>
+    <div class="actions reveal">
+      <a class="btn btn-amber" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%89%8B%E4%BD%9C%E3%82%8A%E3%83%91%E3%83%B3%E5%B7%A5%E6%88%BF+Basel+%E6%98%A5%E6%97%A5%E4%BA%95%E5%B8%82%E6%9D%B1%E9%87%8E%E7%94%BA2-1-21" target="_blank" rel="noopener">Googleマップで見る</a>
+      <a class="btn btn-line" href="https://www.instagram.com/basel_.1994/" target="_blank" rel="noopener">Instagramを見る</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="f-name">BASEL</p>
+  <p class="f-shop">手作りパン工房 Basel（バーゼル）</p>
+  <p class="f-meta">〒486-0817 愛知県春日井市東野町2-1-21　／　水〜日 7:00–18:00（月・火定休）　／　0568-56-4551</p>
+  <p class="demo-note">これは制作サンプル（デモ）です。店舗の公式サイトではありません。掲載の写真はイメージです。営業時間などは変更になる場合がありますので、来店前に店舗へご確認ください。</p>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 出現アニメ */
+  var revealEls = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* スクロール連動：棚にパンが1段ずつ積み上がる */
+  var track = document.getElementById('stackTrack');
+  var loaves = Array.prototype.slice.call(document.querySelectorAll('#pile .loaf'));
+  var note = document.getElementById('stackNote');
+  if (!track || !loaves.length || reduced) {
+    if (note) note.classList.add('on');
+    return;
+  }
+  var ticking = false;
+  function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
+  function update(){
+    ticking = false;
+    var rect = track.getBoundingClientRect();
+    var total = rect.height - window.innerHeight;
+    var p = total > 0 ? clamp01(-rect.top / total) : 1;
+    loaves.forEach(function(loaf, i){
+      /* 各段はスクロール進捗の担当区間で落下して着地する */
+      var start = 0.06 + i * 0.2;
+      var t = easeOut(clamp01((p - start) / 0.18));
+      var drop = (1 - t) * -38;               /* vh相当の落下量（%換算で適用） */
+      var tilt = (1 - t) * (i % 2 === 0 ? -3.2 : 3.2);
+      loaf.style.transform = 'translateY(' + (drop * window.innerHeight / 100) + 'px) rotate(' + tilt + 'deg)';
+      loaf.style.opacity = String(t);
+    });
+    if (note) note.classList.toggle('on', p > 0.88);
+  }
+  function onScroll(){
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+</body>
+</html>

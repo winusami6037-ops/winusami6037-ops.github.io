@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe de 暖（カフェ ド ダン）｜北名古屋市のモーニングと野菜たっぷりランチ</title>
+<meta name="description" content="北名古屋市法成寺のCafe de 暖。火〜日 7:00–16:30、モーニングと野菜たっぷりランチ、野菜販売。月曜定休。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kinari:#f6f0df;
+  --green:#1d3b29;
+  --tomato:#d8432b;
+  --ink:#22301f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--kinari);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.9;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.mincho{font-family:"Zen Old Mincho",serif}
+
+/* ---------- HERO : 朝の仕込み動画 ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--green)}
+.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.03);opacity:0;transition:opacity 1.2s ease}
+.hero video.playing{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,42,29,.82) 0%,rgba(20,42,29,.18) 46%,rgba(20,42,29,.30) 100%)}
+.hero-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);color:var(--kinari);font-size:13px;font-weight:700;letter-spacing:.14em}
+.hero-top a{text-decoration:none;border:1.5px solid rgba(246,240,223,.85);border-radius:999px;padding:7px 18px;transition:background .25s,color .25s}
+.hero-top a:hover{background:var(--kinari);color:var(--green)}
+.hero-copy{position:absolute;z-index:3;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:118px;color:var(--kinari)}
+.hero-copy p{font-size:clamp(15px,2vw,20px);font-weight:700;letter-spacing:.22em;margin-bottom:6px}
+.hero-copy h1{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(48px,10.5vw,152px);line-height:1.02;letter-spacing:.01em;white-space:nowrap}
+.hero-copy h1 .dan{color:#ffb59d}
+.hero-copy h1 span{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero-band{position:absolute;z-index:3;left:0;right:0;bottom:0;background:var(--tomato);color:#fff8ec;display:flex;flex-wrap:wrap;gap:6px 34px;align-items:center;padding:16px clamp(20px,4vw,56px);font-weight:900;letter-spacing:.1em;font-size:clamp(14px,1.8vw,19px)}
+.hero-band .big{font-size:clamp(24px,3.4vw,40px);line-height:1;font-family:"Zen Old Mincho",serif}
+
+/* ---------- 共通 ---------- */
+section{padding:clamp(90px,13vw,180px) clamp(20px,6vw,90px)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+h2{font-family:"Zen Old Mincho",serif;font-weight:900;line-height:1.25;font-size:clamp(38px,6.4vw,84px)}
+.lead{font-size:clamp(16px,1.7vw,19px);max-width:34em}
+
+/* ---------- 朝の空気 ---------- */
+.morning{background:var(--kinari)}
+.morning h2{color:var(--green)}
+.morning h2 em{font-style:normal;color:var(--tomato)}
+.morning .lead{margin-top:36px}
+.morning-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:end;margin-top:clamp(48px,7vw,96px)}
+.morning-grid figure img{width:100%;height:clamp(300px,44vw,560px);object-fit:cover}
+.morning-grid figcaption{font-size:13px;font-weight:700;letter-spacing:.12em;margin-top:14px;color:var(--green)}
+.morning-side img{width:100%;height:clamp(220px,30vw,380px);object-fit:cover;margin-bottom:28px}
+
+/* ---------- 一品 : 深緑の面 ---------- */
+.lunch{background:var(--green);color:var(--kinari);position:relative}
+
+.lunch h2 em{font-style:normal;color:#ffb59d}
+.lunch .lead{margin-top:32px;color:#e9e2cb}
+.lunch-photo{margin-top:clamp(48px,7vw,90px);position:relative}
+.lunch-photo>img:first-child{width:100%;height:clamp(320px,52vw,640px);object-fit:cover}
+/* 崩しはここ1か所だけ：野菜写真の円形はみ出し */
+.veg-circle{position:absolute;right:clamp(-10px,2vw,40px);bottom:-92px;width:clamp(170px,26vw,330px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:10px solid var(--kinari)}
+.lunch-note{margin-top:130px;display:flex;flex-wrap:wrap;gap:14px 44px;font-weight:900;letter-spacing:.08em;font-size:clamp(16px,2vw,21px)}
+.lunch-note span::before{content:"●";color:var(--tomato);margin-right:10px;font-size:.72em;vertical-align:.18em}
+
+/* ---------- 時間軸 : トマト赤の面 ---------- */
+.hours{background:var(--tomato);color:#fff8ec}
+.hours h2{font-size:clamp(34px,5.6vw,72px)}
+.timeline{margin-top:clamp(56px,8vw,100px);position:relative}
+.timeline .rail{position:absolute;left:0;right:0;top:14px;height:4px;background:rgba(255,248,236,.32)}
+.timeline .rail i{display:block;height:100%;width:0;background:#fff8ec;transition:width 2.2s cubic-bezier(.3,.7,.2,1)}
+.timeline.in .rail i{width:100%}
+.tl-row{display:grid;grid-template-columns:1fr 1fr 1fr;position:relative}
+.tl{padding-top:52px;padding-right:18px;position:relative}
+.tl::before{content:"";position:absolute;top:5px;left:0;width:22px;height:22px;border-radius:50%;background:#fff8ec}
+.tl:last-child{text-align:right;padding-right:0}
+.tl:last-child::before{left:auto;right:0}
+.tl .time{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(40px,6.5vw,88px);line-height:1}
+.tl .what{font-weight:900;letter-spacing:.14em;margin-top:12px;font-size:clamp(15px,1.8vw,19px);white-space:nowrap}
+.hours .closed{margin-top:clamp(48px,7vw,80px);font-weight:900;letter-spacing:.1em;font-size:clamp(16px,2vw,21px);border-top:2px solid rgba(255,248,236,.45);padding-top:28px}
+
+/* ---------- 店舗情報 ---------- */
+.info{background:var(--kinari)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);margin-top:clamp(44px,6vw,72px)}
+.info dl div{display:flex;gap:24px;padding:20px 0;border-bottom:2px solid #ddd2b4}
+.info dt{flex:0 0 6.5em;font-weight:900;color:var(--green);letter-spacing:.1em}
+.info dd{font-weight:500}
+.info dd a{font-weight:900;color:var(--tomato);text-underline-offset:4px}
+.info-photo img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(44px,6vw,72px)}
+.cta{display:inline-block;text-decoration:none;font-weight:900;letter-spacing:.08em;padding:18px 38px;border-radius:999px;font-size:17px;transition:transform .2s,background .2s}
+.cta:hover{transform:translateY(-3px)}
+.cta.tel{background:var(--green);color:var(--kinari)}
+.cta.map{background:var(--tomato);color:#fff8ec}
+.cta.ig{border:2.5px solid var(--green);color:var(--green)}
+
+footer{background:var(--green);color:#cfd8c2;padding:56px clamp(20px,6vw,90px) 120px;font-size:13.5px;line-height:2}
+footer .shop{font-family:"Zen Old Mincho",serif;font-size:26px;font-weight:900;color:var(--kinari);letter-spacing:.06em}
+
+@media(max-width:760px){
+  .hero-copy{bottom:150px}
+  .hero-copy h1{font-size:12.5vw}
+  .morning-grid,.info-grid{grid-template-columns:1fr}
+  .veg-circle{bottom:-64px;border-width:7px}
+  .lunch-note{margin-top:96px}
+  .tl{padding-right:8px}
+  .tl .time{font-size:11vw}
+  .tl .what{font-size:clamp(11px,2.95vw,19px);letter-spacing:.02em;margin-top:8px}
+  .info dl{line-height:1.55}
+  .info dl div{flex-direction:column;gap:0;padding:12px 0}
+  .info dt{flex:none;font-size:13.5px;letter-spacing:.14em}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.hero-copy h1 span{opacity:1;transform:none;transition:none;animation:none}
+  .timeline .rail i{transition:none;width:100%}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.timeline .rail i{width:100%!important}</style></noscript>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-poster" src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
+  <video id="heroVideo" autoplay muted loop playsinline preload="metadata"
+    poster="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    src="https://videos.pexels.com/video-files/8625875/8625875-hd_1280_720_25fps.mp4"></video>
+  <div class="hero-top">
+    <span>北名古屋市・法成寺</span>
+    <a href="https://www.instagram.com/dan.coffee_shop/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="hero-copy">
+    <p>朝7時から、野菜たっぷり。</p>
+    <h1 id="shopname">Cafe de <span class="dan">暖</span></h1>
+  </div>
+  <div class="hero-band">
+    <span class="big">7:00 – 16:30</span>
+    <span>火曜〜日曜</span>
+    <span>モーニング ／ 野菜たっぷりランチ</span>
+    <span>月曜定休</span>
+  </div>
+</header>
+
+<section class="morning">
+  <h2 class="reveal">一日の始まりは、<br><em>野菜を切る音</em>から。</h2>
+  <p class="lead reveal">Cafe de 暖（カフェ ド ダン）は、北名古屋市法成寺にあるカフェです。朝7時の開店からモーニング、昼は野菜たっぷりのランチ。野菜の販売や地域のイベントも開かれる、まちの朝と昼の場所です。</p>
+  <div class="morning-grid">
+    <figure class="reveal">
+      <img src="https://images.pexels.com/photos/566566/pexels-photo-566566.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="卵と野菜のモーニングプレート（イメージ写真）" loading="lazy">
+      <figcaption>モーニング ― 朝7時から</figcaption>
+    </figure>
+    <div class="morning-side reveal">
+      <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="コーヒーを注ぐ手元（イメージ写真）" loading="lazy">
+      <p class="lead">仕込みの手元から、一杯のコーヒーまで。朝の時間を、ゆっくりどうぞ。</p>
+    </div>
+  </div>
+</section>
+
+<section class="lunch">
+  <h2 class="reveal">昼は、<em>野菜たっぷり</em><br>のランチを。</h2>
+  <p class="lead reveal">ランチの主役は野菜。チキン南蛮などのおかずと一緒に、野菜をしっかり食べられる一皿を用意しています。</p>
+  <div class="lunch-photo reveal">
+    <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="野菜たっぷりのランチプレート（イメージ写真）" loading="lazy">
+    <img class="veg-circle" src="https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&cs=tinysrgb&w=900" alt="色とりどりの野菜（イメージ写真）" loading="lazy">
+  </div>
+  <div class="lunch-note reveal">
+    <span>野菜たっぷりランチ（チキン南蛮など）</span>
+    <span>野菜の販売</span>
+    <span>地域イベント</span>
+  </div>
+</section>
+
+<section class="hours">
+  <h2 class="reveal">暖の一日は、朝7時から夕方まで。</h2>
+  <div class="timeline" id="timeline">
+    <div class="rail"><i></i></div>
+    <div class="tl-row">
+      <div class="tl"><div class="time">7:00</div><div class="what">開店・モーニング</div></div>
+      <div class="tl"><div class="time">昼</div><div class="what">野菜たっぷりランチ</div></div>
+      <div class="tl"><div class="time">16:30</div><div class="what">閉店</div></div>
+    </div>
+  </div>
+  <p class="closed reveal">営業日：火曜〜日曜　／　定休日：月曜</p>
+</section>
+
+<section class="info">
+  <h2 class="reveal" style="color:var(--green)">店舗情報</h2>
+  <div class="info-grid">
+    <dl class="reveal">
+      <div><dt>店名</dt><dd>Cafe de 暖（カフェ ド ダン）</dd></div>
+      <div><dt>住所</dt><dd>〒481-0039<br>愛知県北名古屋市法成寺蔵化36</dd></div>
+      <div><dt>営業時間</dt><dd>火曜〜日曜　7:00–16:30<br>月曜定休</dd></div>
+      <div><dt>電話</dt><dd><a href="tel:0568244380">0568-24-4380</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dan.coffee_shop/" target="_blank" rel="noopener">@dan.coffee_shop</a></dd></div>
+    </dl>
+    <div class="info-photo reveal">
+      <img src="https://images.pexels.com/photos/1059905/pexels-photo-1059905.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="野菜サラダ（イメージ写真）" loading="lazy">
+    </div>
+  </div>
+  <div class="cta-row reveal">
+    <a class="cta tel" href="tel:0568244380">電話する　0568-24-4380</a>
+    <a class="cta map" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E6%B3%95%E6%88%90%E5%AF%BA%E8%94%B5%E5%8C%9636+Cafe+de+%E6%9A%96" target="_blank" rel="noopener">Googleマップで見る</a>
+    <a class="cta ig" href="https://www.instagram.com/dan.coffee_shop/" target="_blank" rel="noopener">Instagramを見る</a>
+  </div>
+</section>
+
+<footer>
+  <p class="shop">Cafe de 暖</p>
+  <p>〒481-0039 愛知県北名古屋市法成寺蔵化36　／　火〜日 7:00–16:30（月曜定休）　／　0568-24-4380</p>
+  <p>※このページはホームページ制作のサンプル（デモ）です。店舗の公式サイトではありません。掲載の写真・動画はイメージ素材（Pexels）で、実際の店舗・料理とは異なります。営業時間等は変更になる場合があります。</p>
+</footer>
+
+<script>
+// 店名を1文字ずつ、朝の光が差すように立ち上げる
+(function(){
+  var h=document.getElementById('shopname');
+  var nodes=Array.prototype.slice.call(h.childNodes);h.innerHTML='';
+  var i=0;
+  nodes.forEach(function(n){
+    var text=n.textContent, cls=(n.nodeType===1)?n.className:'';
+    text.split('').forEach(function(ch){
+      var s=document.createElement('span');
+      if(cls)s.className=cls;
+      s.textContent=(ch===' '?'\u00a0':ch);
+      s.style.animationDelay=(0.08*i++)+'s';
+      h.appendChild(s);
+    });
+  });
+})();
+// スクロール出現＋時間軸の線が朝→夕へ伸びる
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.18});
+var v=document.getElementById('heroVideo');
+['playing','canplay'].forEach(function(ev){v.addEventListener(ev,function(){v.classList.add('playing');});});
+if(v.readyState>=3)v.classList.add('playing');
+document.querySelectorAll('.reveal,#timeline').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

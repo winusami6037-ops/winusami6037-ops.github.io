@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ecole.cozy｜布地・雑貨＆カフェ（春日井市八事町）</title>
+<meta name="description" content="春日井市八事町の布地・雑貨＆カフェ ecole.cozy。水・木・金の10:00–14:00だけ開く、小さなお店です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --linen:#f2ead8;      /* リネン生成り（ベース1） */
+  --linen-2:#e9dec6;
+  --indigo:#22365e;     /* 藍（ベース2） */
+  --indigo-deep:#16233f;
+  --indigo-soft:#3d5686;
+  --mustard:#d9a521;    /* マスタード黄（アクセント） */
+  --ink:#2b2620;
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--linen);line-height:1.9;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 6vw}
+
+/* 布・雑貨写真は色調を揃える（飲食はカラーのまま） */
+.tone{filter:saturate(.82) contrast(1.04) brightness(1.02) sepia(.12)}
+
+/* ステッチ（破線）モチーフ */
+.stitch{position:relative}
+.stitch::after{content:"";position:absolute;inset:10px;border:2px dashed rgba(242,234,216,.85);pointer-events:none}
+.stitch-dark::after{border-color:rgba(34,54,94,.55)}
+
+/* ---------- ヘッダー ---------- */
+header{position:absolute;top:0;left:0;right:0;z-index:20}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 6vw;font-size:13px;font-weight:700;letter-spacing:.08em}
+.bar .name{font-family:var(--serif);font-size:20px;letter-spacing:.04em}
+.bar nav{display:flex;gap:26px}
+.bar nav a{text-decoration:none;border-bottom:2px dashed transparent;padding-bottom:2px}
+.bar nav a:hover{border-bottom-color:var(--mustard)}
+.bar .hours{background:var(--indigo);color:var(--linen);padding:6px 14px;border-radius:999px;white-space:nowrap}
+@media(max-width:760px){.bar nav{display:none}.bar{padding:16px 5vw}}
+
+/* ---------- ヒーロー ---------- */
+.hero{position:relative;padding:150px 0 110px;background:
+  repeating-linear-gradient(0deg,transparent 0 3px,rgba(34,54,94,.025) 3px 4px),
+  repeating-linear-gradient(90deg,transparent 0 3px,rgba(34,54,94,.025) 3px 4px),
+  var(--linen)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:800;line-height:1.3;font-size:clamp(46px,6vw,86px);letter-spacing:.02em;color:var(--indigo-deep);white-space:nowrap}
+.hero h1 .y{color:var(--mustard)}
+.hero .shop{margin-top:34px;font-family:var(--serif);font-size:clamp(30px,4vw,52px);font-weight:800;letter-spacing:.06em}
+.hero .shop small{display:block;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.28em;margin-top:8px;color:var(--indigo-soft)}
+.hero .lead{margin-top:26px;font-size:16.5px;max-width:30em}
+.hero .open-chip{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--mustard);color:var(--indigo-deep);
+  font-weight:900;font-size:17px;padding:12px 22px;letter-spacing:.06em}
+.hero .open-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--indigo-deep)}
+/* 崩しはここ1か所：写真の斜め重ね */
+.hero-photos{position:relative;min-height:560px}
+.hero-photos .main{position:absolute;right:0;top:0;width:72%;height:520px}
+.hero-photos .sub{position:absolute;left:0;bottom:0;width:52%;height:360px;transform:rotate(-4deg);
+  box-shadow:0 24px 50px rgba(22,35,63,.28);border:10px solid #fdfaf2}
+.hero-photos .block{position:absolute;right:56%;top:-26px;width:150px;height:150px;background:var(--mustard);z-index:-1}
+@media(max-width:860px){
+  .hero{padding:110px 0 80px}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-photos{min-height:440px}
+  .hero-photos .main{height:400px;width:76%}
+  .hero-photos .sub{height:270px;width:56%}
+}
+
+/* ---------- 布見本スウォッチ帯 ---------- */
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);height:150px}
+.sw{position:relative;display:flex;align-items:flex-end;padding:16px 18px;color:var(--linen);
+  font-family:var(--serif);font-weight:800;font-size:clamp(18px,2.4vw,28px);letter-spacing:.12em;
+  transition:transform .35s ease}
+.sw::before{content:"";position:absolute;top:12px;left:14px;right:14px;border-top:2px dashed rgba(242,234,216,.75)}
+.sw:hover{transform:translateY(-10px)}
+.sw:nth-child(1){background:#16233f}.sw:nth-child(2){background:#22365e}
+.sw:nth-child(3){background:#3d5686}.sw:nth-child(4){background:#7d93b8}
+.sw:nth-child(5){background:var(--mustard);color:var(--indigo-deep)}
+.sw:nth-child(5)::before{border-top-color:rgba(22,35,63,.6)}
+@media(max-width:640px){.swatches{height:104px}.sw{padding:12px 10px}}
+
+/* ---------- セクション共通 ---------- */
+section{padding:150px 0}
+.sec-title{font-family:var(--serif);font-weight:800;line-height:1.3;font-size:clamp(44px,6.4vw,88px);letter-spacing:.03em}
+.body-text{font-size:16.5px;max-width:34em;margin-top:30px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 布の空気（藍の面） ---------- */
+.air{background:var(--indigo);color:var(--linen)}
+.air .grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:6vw;align-items:center}
+.air .sec-title .y{color:var(--mustard)}
+.air .photo{height:560px}
+.air .caption{margin-top:16px;font-size:13px;letter-spacing:.14em;opacity:.85}
+@media(max-width:860px){.air .grid{grid-template-columns:1fr;gap:48px}.air .photo{height:380px}section{padding:100px 0}}
+
+/* ---------- 手（ステッチ線が伸びる） ---------- */
+.hand{position:relative;background:var(--linen)}
+.hand .ghost{position:absolute;top:40px;right:2vw;font-family:var(--serif);font-weight:800;
+  font-size:clamp(220px,34vw,460px);line-height:1;color:rgba(34,54,94,.07);pointer-events:none}
+.hand .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:6vw;align-items:center;position:relative}
+.hand .photo{height:540px}
+.hand .sec-title{color:var(--indigo-deep)}
+.thread{display:block;width:100%;max-width:420px;margin-top:38px}
+.thread path{fill:none;stroke:var(--mustard);stroke-width:3;stroke-dasharray:7 7;stroke-linecap:round}
+.thread .needle{fill:var(--indigo)}
+@media(max-width:860px){.hand .grid{grid-template-columns:1fr;gap:48px}.hand .photo{height:380px}}
+
+/* ---------- 一品（マスタードの面） ---------- */
+.one{background:var(--mustard);color:var(--indigo-deep)}
+.one .grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:6vw;align-items:center}
+.one .photos{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.one .photos .a{height:480px}
+.one .photos .b{height:480px;margin-top:64px}
+.one .photos .b img{object-position:50% 50%}
+.hero-photos .sub img{object-position:50% 50%}
+.one .caption{margin-top:16px;font-size:13px;letter-spacing:.14em;font-weight:700}
+@media(max-width:860px){
+  .one .grid{grid-template-columns:1fr;gap:48px}
+  .one .photos .a,.one .photos .b{height:340px}
+  .one .photos .b{margin-top:40px}
+}
+
+/* ---------- 開店曜日（特大タイポグラフィ） ---------- */
+.days{background:var(--indigo-deep);color:var(--linen);text-align:center;padding:160px 0 150px}
+.days .note{font-size:15px;font-weight:700;letter-spacing:.34em;color:#b9c6de}
+.days .big{display:flex;justify-content:center;align-items:baseline;gap:.12em;margin-top:26px;
+  font-family:var(--serif);font-weight:800;line-height:1.05}
+.days .big span{font-size:clamp(96px,21vw,300px);transition:color .4s ease}
+.days .big span.today{color:var(--mustard)}
+.days .big .sep{font-size:clamp(40px,8vw,110px);color:var(--mustard);align-self:center}
+.days .time{margin-top:18px;font-weight:900;letter-spacing:.1em;font-size:clamp(40px,7.5vw,96px);color:var(--mustard);line-height:1.2}
+.days .time small{font-size:.42em;color:var(--linen);letter-spacing:.3em;margin-left:.4em}
+.days .week{display:flex;justify-content:center;gap:10px;margin-top:56px;flex-wrap:wrap}
+.days .week i{font-style:normal;font-family:var(--serif);font-weight:800;font-size:20px;width:52px;height:52px;
+  display:grid;place-items:center;border:2px dashed rgba(242,234,216,.35);color:rgba(242,234,216,.45)}
+.days .week i.open{border-style:solid;border-color:var(--mustard);color:var(--mustard)}
+.days .week i.today{background:var(--mustard);color:var(--indigo-deep)}
+.days .status{margin-top:38px;font-size:17px;font-weight:700;letter-spacing:.08em}
+.days .status b{color:var(--mustard)}
+@media(max-width:640px){.days{padding:110px 0 100px}.days .week{gap:6px}.days .week i{width:40px;height:40px;font-size:16px}.days .time{font-size:11.5vw;white-space:nowrap;letter-spacing:.04em}.days .time small{display:block;margin:6px 0 0;font-size:15px}}
+
+/* ---------- 店舗情報 ---------- */
+.info{background:var(--linen)}
+.info .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:start}
+.info .photo{height:500px}
+.info dl{margin-top:44px;border-top:2px dashed rgba(34,54,94,.4)}
+.info .row{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:22px 4px;border-bottom:2px dashed rgba(34,54,94,.4)}
+.info dt{font-weight:900;letter-spacing:.18em;color:var(--indigo)}
+.info dd{font-size:16.5px}
+.info dd .big-hours{font-family:var(--serif);font-weight:800;font-size:26px;color:var(--indigo-deep)}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-block;text-decoration:none;font-weight:900;letter-spacing:.08em;padding:16px 30px;font-size:15.5px;
+  transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-3px)}
+.btn.indigo{background:var(--indigo);color:var(--linen);box-shadow:0 10px 24px rgba(22,35,63,.25)}
+.btn.mustard{background:var(--mustard);color:var(--indigo-deep);box-shadow:0 10px 24px rgba(217,165,33,.35)}
+@media(max-width:860px){.info .grid{grid-template-columns:1fr;gap:48px}.info .photo{height:360px}
+  .info .row{grid-template-columns:96px 1fr}}
+
+/* ---------- フッター ---------- */
+footer{background:var(--indigo-deep);color:#cdd8ec;padding:70px 0 46px}
+footer .fname{font-family:var(--serif);font-weight:800;font-size:34px;color:var(--linen);letter-spacing:.05em}
+footer .fmeta{margin-top:14px;font-size:14px;line-height:2}
+footer .demo-note{margin-top:40px;padding-top:24px;border-top:2px dashed rgba(242,234,216,.3);
+  font-size:13px;line-height:1.9;color:#9fb0cf}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .sw,.btn{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="name">ecole.cozy</div>
+    <nav>
+      <a href="#air">布の空気</a>
+      <a href="#hand">手仕事</a>
+      <a href="#one">一杯と一品</a>
+      <a href="#info">店舗情報</a>
+    </nav>
+    <div class="hours">水・木・金 10:00–14:00</div>
+  </div>
+</header>
+
+<!-- ヒーロー：布の空気 -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>布と、糸と、<br><span class="y">一杯</span>と。</h1>
+      <p class="shop">ecole.cozy
+        <small>布地・雑貨＆カフェ ― 春日井市八事町</small>
+      </p>
+      <p class="lead">布地と雑貨、そしてカフェが、同じ場所にある小さなお店。
+        開くのは週に3日だけ。だからこそ、その4時間が特別になります。</p>
+      <span class="open-chip"><span class="dot"></span>水・木・金　10:00–14:00</span>
+    </div>
+    <div class="hero-photos">
+      <div class="block"></div>
+      <div class="main stitch"><img class="tone" src="https://images.pexels.com/photos/18359539/pexels-photo-18359539.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="藍やマスタードなど色とりどりの布地の反物が並ぶ様子"></div>
+      <div class="sub"><img class="tone" src="https://images.pexels.com/photos/9850823/pexels-photo-9850823.jpeg?auto=compress&cs=tinysrgb&w=900" alt="マスタード色など暖色の糸巻きが集まった様子"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 布見本スウォッチ -->
+<div class="swatches" aria-hidden="true">
+  <div class="sw">藍</div>
+  <div class="sw">布</div>
+  <div class="sw">糸</div>
+  <div class="sw">雑貨</div>
+  <div class="sw">珈琲</div>
+</div>
+
+<!-- 布の空気 -->
+<section class="air" id="air">
+  <div class="wrap grid">
+    <div class="reveal">
+      <h2 class="sec-title">布の<br><span class="y">空気</span>に、<br>触れる。</h2>
+      <p class="body-text">並んだ布地を眺めて、手に取って、色を合わせてみる。
+        雑貨をひとつ選ぶ時間も、この店ではゆっくり流れます。
+        急がない買いものが、ここにはあります。</p>
+    </div>
+    <div class="reveal">
+      <div class="photo stitch"><img class="tone" src="https://images.pexels.com/photos/6358788/pexels-photo-6358788.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="棚に並んだ淡い色の布地の反物"></div>
+      <p class="caption">布地と雑貨の並ぶ店内（イメージ写真）</p>
+    </div>
+  </div>
+</section>
+
+<!-- 手 -->
+<section class="hand" id="hand">
+  <div class="ghost" aria-hidden="true">手</div>
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="photo stitch stitch-dark"><img class="tone" src="https://images.pexels.com/photos/3738094/pexels-photo-3738094.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="ミシンをかける手元"></div>
+    </div>
+    <div class="reveal">
+      <h2 class="sec-title">手の<br>ぬくもり。</h2>
+      <p class="body-text">まるで一針ずつ進むステッチみたいに——
+        そんなふうに例えたくなるほど、この店の時間はゆっくり流れます。
+        布や糸を眺めるひとときが、店の空気をつくっています。</p>
+      <svg class="thread" viewBox="0 0 420 60" aria-hidden="true">
+        <path id="threadPath" d="M4 44 C 90 6, 170 58, 250 26 S 380 14, 408 30"/>
+        <circle class="needle" id="needleDot" r="6" cx="4" cy="44"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 一品 -->
+<section class="one" id="one">
+  <div class="wrap grid">
+    <div class="reveal">
+      <h2 class="sec-title">一杯と、<br>一品と。</h2>
+      <p class="body-text">布を選んだあとは、カフェでひと息。
+        一杯を味わいながら、今日出会った布や雑貨のことを考える。
+        布地・雑貨とカフェが同居しているからこその、過ごし方です。</p>
+      <p class="caption">その日の様子は Instagram でご覧ください。</p>
+      <div class="btns">
+        <a class="btn indigo" href="https://www.instagram.com/ecole.cozy/" target="_blank" rel="noopener">Instagram を見る</a>
+      </div>
+    </div>
+    <div class="photos reveal">
+      <div class="a stitch"><img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="ラテアートのカップを手に持つ様子"></div>
+      <div class="b stitch"><img class="tone" src="https://images.pexels.com/photos/34851017/pexels-photo-34851017.jpeg?auto=compress&cs=tinysrgb&w=900" alt="藍色の織り布の質感"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 開店曜日 -->
+<section class="days" id="days">
+  <div class="wrap">
+    <p class="note">開くのは、週に3日だけ</p>
+    <div class="big" aria-label="水曜・木曜・金曜">
+      <span data-day="3">水</span><span class="sep">・</span><span data-day="4">木</span><span class="sep">・</span><span data-day="5">金</span>
+    </div>
+    <p class="time">10:00–14:00<small>の4時間</small></p>
+    <div class="week" aria-hidden="true">
+      <i data-day="1">月</i><i data-day="2">火</i><i class="open" data-day="3">水</i><i class="open" data-day="4">木</i><i class="open" data-day="5">金</i><i data-day="6">土</i><i data-day="0">日</i>
+    </div>
+    <p class="status" id="status">水・木・金 10:00–14:00 に開いています。</p>
+  </div>
+</section>
+
+<!-- 店舗情報 -->
+<section class="info" id="info">
+  <div class="wrap grid">
+    <div class="reveal">
+      <h2 class="sec-title">店舗情報</h2>
+      <dl>
+        <div class="row"><dt>店名</dt><dd>ecole.cozy（布地・雑貨＆カフェ）</dd></div>
+        <div class="row"><dt>営業日</dt><dd><span class="big-hours">水・木・金</span><br>10:00–14:00 のみ営業</dd></div>
+        <div class="row"><dt>住所</dt><dd>〒486-0836<br>春日井市八事町3-55-2<br>マンションいづみ100</dd></div>
+        <div class="row"><dt>Instagram</dt><dd>@ecole.cozy</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn mustard" href="https://www.google.com/maps/search/?api=1&query=%E6%98%A5%E6%97%A5%E4%BA%95%E5%B8%82%E5%85%AB%E4%BA%8B%E7%94%BA3-55-2%20ecole.cozy" target="_blank" rel="noopener">Googleマップで場所を見る</a>
+        <a class="btn indigo" href="https://www.instagram.com/ecole.cozy/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="photo stitch stitch-dark"><img class="tone" src="https://images.pexels.com/photos/4621899/pexels-photo-4621899.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="窓辺の棚に布をしまう様子"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="fname">ecole.cozy</p>
+    <p class="fmeta">布地・雑貨＆カフェ<br>
+      〒486-0836 春日井市八事町3-55-2 マンションいづみ100<br>
+      水・木・金 10:00–14:00</p>
+    <p class="demo-note">これは制作サンプル（デモ）です。店舗の公式サイトではありません。
+      掲載写真はイメージ写真（Pexels）で、実際の店内・商品とは異なります。
+      最新の営業情報は店舗の Instagram（@ecole.cozy）をご確認ください。</p>
+  </div>
+</footer>
+
+<script>
+// スクロールで要素を出す
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: .18 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ステッチ線：スクロールで糸が伸び、針先の点が進む
+const path = document.getElementById('threadPath');
+const dot = document.getElementById('needleDot');
+if (path && dot) {
+  const len = path.getTotalLength();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const draw = p => {
+    path.style.strokeDasharray = '7 7';
+    path.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+    const pt = path.getPointAtLength(len * p);
+    dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+  };
+  if (reduced) { draw(1); }
+  else {
+    draw(0);
+    const tio = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        tio.disconnect();
+        const t0 = performance.now(), dur = 2200;
+        const step = t => {
+          const p = Math.min((t - t0) / dur, 1);
+          draw(1 - Math.pow(1 - p, 3));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: .1 });
+    setTimeout(() => { if (path.style.clipPath.includes('100%')) draw(1); }, 6000);
+    tio.observe(path);
+  }
+}
+
+// 今日が開店日かどうか（日本時間）
+(function () {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Tokyo', weekday: 'short', hour: 'numeric', hourCycle: 'h23'
+  }).formatToParts(new Date());
+  const wd = parts.find(p => p.type === 'weekday').value;
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(wd); // 0=日 ... 6=土（JST）
+  const hourJst = (+parts.find(p => p.type === 'hour').value) % 24;
+  const open = [3, 4, 5];
+  document.querySelectorAll('[data-day]').forEach(el => {
+    if (+el.dataset.day === day) el.classList.add('today');
+  });
+  const names = ['日', '月', '火', '水', '木', '金', '土'];
+  const st = document.getElementById('status');
+  if (open.includes(day)) {
+    const h = hourJst;
+    st.innerHTML = h < 10 ? '今日は<b>開店日</b>です。10:00 から開きます。'
+      : h < 14 ? '今日は<b>開店日</b>です。14:00 まで開いています。'
+      : '今日の営業は終わりました。次の開店日にお待ちしています。';
+  } else {
+    let add = 1;
+    while (!open.includes((day + add) % 7)) add++;
+    st.innerHTML = `次の開店は <b>${names[(day + add) % 7]}曜日 10:00</b> です。`;
+  }
+})();
+</script>
+</body>
+</html>
