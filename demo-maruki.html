@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARUKI｜有松の旧家屋で、日本茶と米粉のおやつ（制作サンプル）</title>
+<meta name="description" content="名古屋市緑区有松の日本茶スタンド／週末カフェ MARUKI の制作サンプル。抹茶ラテ、ほうじ茶ラテ、注文後に餡を詰める最中、米粉スイーツ。木〜日営業、月〜水定休。">
+<link rel="canonical" href="https://winusami6037-ops.github.io/demo-maruki.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MARUKI｜有松の旧家屋で、日本茶と米粉のおやつ">
+<meta property="og:description" content="名古屋市緑区有松3001番地2。日本茶スタンド／旧家屋の週末カフェ。抹茶ラテ・ほうじ茶ラテ・最中・米粉スイーツ。">
+<meta property="og:url" content="https://winusami6037-ops.github.io/demo-maruki.html">
+<meta property="og:image" content="https://images.pexels.com/photos/25686145/pexels-photo-25686145.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MARUKI｜有松の旧家屋で、日本茶と米粉のおやつ">
+<meta name="twitter:description" content="名古屋市緑区有松の日本茶スタンド／週末カフェ。木〜日営業、月〜水定休。">
+<meta name="twitter:image" content="https://images.pexels.com/photos/25686145/pexels-photo-25686145.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"MARUKI","description":"日本茶スタンド／有松の旧家屋の週末カフェ","address":{"@type":"PostalAddress","streetAddress":"有松3001番地2","addressLocality":"名古屋市緑区","addressRegion":"愛知県","addressCountry":"JP"},"sameAs":["https://www.instagram.com/maruki_arimatsu/"],"servesCuisine":"日本茶・米粉スイーツ"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kinari:#f4f0e2;      /* ベース1 生成り */
+  --sumi:#2a251d;        /* ベース2 墨茶 */
+  --matcha:#3c6331;      /* アクセント 抹茶（面で使う） */
+  --matcha-deep:#24401f;
+  --line:rgba(42,37,29,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--kinari);color:var(--sumi);font-family:"Zen Kaku Gothic New",sans-serif;font-size:16.5px;line-height:1.95;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.03) brightness(1.01)}
+a{color:inherit}
+.mincho{font-family:"Shippori Mincho B1",serif}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:18px clamp(20px,4vw,56px);mix-blend-mode:difference;color:#fff}
+header .logo{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.34em;font-size:17px}
+header nav{display:flex;gap:28px;font-size:12.5px;letter-spacing:.18em}
+header nav a{text-decoration:none;opacity:.92}
+@media(max-width:640px){header nav{display:none}}
+
+/* ---------- hero : 左に生成りの面＋縦書き、右に旧家屋の街並み ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(320px,42%) 1fr;position:relative}
+.hero-text{padding:clamp(110px,16vh,170px) clamp(24px,4.5vw,64px) 64px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero-text .place{font-size:13px;letter-spacing:.32em;margin-bottom:34px}
+.hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(44px,5.6vw,84px);line-height:1.28;letter-spacing:.04em}
+.hero h1 .green{color:var(--matcha)}
+.hero .lead{margin-top:36px;max-width:30em;font-size:16px}
+.hero .hours{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;line-height:1.9}
+.hero .hours b{font-family:"Shippori Mincho B1",serif;font-size:19px;letter-spacing:.06em}
+.hero-photo{position:relative;min-height:60svh}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(36,64,31,.18),transparent 34%)}
+/* 崩しはここ1か所：写真に重なる縦書きの札 */
+.hero-tag{position:absolute;z-index:3;left:calc(42% - 34px);top:18vh;background:var(--matcha);color:var(--kinari);
+  writing-mode:vertical-rl;font-family:"Shippori Mincho B1",serif;font-weight:700;letter-spacing:.42em;
+  font-size:clamp(16px,1.6vw,21px);padding:30px 14px}
+.ghost{position:absolute;z-index:1;left:-.06em;bottom:-.32em;font-family:"Shippori Mincho B1",serif;font-weight:800;
+  font-size:clamp(120px,17vw,260px);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(60,99,49,.17);pointer-events:none;white-space:nowrap}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .hero-photo{order:-1;min-height:52svh}
+  .hero-tag{left:auto;right:18px;top:12vh}
+  .hero-text{padding-top:56px}
+}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- 世界観の流れ：街並み → 点てる手 → 一杯 ---------- */
+.flow{padding:clamp(110px,15vw,190px) clamp(20px,6vw,88px) clamp(70px,9vw,120px);max-width:1440px;margin:0 auto}
+.flow h2,.sec h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(34px,4.6vw,62px);line-height:1.4;letter-spacing:.03em}
+.flow .intro{margin-top:28px;max-width:38em}
+.steps{margin-top:clamp(64px,8vw,110px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.4vw,52px)}
+.step:nth-child(2){margin-top:72px}
+.step:nth-child(3){margin-top:144px}
+.step figure{aspect-ratio:3/4;overflow:hidden}
+.step figure img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.step:hover figure img{transform:scale(1.05)}
+.step .num{font-family:"Shippori Mincho B1",serif;font-size:15px;color:var(--matcha);letter-spacing:.3em;margin:26px 0 6px}
+.step h3{font-family:"Shippori Mincho B1",serif;font-size:clamp(21px,2vw,27px);font-weight:700;line-height:1.5}
+.step p{margin-top:10px;font-size:15px;max-width:26em}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.step:nth-child(2),.step:nth-child(3){margin-top:0}.step figure{aspect-ratio:4/3}}
+
+/* ---------- 最中アニメ（スクロールで餡が挟まる） ---------- */
+.monaka{background:var(--matcha);color:var(--kinari);padding:clamp(110px,14vw,180px) clamp(20px,6vw,88px)}
+.monaka-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.monaka h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(34px,4.6vw,60px);line-height:1.42}
+.monaka p{margin-top:28px;max-width:32em}
+.stage{position:relative;height:min(56vw,430px)}
+.shell,.anko{position:absolute;left:50%;width:min(72%,380px);aspect-ratio:2.15/1;border-radius:50%;transform:translateX(-50%)}
+.shell{background:#d9b77c;box-shadow:inset 0 -14px 24px rgba(122,84,32,.35),inset 0 10px 18px rgba(255,244,214,.65)}
+.shell.top{top:6%;transition:transform 1.5s cubic-bezier(.25,.8,.25,1)}
+.shell.bottom{bottom:6%;transition:transform 1.5s cubic-bezier(.25,.8,.25,1)}
+.anko{top:50%;height:15%;aspect-ratio:auto;background:#4a2c20;transform:translate(-50%,-50%) scaleX(.2);opacity:0;transition:all 1.3s cubic-bezier(.25,.8,.25,1) .25s}
+.stage.on .shell.top{transform:translate(-50%,52%)}
+.stage.on .shell.bottom{transform:translate(-50%,-52%)}
+.stage.on .anko{transform:translate(-50%,-50%) scaleX(1);opacity:1}
+.stage figcaption{position:absolute;left:0;right:0;bottom:-44px;text-align:center;font-size:13px;letter-spacing:.22em;opacity:.85}
+@media(max-width:860px){.monaka-inner{grid-template-columns:1fr}.stage{margin-bottom:44px}}
+
+/* ---------- お品書き（価格なし・一覧は流れのあと） ---------- */
+.sec{padding:clamp(110px,14vw,180px) clamp(20px,6vw,88px);max-width:1240px;margin:0 auto}
+.menu{margin-top:clamp(52px,7vw,88px);display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(48px,6vw,96px)}
+.menu li{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+  padding:26px 2px;border-bottom:1px solid var(--line)}
+.menu .name{font-family:"Shippori Mincho B1",serif;font-size:clamp(19px,2vw,24px);font-weight:700}
+.menu .note{font-size:13.5px;text-align:right;opacity:.78;max-width:15em;line-height:1.7}
+.menu-photo{margin-top:clamp(56px,7vw,92px);aspect-ratio:21/9;overflow:hidden}
+@media(max-width:860px){.menu{grid-template-columns:1fr}.menu-photo{aspect-ratio:4/3}}
+
+/* ---------- 紹介動画 ---------- */
+.movie{background:var(--sumi);color:var(--kinari);padding:clamp(110px,14vw,180px) clamp(20px,6vw,88px)}
+.movie-inner{max-width:1040px;margin:0 auto}
+.movie h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1.45}
+.movie p{margin-top:24px;max-width:36em;opacity:.92}
+.movie .frame{margin-top:clamp(44px,6vw,72px);aspect-ratio:16/9;background:#171410}
+.movie video{width:100%;height:100%;display:block;object-fit:cover}
+
+/* ---------- 店舗情報・CTA ---------- */
+.info{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(44px,6vw,96px);align-items:start}
+.info table{width:100%;border-collapse:collapse;margin-top:8px}
+.info th,.info td{text-align:left;vertical-align:top;padding:20px 4px;border-bottom:1px solid var(--line);font-size:15.5px}
+.info th{font-family:"Shippori Mincho B1",serif;letter-spacing:.24em;font-weight:700;width:8.5em;white-space:nowrap}
+.cta{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.btn{display:flex;justify-content:space-between;align-items:center;text-decoration:none;
+  padding:22px 26px;font-weight:700;letter-spacing:.08em;transition:transform .35s ease,background .35s ease,color .35s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--matcha);color:var(--kinari)}
+.btn.solid:hover{background:var(--matcha-deep)}
+.btn.ghostbtn{border:1px solid var(--sumi)}
+.btn.ghostbtn:hover{background:var(--sumi);color:var(--kinari)}
+.btn span:last-child{font-family:"Shippori Mincho B1",serif}
+@media(max-width:860px){.info{grid-template-columns:1fr}}
+
+footer{background:var(--matcha-deep);color:var(--kinari);padding:72px clamp(20px,6vw,88px) 56px}
+footer .f-logo{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.34em;font-size:20px}
+footer p{margin-top:18px;font-size:13px;line-height:1.9;opacity:.86;max-width:52em}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MARUKI</div>
+  <nav>
+    <a href="#flow">店のこと</a>
+    <a href="#menu">お品書き</a>
+    <a href="#movie">紹介動画</a>
+    <a href="#info">店舗情報</a>
+  </nav>
+</header>
+
+<!-- ヒーロー：言うことはひとつ -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="place rv">名古屋市緑区・有松</p>
+    <h1 class="rv d1">旧家屋で、<br><span class="green">日本茶</span>を<br>どうぞ。</h1>
+    <p class="lead rv d2">有松の旧家屋で開く、日本茶スタンドと週末カフェ。抹茶ラテとほうじ茶ラテ、注文を受けてから餡を詰める最中、米粉のおやつをご用意しています。</p>
+    <p class="hours rv d2"><b>木曜〜日曜</b>　9:30–18:00（掲載情報）<br>月曜〜水曜　定休<br><small>Instagramでは10:00–18:00・売り切れ次第終了と案内されています。最新の営業情報はInstagramでご確認ください。</small></p>
+  </div>
+  <div class="hero-photo">
+    <img src="https://images.pexels.com/photos/7146295/pexels-photo-7146295.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="木造の家並みが続く、旧家屋のある街並みのイメージ写真" fetchpriority="high">
+  </div>
+  <div class="hero-tag">有松・日本茶スタンド</div>
+  <div class="ghost" aria-hidden="true">MARUKI</div>
+</section>
+
+<!-- 世界観の流れ：街並み → 点てる手 → 一杯 -->
+<section class="flow" id="flow">
+  <h2 class="rv">のれんの向こうは、<br>お茶の時間です。</h2>
+  <p class="intro rv d1">有松の街並みに残る旧家屋。その一角で、週の後半だけ開く小さなお茶の店です。まずは店の空気から、順にどうぞ。</p>
+  <div class="steps">
+    <article class="step rv">
+      <figure><img src="https://images.pexels.com/photos/8474184/pexels-photo-8474184.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="茶筅で抹茶を点てる手元のイメージ写真" loading="lazy"></figure>
+      <p class="num">一</p>
+      <h3>点てる、手。</h3>
+      <p>抹茶は注文ごとに点てます。茶筅の音と、立ちのぼる香りから一杯が始まります。</p>
+    </article>
+    <article class="step rv d1">
+      <figure><img src="https://images.pexels.com/photos/25686145/pexels-photo-25686145.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="層になった抹茶ラテのイメージ写真" loading="lazy"></figure>
+      <p class="num">二</p>
+      <h3>緑と白の、層。</h3>
+      <p>看板は抹茶ラテとほうじ茶ラテ。お茶の濃さとミルクの甘さが、グラスの中で重なります。</p>
+    </article>
+    <article class="step rv d2">
+      <figure><img src="https://images.pexels.com/photos/31393442/pexels-photo-31393442.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="黒い皿に並ぶ和菓子のイメージ写真" loading="lazy"></figure>
+      <p class="num">三</p>
+      <h3>お茶に、甘いもの。</h3>
+      <p>最中やチーズケーキ、米粉のスイーツ。お茶と一緒に、ゆっくりどうぞ。</p>
+    </article>
+  </div>
+</section>
+
+<!-- 最中：スクロールで餡が挟まる -->
+<section class="monaka">
+  <div class="monaka-inner">
+    <div class="rv">
+      <h2>最中は、注文を<br>受けてから。</h2>
+      <p>MARUKIの最中は、注文後に餡を詰めてお渡しします。皮のパリッとした食感は、詰めたてだからこそ。お茶のお供に、ぜひ。</p>
+    </div>
+    <figure class="stage" id="monakaStage" aria-label="最中の皮に餡が挟まるアニメーション">
+      <div class="shell top"></div>
+      <div class="anko"></div>
+      <div class="shell bottom"></div>
+      <figcaption>皮 ― 餡 ― 皮、詰めたてをどうぞ</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- お品書き -->
+<section class="sec" id="menu">
+  <h2 class="rv">お品書き</h2>
+  <ul class="menu">
+    <li class="rv"><span class="name">抹茶ラテ</span><span class="note">点てたての抹茶とミルク</span></li>
+    <li class="rv"><span class="name">ほうじ茶ラテ</span><span class="note">香ばしいほうじ茶のラテ</span></li>
+    <li class="rv"><span class="name">最中</span><span class="note">注文後に餡を詰めます</span></li>
+    <li class="rv"><span class="name">ほうじ茶チーズケーキ</span><span class="note">お茶と合わせる一品</span></li>
+    <li class="rv"><span class="name">抹茶チーズケーキ</span><span class="note">お茶と合わせる一品</span></li>
+    <li class="rv"><span class="name">米粉スイーツ</span><span class="note">その日のおやつは店頭で</span></li>
+  </ul>
+  <figure class="menu-photo rv">
+    <img src="https://images.pexels.com/photos/5946966/pexels-photo-5946966.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="抹茶ラテとケーキが並ぶ木のテーブルのイメージ写真" loading="lazy">
+  </figure>
+</section>
+
+<!-- 紹介動画（お店の写真で作った紹介動画） -->
+<section class="movie" id="movie">
+  <div class="movie-inner">
+    <h2 class="rv">お店の写真で作った、<br>紹介動画です。</h2>
+    <p class="rv d1">MARUKIの公開写真をもとに作った、短い紹介動画です。店の雰囲気を、来店前にのぞいてみてください。</p>
+    <div class="frame rv d1">
+      <video controls playsinline preload="metadata" poster="video-maruki-poster.jpg" src="video-maruki.mp4"></video>
+    </div>
+  </div>
+</section>
+
+<!-- 店舗情報 -->
+<section class="sec" id="info">
+  <div class="info">
+    <div class="rv">
+      <h2>店舗情報</h2>
+      <table>
+        <tr><th>店名</th><td>MARUKI（日本茶スタンド／週末カフェ）</td></tr>
+        <tr><th>住所</th><td>名古屋市緑区有松3001番地2</td></tr>
+        <tr><th>営業日</th><td>木曜〜日曜<br><small>月曜〜水曜は定休です</small></td></tr>
+        <tr><th>営業時間</th><td>9:30–18:00（掲載情報）<br><small>Instagramでは10:00–18:00・売り切れ次第終了と案内されています。最新情報はInstagramでご確認ください。</small></td></tr>
+      </table>
+    </div>
+    <div class="cta rv d1">
+      <a class="btn solid" href="https://www.instagram.com/maruki_arimatsu/" target="_blank" rel="noopener"><span>Instagramで最新情報を見る</span><span>@maruki_arimatsu</span></a>
+      <a class="btn ghostbtn" href="https://www.google.com/maps/search/?api=1&query=MARUKI+%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%B7%91%E5%8C%BA%E6%9C%89%E6%9D%BE3001%E7%95%AA%E5%9C%B02" target="_blank" rel="noopener"><span>Googleマップで場所を見る</span><span>地図</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">MARUKI</div>
+  <p>名古屋市緑区有松3001番地2／木曜〜日曜営業、月曜〜水曜定休。営業時間の最新情報はInstagram（@maruki_arimatsu）でご確認ください。</p>
+  <p>※このページはホームページ制作のサンプル（デモ）です。MARUKIの公式サイトではありません。掲載写真はフリー素材によるイメージ写真で、実際の店舗・商品とは異なります。</p>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const stage=document.getElementById('monakaStage');
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){stage.classList.add('on');o.disconnect()}})},{threshold:.45}).observe(stage);
+</script>
+</body>
+</html>

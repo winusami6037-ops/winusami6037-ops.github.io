@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>しあわせのパンtoki｜西春駅前のパン屋（デモ）</title>
+<meta name="description" content="北名古屋市西春駅前1丁目24、月〜土7:30–21:30営業のベーカリー「しあわせのパンtoki」のホームページデモです。">
+<link rel="canonical" href="https://winusami6037-ops.github.io/demo-toki.html">
+<meta property="og:type" content="website"><meta property="og:title" content="しあわせのパンtoki｜西春駅前のパン屋">
+<meta property="og:description" content="朝7時半から夜9時半まで。西春駅前のベーカリー。">
+<meta property="og:url" content="https://winusami6037-ops.github.io/demo-toki.html">
+<meta property="og:image" content="https://images.pexels.com/photos/30888631/pexels-photo-30888631.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"しあわせのパンtoki","telephone":"0568-21-0015","address":{"@type":"PostalAddress","addressLocality":"北名古屋市","streetAddress":"西春駅前1丁目24","addressCountry":"JP"},"openingHours":"Mo-Sa 07:30-21:30","sameAs":["https://www.instagram.com/shiawasenopantoki/"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF4E2;--brown:#2E1C11;--red:#E8442E;--sand:#F3DFC2}
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"Zen Kaku Gothic New",sans-serif;background:var(--cream);color:var(--brown);line-height:1.9;overflow-x:hidden}
+img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08) contrast(1.03) sepia(.12)}
+a{color:inherit}
+.ticker{background:var(--brown);color:var(--cream);overflow:hidden;white-space:nowrap;padding:.45rem 0;font-weight:700;letter-spacing:.12em;font-size:.85rem}
+.ticker div{display:inline-block;animation:tick 26s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:92svh}
+.hero-text{background:var(--red);color:#FFF8EC;padding:clamp(2.5rem,7vw,6rem);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.ghost{position:absolute;right:-.1em;bottom:-.28em;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:clamp(7rem,18vw,17rem);color:rgba(255,248,236,.14);line-height:1;pointer-events:none}
+h1{font-family:"M PLUS Rounded 1c";font-weight:800;font-size:clamp(2.9rem,7.2vw,6.2rem);line-height:1.14;letter-spacing:.01em}
+h1 .time{display:block;font-size:.62em;margin-top:.5rem}
+.hero-text p{margin-top:2rem;font-size:clamp(1rem,1.6vw,1.2rem);max-width:30em;font-weight:500}
+.hero-photo{min-height:55svh;position:relative}.hero-photo img{position:absolute;inset:0}
+.badge{position:absolute;left:1.2rem;bottom:1.2rem;background:var(--cream);padding:.6rem 1.1rem;border-radius:999px;font-weight:900;box-shadow:0 10px 30px rgba(46,28,17,.25)}
+section{padding:clamp(5rem,11vw,9.5rem) clamp(1.4rem,7vw,7rem)}
+h2{font-family:"M PLUS Rounded 1c";font-weight:800;font-size:clamp(2.2rem,5.5vw,4.4rem);line-height:1.25;margin-bottom:2.6rem}
+.lead{font-size:clamp(1.05rem,1.8vw,1.3rem);max-width:36em}
+/* 一日の流れ */
+.day{background:var(--cream)}
+.timeline{margin-top:4rem;border-top:3px solid var(--brown);position:relative;padding-top:0}
+.timeline .fill{position:absolute;top:-3px;left:0;height:3px;background:var(--red);width:0}
+.stops{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.stop{padding-top:2rem;position:relative}.stop::before{content:"";position:absolute;top:-11px;left:0;width:19px;height:19px;border-radius:50%;background:var(--cream);border:5px solid var(--red)}
+.stop b{font-family:"M PLUS Rounded 1c";font-size:clamp(2rem,4vw,3.2rem);color:var(--red);display:block;line-height:1.1}
+.stop h3{font-size:1.3rem;margin:.7rem 0 .4rem}
+.scenes{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.2rem;margin-top:4.5rem}
+.scenes figure{aspect-ratio:4/5;overflow:hidden;border-radius:1.4rem}.scenes figure:first-child{aspect-ratio:auto;grid-row:span 1}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* サンドイッチ積み上がり */
+.stack-sec{background:var(--brown);color:var(--cream)}
+.stack-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.stack{position:relative;height:340px}
+.layer{position:absolute;left:50%;width:min(420px,88%);height:58px;transform:translateX(-50%);border-radius:999px 999px 26px 26px;transition:transform .2s linear}
+.l1{bottom:0;background:#E8A94E}.l2{bottom:52px;background:#7FA653;height:34px}.l3{bottom:82px;background:#E8442E;height:34px}.l4{bottom:112px;background:#F6D98B;height:34px}.l5{bottom:142px;background:#E8A94E;border-radius:220px 220px 26px 26px;height:110px}
+.stack-sec p{max-width:32em}
+/* メニュー＝時刻表 */
+.menu{background:var(--sand)}
+.rows{border-top:2px solid var(--brown)}
+.row{display:flex;align-items:baseline;gap:1.4rem;padding:1.5rem .4rem;border-bottom:2px solid rgba(46,28,17,.25);transition:background .3s,padding-left .3s}
+.row:hover{background:rgba(255,244,226,.75);padding-left:1.2rem}
+.row .no{font-family:"M PLUS Rounded 1c";font-weight:800;color:var(--red);font-size:1.1rem}
+.row h3{font-size:clamp(1.5rem,3.4vw,2.4rem);font-family:"M PLUS Rounded 1c";font-weight:800}
+.row span{margin-left:auto;text-align:right;font-weight:500}
+/* 店舗情報 */
+.info{background:var(--red);color:#FFF8EC}
+.info-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:start}
+.info dl{display:grid;grid-template-columns:7em 1fr;gap:1rem 1.5rem;font-size:1.08rem}
+.info dt{font-weight:900}.info a{text-decoration:underline;text-underline-offset:4px}
+.cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:3rem}
+.btn{display:inline-block;padding:1rem 2rem;border-radius:999px;font-weight:900;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-w{background:#FFF8EC;color:var(--red)}.btn-o{border:2px solid #FFF8EC;color:#FFF8EC}
+footer{background:var(--brown);color:rgba(255,244,226,.75);padding:2.6rem clamp(1.4rem,7vw,7rem);font-size:.88rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-photo{min-height:52svh;order:-1}.stops,.stack-wrap,.info-grid{grid-template-columns:1fr}.scenes{grid-template-columns:1fr 1fr}.scenes figure:first-child{grid-column:span 2;aspect-ratio:16/10}.row span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="ticker" aria-hidden="true"><div>西春駅前　月〜土 7:30–21:30　日曜定休　サンドイッチ　マヌルパン　マフィン　あんバター　コルネカスタード　西春駅前　月〜土 7:30–21:30　日曜定休　サンドイッチ　マヌルパン　マフィン　あんバター　コルネカスタード　</div></div>
+<header class="hero">
+ <div class="hero-text"><div class="ghost" aria-hidden="true">toki</div>
+  <h1>しあわせの<br>パンtoki<span class="time">朝7時半から、夜9時半まで。</span></h1>
+  <p>西春駅前で、朝の通勤にも、夜の帰り道にも。月曜から土曜まで、長く開いているパン屋です。</p>
+ </div>
+ <div class="hero-photo"><img src="https://images.pexels.com/photos/30888631/pexels-photo-30888631.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="棚に並ぶ焼きたてパンのイメージ"><div class="badge">西春駅前1丁目24</div></div>
+</header>
+
+<section class="day">
+ <h2 class="reveal">駅前の一日に、<br>パンがある。</h2>
+ <p class="lead reveal">開店は朝7時30分、閉店は夜9時30分。14時間開いているから、「あとで寄ろう」がそのまま叶います。</p>
+ <div class="timeline"><div class="fill" id="fill"></div><div class="stops">
+  <div class="stop reveal"><b>7:30</b><h3>朝、駅へ向かう前に</h3><p>一日の始まりに、焼きたての香りと一緒に。</p></div>
+  <div class="stop reveal"><b>12:00</b><h3>お昼はサンドイッチ</h3><p>看板のサンドイッチで、午後の力に。</p></div>
+  <div class="stop reveal"><b>21:30</b><h3>夜、帰り道に</h3><p>明日の朝の分まで、夜のうちにどうぞ。</p></div>
+ </div></div>
+ <div class="scenes">
+  <figure class="reveal"><img loading="lazy" src="https://images.pexels.com/photos/3892469/pexels-photo-3892469.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="クロワッサンのイメージ"></figure>
+  <figure class="reveal"><img loading="lazy" src="https://images.pexels.com/photos/1070946/pexels-photo-1070946.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="焼き上がったパンのイメージ"></figure>
+  <figure class="reveal"><img loading="lazy" src="https://images.pexels.com/photos/5112583/pexels-photo-5112583.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="サンドイッチのイメージ"></figure>
+ </div>
+</section>
+
+<section class="stack-sec"><div class="stack-wrap">
+ <div><h2 class="reveal">重ねるほど、<br>しあわせ。</h2>
+ <p class="reveal">スクロールすると、サンドイッチが一層ずつ重なります。tokiの看板、サンドイッチ。具材の重なりが、そのまま一口の満足になります。</p></div>
+ <div class="stack" id="stack" aria-hidden="true">
+  <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div><div class="layer l4"></div><div class="layer l5"></div>
+ </div>
+</div></section>
+
+<section class="menu">
+ <h2 class="reveal">看板メニュー</h2>
+ <div class="rows">
+  <div class="row reveal"><span class="no">01</span><h3>サンドイッチ</h3><span>お昼の主役</span></div>
+  <div class="row reveal"><span class="no">02</span><h3>マヌルパン</h3><span>にんにくの香り</span></div>
+  <div class="row reveal"><span class="no">03</span><h3>マフィン</h3><span>おやつに</span></div>
+  <div class="row reveal"><span class="no">04</span><h3>あんバター</h3><span>甘さとしょっぱさ</span></div>
+  <div class="row reveal"><span class="no">05</span><h3>コルネカスタード</h3><span>クリームたっぷり</span></div>
+ </div>
+ <p style="margin-top:2rem">その日の焼き上がりは、Instagramでご確認ください。</p>
+</section>
+
+<section class="info">
+ <h2 class="reveal">店舗情報</h2>
+ <div class="info-grid">
+  <dl>
+   <dt>店名</dt><dd>しあわせのパンtoki</dd>
+   <dt>住所</dt><dd>北名古屋市西春駅前1丁目24</dd>
+   <dt>営業時間</dt><dd>月〜土 7:30–21:30</dd>
+   <dt>定休日</dt><dd>日曜</dd>
+   <dt>電話</dt><dd><a href="tel:0568210015">0568-21-0015</a></dd>
+  </dl>
+  <div>
+   <p>西春駅前。朝から夜まで開いているので、通勤・通学・買い物のついでにどうぞ。</p>
+   <div class="cta">
+    <a class="btn btn-w" href="https://www.instagram.com/shiawasenopantoki/" target="_blank" rel="noopener">Instagramを見る</a>
+    <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=%E3%81%97%E3%81%82%E3%82%8F%E3%81%9B%E3%81%AE%E3%83%91%E3%83%B3toki+%E5%8C%97%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E8%A5%BF%E6%98%A5%E9%A7%85%E5%89%8D1%E4%B8%81%E7%9B%AE24" target="_blank" rel="noopener">Googleマップで見る</a>
+   </div>
+  </div>
+ </div>
+</section>
+<footer>※本ページはホームページ制作の提案用デモです。公式サイトではありません。写真はフリー素材によるイメージです。営業時間等の最新情報は店舗へご確認ください。</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const fill=document.getElementById('fill'),stack=document.getElementById('stack'),layers=[...stack.children];
+function onScroll(){
+ const tl=fill.parentElement.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.8-tl.top)/tl.height));
+ fill.style.width=(p*100)+'%';
+ const r=stack.getBoundingClientRect(),q=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.9)));
+ layers.forEach((l,i)=>{const off=(1-Math.min(1,Math.max(0,q*1.6-i*.14)))*-(90+i*55);l.style.transform=`translateX(-50%) translateY(${off}px)`});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script></body></html>

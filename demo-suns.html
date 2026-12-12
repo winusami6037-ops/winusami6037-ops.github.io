@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUNS COFFEE STAND｜朝8時、港栄でコーヒーを（制作サンプル）</title>
+<meta name="description" content="名古屋市港区港栄のコーヒースタンド SUNS COFFEE STAND の制作サンプル。火〜日8:00–18:00、月曜定休。モーニング8:00–11:00、クロックムッシュ、手作りティラミス、シングルオリジンコーヒーと豆販売。">
+<link rel="canonical" href="https://winusami6037-ops.github.io/demo-suns.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SUNS COFFEE STAND｜朝8時、港栄でコーヒーを">
+<meta property="og:description" content="名古屋市港区港栄3-2-28。火〜日8:00–18:00、月曜定休。モーニング8:00–11:00。">
+<meta property="og:url" content="https://winusami6037-ops.github.io/demo-suns.html">
+<meta property="og:image" content="https://images.pexels.com/photos/6205636/pexels-photo-6205636.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SUNS COFFEE STAND｜朝8時、港栄でコーヒーを">
+<meta name="twitter:description" content="名古屋市港区港栄のコーヒースタンド。モーニング8:00–11:00、クロックムッシュと手作りティラミス。">
+<meta name="twitter:image" content="https://images.pexels.com/photos/6205636/pexels-photo-6205636.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"SUNS COFFEE STAND","description":"コーヒースタンド。モーニング、クロックムッシュ、手作りティラミス、シングルオリジンコーヒー・豆販売","telephone":"052-387-9545","address":{"@type":"PostalAddress","streetAddress":"港栄3-2-28","addressLocality":"名古屋市港区","addressRegion":"愛知県","addressCountry":"JP"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"18:00"},"sameAs":["https://www.instagram.com/suns_coffeestand/"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf5ea;   /* ベース1 */
+  --navy:#17334d;    /* ベース2 */
+  --sun:#f2b705;     /* アクセント（面で使う） */
+  --ink:#1d1a14;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;font-size:16.5px;line-height:1.9;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.02) contrast(1.04)}
+a{color:inherit}
+.en{font-family:"Archivo",sans-serif}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marquee-track{animation:none!important}.badge{animation:none!important}}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:16px clamp(18px,4vw,52px);color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+header .logo{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.14em;font-size:18px}
+header .logo i{font-style:normal;color:var(--sun)}
+header nav{display:flex;gap:26px;font-size:12.5px;font-weight:700;letter-spacing:.14em}
+header nav a{text-decoration:none}
+@media(max-width:640px){header nav{display:none}}
+
+/* ---------- hero : 動画全面＋特大SUNS＋黄色の帯 ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,36,.72),rgba(10,22,36,.08) 52%,rgba(10,22,36,.28))}
+.hero-inner{position:relative;z-index:2;padding:0 clamp(20px,5vw,72px) clamp(28px,4vw,48px)}
+.hero .where{font-weight:700;letter-spacing:.3em;font-size:13px;margin-bottom:10px}
+.hero h1{font-family:"Archivo",sans-serif;font-weight:900;line-height:.92;letter-spacing:.01em;
+  font-size:clamp(84px,17.5vw,264px)}
+.hero h1 .dot{color:var(--sun)}
+.hero .sub{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.42em;font-size:clamp(15px,2.4vw,28px);margin-top:6px}
+.hero .catch{margin-top:26px;font-size:clamp(19px,2.6vw,30px);font-weight:900;line-height:1.6}
+.hero .catch b{color:var(--sun)}
+/* 崩しはここ1か所：ゆっくり回る丸バッジ */
+.badge{position:absolute;z-index:3;right:clamp(18px,5vw,72px);top:15vh;width:clamp(104px,13vw,156px);aspect-ratio:1;
+  animation:spin 22s linear infinite}
+.badge svg{width:100%;height:100%}
+.badge text{font-family:"Archivo",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.24em;fill:#fff}
+.badge .core{fill:var(--sun)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{position:relative;z-index:2;background:var(--sun);color:var(--navy);overflow:hidden;padding:13px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite;
+  font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.18em;font-size:15px;white-space:nowrap}
+.marquee-track span{padding-right:56px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- 朝の流れ：8:00 → 焼きたて → 一杯 ---------- */
+.sec{padding:clamp(104px,13vw,176px) clamp(20px,6vw,88px);max-width:1400px;margin:0 auto}
+.sec h2{font-weight:900;font-size:clamp(36px,5.4vw,72px);line-height:1.32;letter-spacing:.01em}
+.sec h2 .y{background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.sec .intro{margin-top:26px;max-width:38em}
+.morning{margin-top:clamp(60px,8vw,104px);display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,60px);align-items:stretch}
+.morning figure{overflow:hidden;min-height:420px}
+.morning figure img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.morning figure:hover img{transform:scale(1.045)}
+.clock{background:var(--navy);color:var(--paper);padding:clamp(36px,4.5vw,60px);display:flex;flex-direction:column;justify-content:center}
+.clock .big{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(64px,8vw,118px);line-height:1;color:var(--sun)}
+.clock .lbl{font-weight:900;letter-spacing:.26em;font-size:14px;margin-bottom:14px}
+.clock p{margin-top:20px;font-size:15.5px}
+@media(max-width:860px){.morning{grid-template-columns:1fr}.morning figure{min-height:300px}}
+
+/* ---------- 看板3品：横にずらした大判カード ---------- */
+.signs{background:var(--navy);color:var(--paper);padding:clamp(104px,13vw,176px) clamp(20px,6vw,88px)}
+.signs-inner{max-width:1400px;margin:0 auto}
+.signs h2{font-weight:900;font-size:clamp(36px,5.4vw,72px);line-height:1.32}
+.signs h2 .y{color:var(--sun)}
+.cards{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+.card{background:var(--paper);color:var(--ink)}
+.card:nth-child(2){transform:translateY(56px)}
+.card figure{aspect-ratio:4/3;overflow:hidden}
+.card figure img{transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.card:hover figure img{transform:scale(1.05)}
+.card .body{padding:30px 30px 36px}
+.card .no{font-family:"Archivo",sans-serif;font-weight:900;color:var(--sun);-webkit-text-stroke:1px #b98a00;font-size:15px;letter-spacing:.3em}
+.card h3{font-size:clamp(22px,2.2vw,29px);font-weight:900;line-height:1.45;margin-top:8px}
+.card p{margin-top:12px;font-size:15px}
+.signs .after{margin-top:clamp(96px,10vw,140px);font-size:15.5px;max-width:40em}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.card:nth-child(2){transform:none}.signs .after{margin-top:56px}}
+
+/* ---------- 豆と一杯 ---------- */
+.beans{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,92px);align-items:center}
+.beans figure{aspect-ratio:4/5;overflow:hidden}
+.beans h2{font-weight:900;font-size:clamp(34px,4.8vw,64px);line-height:1.36}
+.beans p{margin-top:26px;max-width:34em}
+.beans .tags{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.beans .tags li{list-style:none;border:2px solid var(--navy);border-radius:999px;padding:7px 20px;font-weight:700;font-size:14px}
+@media(max-width:860px){.beans{grid-template-columns:1fr}.beans figure{aspect-ratio:4/3}}
+
+/* ---------- 店舗情報・CTA ---------- */
+.info-wrap{background:var(--sun);padding:clamp(104px,13vw,168px) clamp(20px,6vw,88px)}
+.info{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(44px,6vw,96px);align-items:start;color:var(--navy)}
+.info h2{font-weight:900;font-size:clamp(36px,5vw,66px);line-height:1.3}
+.info table{width:100%;border-collapse:collapse;margin-top:36px}
+.info th,.info td{text-align:left;vertical-align:top;padding:18px 4px;border-bottom:2px solid rgba(23,51,77,.35);font-size:16px;font-weight:500}
+.info th{font-weight:900;letter-spacing:.18em;width:7.5em;white-space:nowrap}
+.info td b{font-family:"Archivo",sans-serif;font-size:21px;letter-spacing:.04em}
+.cta{display:flex;flex-direction:column;gap:16px}
+.btn{display:flex;justify-content:space-between;align-items:center;text-decoration:none;border-radius:999px;
+  padding:22px 30px;font-weight:900;letter-spacing:.06em;transition:transform .35s ease,background .35s ease,color .35s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--navy);color:var(--paper)}
+.btn.line{border:2.5px solid var(--navy);color:var(--navy)}
+.btn.line:hover{background:var(--navy);color:var(--paper)}
+.btn span:last-child{font-family:"Archivo",sans-serif;font-weight:800}
+@media(max-width:860px){.info{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:var(--paper);padding:72px clamp(20px,6vw,88px) 56px}
+footer .f-logo{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.14em;font-size:22px}
+footer .f-logo i{font-style:normal;color:var(--sun)}
+footer p{margin-top:18px;font-size:13px;line-height:1.9;opacity:.88;max-width:54em}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SUNS<i>.</i></div>
+  <nav>
+    <a href="#morning">モーニング</a>
+    <a href="#signs">看板メニュー</a>
+    <a href="#beans">コーヒーと豆</a>
+    <a href="#info">店舗情報</a>
+  </nav>
+</header>
+
+<!-- ヒーロー：動画＋店名だけを大きく -->
+<section class="hero">
+  <video autoplay muted loop playsinline preload="auto"
+    poster="https://images.pexels.com/videos/6683374/pexels-photo-6683374.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    src="https://videos.pexels.com/video-files/6683374/6683374-hd_1920_1080_25fps.mp4"></video>
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <circle class="core" cx="60" cy="60" r="17"/>
+      <text><textPath href="#circ">OPEN 8:00–18:00 ・ TUE–SUN ・ </textPath></text>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <p class="where">名古屋市港区・港栄</p>
+    <h1>SUNS<span class="dot">.</span></h1>
+    <p class="sub">COFFEE STAND</p>
+    <p class="catch">朝<b>8時</b>から開く、港栄のコーヒースタンド。</p>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>MORNING 8:00–11:00</span><span>CROQUE-MONSIEUR</span><span>HANDMADE TIRAMISU</span><span>SINGLE ORIGIN</span><span>COFFEE BEANS</span>
+      <span>MORNING 8:00–11:00</span><span>CROQUE-MONSIEUR</span><span>HANDMADE TIRAMISU</span><span>SINGLE ORIGIN</span><span>COFFEE BEANS</span>
+    </div>
+  </div>
+</section>
+
+<!-- 朝の流れ -->
+<section class="sec" id="morning">
+  <h2 class="rv">一日の始まりは、<br><span class="y">焼きたてと一杯</span>から。</h2>
+  <p class="intro rv d1">SUNS COFFEE STANDは、火曜から日曜まで朝8時に開店します。まずはモーニングの時間に、コーヒーの香りと一緒にどうぞ。</p>
+  <div class="morning">
+    <figure class="rv"><img src="https://images.pexels.com/photos/5720784/pexels-photo-5720784.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="トーストとコーヒーが並ぶ朝のテーブルのイメージ写真" loading="lazy"></figure>
+    <div class="clock rv d1">
+      <p class="lbl">MORNING</p>
+      <p class="big">8–11</p>
+      <p>モーニングは8:00–11:00。仕事の前にも、休日の朝にも。営業は18:00まで、月曜は定休です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 看板3品 -->
+<section class="signs" id="signs">
+  <div class="signs-inner">
+    <h2 class="rv">看板は、<span class="y">この3つ</span>。</h2>
+    <div class="cards">
+      <article class="card rv">
+        <figure><img src="https://images.pexels.com/photos/5532494/pexels-photo-5532494.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="チーズがとろける焼きたてトーストのイメージ写真" loading="lazy"></figure>
+        <div class="body">
+          <p class="no">01</p>
+          <h3>クロックムッシュ</h3>
+          <p>焼きたての香ばしさと、とろけるチーズ。モーニングにも、軽い食事にも。</p>
+        </div>
+      </article>
+      <article class="card rv d1">
+        <figure><img src="https://images.pexels.com/photos/6205636/pexels-photo-6205636.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="バリスタがミルクを注ぐラテアートのイメージ写真" loading="lazy"></figure>
+        <div class="body">
+          <p class="no">02</p>
+          <h3>シングルオリジン<br>コーヒー</h3>
+          <p>豆の個性を楽しむ一杯を、カウンターで。気に入った豆はお持ち帰りもできます。</p>
+        </div>
+      </article>
+      <article class="card rv d2">
+        <figure><img src="https://images.pexels.com/photos/27305273/pexels-photo-27305273.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="ココアをふったティラミスのイメージ写真" loading="lazy"></figure>
+        <div class="body">
+          <p class="no">03</p>
+          <h3>手作りティラミス</h3>
+          <p>店で手作りするティラミス。コーヒーと合わせる、午後の楽しみに。</p>
+        </div>
+      </article>
+    </div>
+    <p class="after rv">その日のメニューや売り切れの情報は、Instagramでご確認ください。</p>
+  </div>
+</section>
+
+<!-- 豆と一杯 -->
+<section class="sec" id="beans">
+  <div class="beans">
+    <figure class="rv"><img src="https://images.pexels.com/photos/7175966/pexels-photo-7175966.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="手のひらにのせた焙煎コーヒー豆のイメージ写真" loading="lazy"></figure>
+    <div class="rv d1">
+      <h2>店で飲んで、<br>家でも淹れる。</h2>
+      <p>SUNSではシングルオリジンコーヒーを提供し、豆の販売も行っています。店で気に入った一杯を、家でも。豆選びの相談は店頭でどうぞ。</p>
+      <ul class="tags">
+        <li>シングルオリジン</li>
+        <li>豆販売</li>
+        <li>モーニング 8:00–11:00</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 店舗情報 -->
+<section class="info-wrap" id="info">
+  <div class="info">
+    <div class="rv">
+      <h2>店舗情報</h2>
+      <table>
+        <tr><th>店名</th><td>SUNS COFFEE STAND</td></tr>
+        <tr><th>住所</th><td>名古屋市港区港栄3-2-28</td></tr>
+        <tr><th>営業時間</th><td><b>8:00–18:00</b>（火曜〜日曜）<br>モーニング 8:00–11:00／月曜定休</td></tr>
+        <tr><th>電話</th><td><a href="tel:0523879545">052-387-9545</a></td></tr>
+      </table>
+    </div>
+    <div class="cta rv d1">
+      <a class="btn solid" href="https://www.instagram.com/suns_coffeestand/" target="_blank" rel="noopener"><span>Instagramを見る</span><span>@suns_coffeestand</span></a>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=SUNS+COFFEE+STAND+%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E6%B8%AF%E5%8C%BA%E6%B8%AF%E6%A0%843-2-28" target="_blank" rel="noopener"><span>Googleマップで場所を見る</span><span>MAP</span></a>
+      <a class="btn line" href="tel:0523879545"><span>電話をかける</span><span>052-387-9545</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">SUNS<i>.</i> COFFEE STAND</div>
+  <p>名古屋市港区港栄3-2-28／火曜〜日曜 8:00–18:00（モーニング8:00–11:00）、月曜定休／電話 052-387-9545</p>
+  <p>※このページはホームページ制作のサンプル（デモ）です。SUNS COFFEE STANDの公式サイトではありません。掲載写真・動画はフリー素材によるイメージで、実際の店舗・商品とは異なります。</p>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.16});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* 動画ヒーロー：画面外では止めて負荷を抑える */
+const v=document.querySelector('.hero video');
+new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}})},{threshold:.05}).observe(v);
+</script>
+</body>
+</html>
