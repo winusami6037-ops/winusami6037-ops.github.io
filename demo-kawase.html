@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かわ瀬菓子舗｜名古屋市中川区・創業58年の和菓子店（苺大福・草餅）</title>
+<meta name="description" content="名古屋市中川区八神町の和菓子店「かわ瀬菓子舗」。創業58年、苺大福と草餅が人気の地元のお菓子屋さん。営業時間8:00〜18:00、水曜定休（火曜不定休）。">
+<link rel="canonical" href="https://winusami6037-ops.github.io/demo-kawase.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="かわ瀬菓子舗｜名古屋市中川区・創業58年の和菓子店">
+<meta property="og:description" content="苺大福と草餅。名古屋市中川区八神町、創業58年の和菓子店。8:00〜18:00・水曜定休（火曜不定休）。">
+<meta property="og:url" content="https://winusami6037-ops.github.io/demo-kawase.html">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Two_pieces_of_daifuku_mochi_on_a_decorative_plate.jpg/1280px-Two_pieces_of_daifuku_mochi_on_a_decorative_plate.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "かわ瀬菓子舗",
+  "description": "名古屋市中川区八神町の和菓子店。創業58年、苺大福と草餅が人気。",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "JP",
+    "addressRegion": "愛知県",
+    "addressLocality": "名古屋市中川区",
+    "streetAddress": "八神町1-58"
+  },
+  "telephone": "+81-52-352-7205",
+  "sameAs": ["https://www.instagram.com/kawase.kashiho/"]
+}
+</script>
+<style>
+:root{
+  --kinari:#f7f1e5;
+  --sumi:#26221c;
+  --matcha:#2e4a38;
+  --shu:#a63a2c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--kinari);color:var(--sumi);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:1.9;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.03) brightness(1.01)}
+a{color:inherit}
+
+/* ヒーロー：全面写真＋縦書き店名 */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--matcha)}
+.hero-photo{position:absolute;inset:0;animation:heroZoom 18s ease-out forwards}
+@keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-photo::after{content:"";position:absolute;inset:0;background:rgba(24,32,26,.34)}
+.hero-name{
+  position:absolute;top:0;right:clamp(18px,6vw,84px);height:100%;
+  writing-mode:vertical-rl;
+  display:flex;align-items:center;
+  color:#fff;font-weight:700;
+  font-size:clamp(64px,14vh,132px);
+  letter-spacing:.14em;
+  text-shadow:0 4px 34px rgba(0,0,0,.45);
+  animation:fadeDown 1.6s cubic-bezier(.22,1,.36,1) both .2s;
+}
+.hero-sub{
+  position:absolute;top:0;right:calc(clamp(18px,6vw,84px) + clamp(92px,17vh,168px));height:100%;
+  writing-mode:vertical-rl;display:flex;align-items:center;
+  color:rgba(255,255,255,.92);font-size:clamp(15px,2.4vh,21px);letter-spacing:.42em;
+  text-shadow:0 2px 18px rgba(0,0,0,.5);
+  animation:fadeDown 1.6s cubic-bezier(.22,1,.36,1) both .55s;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.hero-info{
+  position:absolute;left:clamp(20px,6vw,84px);bottom:clamp(24px,6vh,56px);
+  color:#fff;font-size:clamp(14px,2vw,18px);letter-spacing:.18em;line-height:2.1;
+  text-shadow:0 2px 16px rgba(0,0,0,.55);
+  animation:fadeUp 1.4s cubic-bezier(.22,1,.36,1) both .8s;
+}
+.hero-info .bar{display:block;width:52px;height:3px;background:var(--shu);margin-bottom:18px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:52px;background:rgba(255,255,255,.35);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{to{top:110%}}
+
+section{padding:clamp(90px,14vw,170px) clamp(20px,7vw,110px)}
+.sec-head{display:flex;align-items:flex-end;gap:28px;margin-bottom:clamp(44px,7vw,80px)}
+.sec-head h2{font-size:clamp(40px,7.5vw,84px);font-weight:700;letter-spacing:.08em;line-height:1.25}
+.sec-head .v{writing-mode:vertical-rl;font-size:14px;letter-spacing:.5em;color:var(--shu);padding-bottom:10px}
+.lead{max-width:680px;font-size:clamp(16px,2vw,19px);margin-bottom:clamp(44px,7vw,72px)}
+
+/* ギャラリー先行：大きさの違う写真を段差で */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2.4vw,30px)}
+.g-item{overflow:hidden;position:relative}
+.g-item img{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.g-item:hover img{transform:scale(1.05)}
+.g-item figcaption{position:absolute;left:0;bottom:0;padding:10px 18px;background:rgba(247,241,229,.92);font-size:15px;letter-spacing:.24em}
+.g1{grid-column:1/8;aspect-ratio:16/10}
+.g2{grid-column:8/13;aspect-ratio:4/5;margin-top:clamp(40px,7vw,110px)}
+.g3{grid-column:1/6;aspect-ratio:4/5}
+.g4{grid-column:6/13;aspect-ratio:16/9;margin-top:clamp(-30px,-2vw,-10px)}
+/* 崩しは1か所だけ：草餅の写真をわずかに傾けて重ねる */
+.g2{transform:rotate(1.1deg)}
+.note-img{margin-top:26px;font-size:13px;color:#7a7264;letter-spacing:.08em}
+
+/* 紹介動画 */
+.movie{background:var(--matcha);color:#f3efe4}
+.movie .sec-head .v{color:#e8b4a6}
+.movie-frame{max-width:960px;margin:0 auto}
+.movie-frame video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.movie p{max-width:680px;margin:34px auto 0;text-align:center;font-size:16px;letter-spacing:.06em}
+
+/* 創業58年 */
+.history{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,90px);align-items:center}
+.history .big{font-size:clamp(88px,15vw,190px);font-weight:700;line-height:1;color:var(--matcha);letter-spacing:.02em}
+.history .big small{font-size:.32em;letter-spacing:.2em}
+.history p{font-size:clamp(16px,2vw,19px);margin-top:30px;max-width:560px}
+.history-photo{aspect-ratio:4/5;overflow:hidden}
+
+/* 店舗情報 */
+.info{background:#efe6d4}
+.info-table{max-width:860px;border-top:1px solid #cfc2a8}
+.info-row{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:26px 6px;border-bottom:1px solid #cfc2a8;font-size:clamp(16px,2vw,19px)}
+.info-row dt{letter-spacing:.3em;color:var(--matcha);font-weight:700}
+.info-row a{text-decoration:none;border-bottom:1px solid var(--shu)}
+
+/* Instagram / アクセス */
+.insta{text-align:center}
+.insta h2{font-size:clamp(34px,6vw,64px);letter-spacing:.06em;line-height:1.4}
+.insta p{margin:26px auto 40px;max-width:600px;font-size:17px}
+.btn{display:inline-block;padding:16px 46px;border:1.5px solid var(--sumi);border-radius:999px;text-decoration:none;font-size:16px;letter-spacing:.22em;transition:background .4s,color .4s,transform .4s}
+.btn:hover{background:var(--matcha);border-color:var(--matcha);color:#fff;transform:translateY(-2px)}
+.access{background:var(--matcha);color:#f3efe4;text-align:center}
+.access h2{font-size:clamp(34px,6vw,64px);letter-spacing:.1em}
+.access p{margin:24px auto 40px;font-size:17px;letter-spacing:.08em}
+.access .btn{border-color:#f3efe4;color:#f3efe4}
+.access .btn:hover{background:#f3efe4;color:var(--matcha)}
+
+/* 受け皿帯 */
+.uke{background:#e9e0cd;color:#4c463c;text-align:center;padding:34px clamp(20px,7vw,110px);font-size:14px;line-height:2}
+.uke a{color:var(--matcha)}
+footer{background:var(--sumi);color:#cfc8ba;text-align:center;padding:44px 20px;font-size:14px;letter-spacing:.2em;line-height:2.2}
+
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:720px){
+  .g1,.g2,.g3,.g4{grid-column:1/13;margin-top:0}
+  .g2,.g3{aspect-ratio:16/11}
+  .history{grid-template-columns:1fr}
+  .info-row{grid-template-columns:110px 1fr}
+  .hero-sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Two_pieces_of_daifuku_mochi_on_a_decorative_plate.jpg/1280px-Two_pieces_of_daifuku_mochi_on_a_decorative_plate.jpg" alt="和菓子のイメージ写真"></div>
+  <p class="hero-sub">名古屋・中川区　創業五十八年</p>
+  <h1 class="hero-name">かわ瀬菓子舗</h1>
+  <div class="hero-info">
+    <span class="bar"></span>
+    苺大福と草餅の、地元のお菓子屋さん。<br>
+    8:00〜18:00 ／ 水曜定休（火曜不定休）
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</header>
+
+<section id="seasonal">
+  <div class="sec-head reveal"><span class="v">季節の便り</span><h2>季節の和菓子</h2></div>
+  <p class="lead reveal">苺の季節には苺大福、よもぎ香る草餅。季節ごとに店先の顔が変わるのが、和菓子屋の楽しみです。今日はどんなお菓子が並んでいるか、Instagramでご覧いただけます。</p>
+  <div class="gallery">
+    <figure class="g-item g1 reveal"><img src="https://images.unsplash.com/photo-1773534962522-71d9dab3d79b?w=1600&q=80&fm=jpg" alt="季節の和菓子が並ぶ店先のイメージ写真" loading="lazy"><figcaption>季節の和菓子</figcaption></figure>
+    <figure class="g-item g2 reveal"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Yomogi_daifuku.jpg/1280px-Yomogi_daifuku.jpg" alt="草餅のイメージ写真" loading="lazy"><figcaption>草餅</figcaption></figure>
+    <figure class="g-item g3 reveal"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Mochi_with_Red_bean_paste_filling.jpg/1280px-Mochi_with_Red_bean_paste_filling.jpg" alt="大福のイメージ写真" loading="lazy"><figcaption>大福</figcaption></figure>
+    <figure class="g-item g4 reveal"><img src="https://images.pexels.com/photos/461428/pexels-photo-461428.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="抹茶のイメージ写真" loading="lazy"><figcaption>お茶の時間に</figcaption></figure>
+  </div>
+  <p class="note-img">※写真はすべてイメージです。実際のお菓子は店頭・Instagramでご確認ください。</p>
+</section>
+
+<section class="movie">
+  <div class="sec-head reveal"><span class="v">映像で</span><h2>お店の紹介</h2></div>
+  <div class="movie-frame reveal">
+    <video controls playsinline preload="metadata" poster="video-kawase-poster.jpg">
+      <source src="video-kawase.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="reveal">かわ瀬菓子舗の紹介動画です。苺大福と草餅、創業58年の地元のお菓子屋さんをご覧ください。</p>
+</section>
+
+<section id="history">
+  <div class="history">
+    <div class="reveal">
+      <div class="big">58<small>年</small></div>
+      <p>創業58年。中川区八神町で、長く地元に愛されてきた和菓子店です。苺大福と草餅を目当てに、近所の方々がふらりと立ち寄る——そんな日常の甘い時間をお届けしています。</p>
+      <p>お茶請けに、手土産に。季節のお菓子との出会いを、ぜひ店頭で。</p>
+    </div>
+    <div class="history-photo reveal"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Mamedaifuku_Japanese_Confectionery_%28139873011%29.jpeg/1280px-Mamedaifuku_Japanese_Confectionery_%28139873011%29.jpeg" alt="大福のイメージ写真" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="sec-head reveal"><span class="v">ご案内</span><h2>店舗情報</h2></div>
+  <dl class="info-table reveal">
+    <div class="info-row"><dt>店名</dt><dd>かわ瀬菓子舗</dd></div>
+    <div class="info-row"><dt>住所</dt><dd>愛知県名古屋市中川区八神町1-58</dd></div>
+    <div class="info-row"><dt>電話</dt><dd><a href="tel:+81523527205">052-352-7205</a></dd></div>
+    <div class="info-row"><dt>営業時間</dt><dd>8:00〜18:00</dd></div>
+    <div class="info-row"><dt>定休日</dt><dd>水曜日（火曜日は不定休）</dd></div>
+    <div class="info-row"><dt>Instagram</dt><dd><a href="https://www.instagram.com/kawase.kashiho/" target="_blank" rel="noopener">@kawase.kashiho</a></dd></div>
+  </dl>
+</section>
+
+<section class="insta">
+  <h2 class="reveal">今日のお菓子は、<br>Instagramで。</h2>
+  <p class="reveal">季節の和菓子や店先の様子は、公式Instagramで発信しています。ご来店前にぜひご覧ください。</p>
+  <a class="btn reveal" href="https://www.instagram.com/kawase.kashiho/" target="_blank" rel="noopener">Instagramを見る</a>
+</section>
+
+<section class="access">
+  <h2 class="reveal">アクセス</h2>
+  <p class="reveal">愛知県名古屋市中川区八神町1-58<br>営業時間 8:00〜18:00 ／ 水曜定休（火曜不定休）</p>
+  <a class="btn reveal" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%82%8F%E7%80%AC%E8%8F%93%E5%AD%90%E8%88%97+%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%B7%9D%E5%8C%BA%E5%85%AB%E7%A5%9E%E7%94%BA1-58" target="_blank" rel="noopener">Googleマップで開く</a>
+</section>
+
+<div class="uke">
+  このページは、名古屋で小さなお店向けホームページ制作をしている宇佐美が、提案用に作ったデモです。実際の制作実績：小料理屋 千和 公式サイト <a href="https://chiwa0519.com/" target="_blank" rel="noopener">chiwa0519.com</a>／本制作は30,000円（ドメイン・サーバー代は別途実費）。ご相談はInstagramのDMからどうぞ。<br>
+  ※このページは公式サイトではありません。
+</div>
+
+<footer>
+  かわ瀬菓子舗<br>
+  愛知県名古屋市中川区八神町1-58 ／ 052-352-7205
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

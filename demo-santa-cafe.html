@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa Cafe｜名古屋市中川区宮脇町のカフェ</title>
+<meta name="description" content="名古屋市中川区宮脇町のカフェ Santa Cafe。手淹れコーヒー、アイシングクッキー、シフォンケーキ。月・火・水・金 9:00–17:00、土・日 8:00–17:00、木曜定休（第2・第4水曜も休み）。駐車場8台・禁煙。">
+<link rel="canonical" href="https://winusami6037-ops.github.io/demo-santa-cafe.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Santa Cafe｜名古屋市中川区宮脇町のカフェ">
+<meta property="og:description" content="手淹れコーヒーと、アイシングクッキー、シフォンケーキ。中川区宮脇町の小さなカフェです。">
+<meta property="og:url" content="https://winusami6037-ops.github.io/demo-santa-cafe.html">
+<meta property="og:image" content="https://images.pexels.com/photos/374885/pexels-photo-374885.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Santa Cafe",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "JP",
+    "addressRegion": "愛知県",
+    "addressLocality": "名古屋市中川区",
+    "streetAddress": "宮脇町2-83-1"
+  },
+  "telephone": "052-627-1252",
+  "sameAs": ["https://www.instagram.com/santacafe0120/"]
+}
+</script>
+<style>
+:root{
+  --cream:#faf4e8;
+  --cream2:#f3e9d7;
+  --red:#9e1b1b;
+  --ink:#2b1d16;
+  --muted:#6f5b4c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.9;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;filter:saturate(1.05) contrast(1.04) brightness(1.02)}
+a{color:inherit}
+
+/* ---------- hero : video ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#1a120d url("https://assets.mixkit.co/videos/816/816-thumb-1080-0.jpg") center/cover no-repeat}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero video.ready{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(20,11,7,.42)}
+.hero h1{
+  position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+  font-family:"Shippori Mincho",serif;font-weight:800;color:#fdf8ee;text-align:center;
+  font-size:clamp(52px,15vw,210px);letter-spacing:.02em;line-height:1;white-space:nowrap;
+  text-shadow:0 4px 40px rgba(0,0,0,.45);
+  animation:heroIn 1.6s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:none}}
+
+/* ---------- shared ---------- */
+section{padding:clamp(96px,15vw,190px) 6vw}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-family:"Shippori Mincho",serif;font-weight:800;line-height:1.3;font-size:clamp(34px,4.8vw,62px);letter-spacing:.01em}
+.lead{margin-top:34px;max-width:34em;font-size:clamp(16px,1.6vw,19px);color:var(--muted)}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}
+.photo{overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+.reveal.in .photo img,.photo.in img{transform:scale(1)}
+
+/* ---------- 01 hand drip ---------- */
+.drip .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,110px);align-items:center}
+.drip .photo{aspect-ratio:4/5}
+.drip .num{font-family:"Shippori Mincho",serif;font-size:clamp(64px,8vw,120px);font-weight:800;color:var(--red);line-height:1;margin-bottom:26px}
+
+/* ---------- 02 cookies : red block ---------- */
+.sweets{background:var(--red);color:#fdf3e3;position:relative}
+.sweets h2{color:#fff8ec}
+.sweets .lead{color:#f3d9c8}
+.sweets .grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,7vw,110px);align-items:center}
+.sweets .photo{aspect-ratio:4/3;transform:rotate(-2.2deg);box-shadow:0 34px 70px rgba(40,4,4,.4)}
+.sweets .items{margin-top:52px;border-top:1px solid rgba(253,243,227,.35)}
+.sweets .items li{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 2px;border-bottom:1px solid rgba(253,243,227,.35);font-family:"Shippori Mincho",serif;font-size:clamp(19px,2.4vw,27px);font-weight:700}
+.sweets .items li span:last-child{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:400;align-self:center;color:#f3d9c8;white-space:nowrap}
+.sweets .note{margin-top:26px;font-size:14px;color:#f3d9c8}
+
+/* ---------- 03 interior ---------- */
+.room .photo.wide{aspect-ratio:16/8;margin-top:64px}
+.room .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(28px,5vw,72px)}
+.room .cols .photo{aspect-ratio:4/3}
+.room .caption{margin-top:18px;font-size:14px;color:var(--muted)}
+
+/* ---------- info ---------- */
+.info{background:var(--cream2)}
+.info .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px)}
+.info dl{border-top:1px solid #d8c6ab}
+.info .row{display:grid;grid-template-columns:9em 1fr;gap:18px;padding:22px 2px;border-bottom:1px solid #d8c6ab}
+.info dt{font-weight:700;color:var(--red)}
+.info dd{color:var(--ink)}
+.info .btns{margin-top:52px;display:flex;flex-wrap:wrap;gap:16px}
+.btn{display:inline-block;padding:15px 34px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s,color .35s}
+.btn:hover{transform:translateY(-3px)}
+.btn.solid{background:var(--red);color:#fff8ec}
+.btn.line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--cream)}
+
+/* ---------- maker band / footer ---------- */
+.maker{padding:44px 6vw;background:#241611;color:#e9dcc8;font-size:13.5px;line-height:1.9}
+.maker .wrap{max-width:1180px}
+.maker a{color:#f0c9a0}
+footer{padding:34px 6vw 46px;background:#241611;color:#a68f76;font-size:13px;border-top:1px solid rgba(233,220,200,.14)}
+footer .wrap{max-width:1180px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer .shop{font-family:"Shippori Mincho",serif;font-size:19px;color:#fdf3e3;font-weight:700}
+
+@media (max-width:820px){
+  .drip .grid,.sweets .grid,.info .grid{grid-template-columns:1fr}
+  .room .cols{grid-template-columns:1fr}
+  .room .photo.wide{aspect-ratio:4/3}
+  .info .row{grid-template-columns:7em 1fr}
+  .sweets .photo{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero h1{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <video autoplay muted loop playsinline poster="https://assets.mixkit.co/videos/816/816-thumb-1080-0.jpg">
+    <source src="https://assets.mixkit.co/videos/816/816-720.mp4" type="video/mp4">
+  </video>
+  <h1>Santa Cafe</h1>
+</header>
+
+<main>
+
+  <!-- 手淹れ -->
+  <section class="drip">
+    <div class="wrap grid">
+      <div class="reveal">
+        <p class="num">一杯</p>
+        <h2>注ぐ音から、<br>朝がはじまる。</h2>
+        <p class="lead">Santa Cafeのコーヒーは、手淹れです。ドリッパーにゆっくりお湯を落とす時間ごと、一杯に閉じ込めました。名古屋市中川区・宮脇町の住宅街で、平日は朝9時、土日は朝8時から開いています。</p>
+      </div>
+      <div class="photo reveal d1">
+        <img src="https://images.pexels.com/photos/374885/pexels-photo-374885.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="コーヒーを注ぐ様子（イメージ写真）" loading="lazy" style="object-position:72% center">
+      </div>
+    </div>
+  </section>
+
+  <!-- クッキー・シフォン -->
+  <section class="sweets">
+    <div class="wrap grid">
+      <div class="reveal">
+        <h2>甘いものと、<br>ふわりシフォン。</h2>
+        <p class="lead">コーヒーのお供は、アイシングクッキーとシフォンケーキ。手淹れの一杯と一緒に、ゆっくりどうぞ。その日の品揃えは、Instagramでご確認ください。</p>
+        <ul class="items">
+          <li><span>手淹れコーヒー</span><span>一杯ずつ</span></li>
+          <li><span>アイシングクッキー</span><span>お供に</span></li>
+          <li><span>シフォンケーキ</span><span>ふわりと</span></li>
+        </ul>
+        <p class="note">※価格とその日の品揃えは、店頭またはInstagramでご確認ください。</p>
+      </div>
+      <div class="photo reveal d1">
+        <img src="https://images.pexels.com/photos/230325/pexels-photo-230325.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="クッキー（イメージ写真）" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 店内 -->
+  <section class="room">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>座って、ひと息。<br>それだけの時間。</h2>
+        <p class="lead">駐車場は8台分、店内は禁煙です。買い物の途中でも、休みの日の朝でも。木のテーブルにカップを置いて、少しだけ長く座ってください。</p>
+      </div>
+      <div class="photo wide reveal d1">
+        <img src="https://images.pexels.com/photos/683039/pexels-photo-683039.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="カフェの店内（イメージ写真）" loading="lazy">
+      </div>
+      <div class="cols">
+        <div class="reveal">
+          <div class="photo"><img src="https://images.pexels.com/photos/851555/pexels-photo-851555.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="木のテーブルに置かれたコーヒーカップ（イメージ写真）" loading="lazy"></div>
+          <p class="caption">土日は朝8時から。休みの日の一杯目に。</p>
+        </div>
+        <div class="reveal d1">
+          <div class="photo"><img src="https://images.pexels.com/photos/1695052/pexels-photo-1695052.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="コーヒー豆（イメージ写真）" loading="lazy"></div>
+          <p class="caption">コーヒーと甘いもの。組み合わせはその日の気分で。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 店舗情報 -->
+  <section class="info" id="info">
+    <div class="wrap grid">
+      <div class="reveal">
+        <h2>お店のこと</h2>
+        <p class="lead">営業日やその日の様子は、Instagramでもお知らせしています。お越しの前に、のぞいてみてください。</p>
+        <div class="btns">
+          <a class="btn solid" href="https://www.instagram.com/santacafe0120/" target="_blank" rel="noopener">Instagram @santacafe0120</a>
+          <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Santa%20Cafe%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%B7%9D%E5%8C%BA%E5%AE%AE%E8%84%87%E7%94%BA2-83-1" target="_blank" rel="noopener">Googleマップで見る</a>
+        </div>
+      </div>
+      <dl class="reveal d1">
+        <div class="row"><dt>店名</dt><dd>Santa Cafe</dd></div>
+        <div class="row"><dt>住所</dt><dd>名古屋市中川区宮脇町2-83-1</dd></div>
+        <div class="row"><dt>営業時間</dt><dd>月・火・水・金 9:00–17:00<br>土・日 8:00–17:00</dd></div>
+        <div class="row"><dt>定休日</dt><dd>木曜（第2・第4水曜も休み）</dd></div>
+        <div class="row"><dt>電話</dt><dd><a href="tel:0526271252">052-627-1252</a></dd></div>
+        <div class="row"><dt>駐車場</dt><dd>8台</dd></div>
+        <div class="row"><dt>その他</dt><dd>禁煙</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<div class="maker">
+  <div class="wrap">
+    <p>このページは、名古屋で小さなお店向けホームページ制作をしている宇佐美が、提案用に作ったデモです。実際の制作実績：小料理屋 千和 公式サイト <a href="https://chiwa0519.com/">chiwa0519.com</a>／本制作は30,000円（ドメイン・サーバー代は別途実費）。ご相談はInstagramのDMからどうぞ。</p>
+    <p>※このページは公式サイトではありません。写真はイメージです。</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="shop">Santa Cafe</span>
+    <span>名古屋市中川区宮脇町2-83-1</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:0.16,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+  var v=document.querySelector('.hero video');
+  if(v){
+    var show=function(){v.classList.add('ready')};
+    v.addEventListener('canplay',show);
+    v.addEventListener('playing',show);
+    var p=v.play();if(p&&p.catch){p.catch(function(){});}
+  }
+})();
+</script>
+</body>
+</html>
