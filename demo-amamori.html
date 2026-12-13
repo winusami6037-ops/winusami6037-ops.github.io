@@ -14,23 +14,80 @@ header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:spa
 .kicker{color:#8fd8e8;letter-spacing:.35em;font-weight:900}
 h1{font-size:clamp(3.4rem,11vw,9rem);line-height:.95;margin:18px 0}h1 em{font-style:normal;color:#ffb703}
 .lead{font-size:clamp(1.05rem,2.4vw,1.5rem);max-width:38em;line-height:1.9}
-.cta{display:inline-flex;gap:12px;align-items:center;background:#ffb703;color:#07131c;font-weight:900;padding:18px 28px;border-radius:999px;text-decoration:none;margin-top:28px;font-size:1.15rem;box-shadow:0 15px 40px #0008}
-section{padding:110px 6vw}.ghost{font-size:clamp(4rem,14vw,12rem);font-weight:900;color:#ffffff10;line-height:.8;white-space:nowrap}
-h2{font-size:clamp(2.2rem,6vw,4.8rem);line-height:1.15;margin:10px 0 28px}
-.story{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:center}
-.story img,.case img{width:100%;height:100%;object-fit:cover;border-radius:28px}
-.story .ph{height:560px}.story p{line-height:2;font-size:1.1rem;color:#cfe2e8}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
-.step{background:#0d2231;border:1px solid #ffffff1c;border-radius:24px;padding:30px}.step b{font-size:3rem;color:#ffb703}.step h3{margin:14px 0}.step p{line-height:1.8;color:#cfe2e8}
-.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.case{position:relative;height:380px;overflow:hidden;border-radius:28px}
-.case img{transition:transform .8s}.case:hover img{transform:scale(1.06)}.case span{position:absolute;left:24px;bottom:22px;background:#07131cd9;padding:12px 18px;border-radius:999px;font-weight:900}
-.blog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.blog article{border-top:2px solid #ffb703;padding:24px 4px}.blog h3{font-size:1.5rem;margin:10px 0}.blog p{color:#cfe2e8;line-height:1.8}
-.info{background:#ffb703;color:#07131c;border-radius:36px;margin:0 4vw 110px;padding:60px 6vw}.info h2{margin:0}.info .tel{font-size:clamp(2.4rem,7vw,5.5rem);font-weight:900;text-decoration:none}
-aside{margin:0 4vw 120px;padding:28px;border:1px dashed #ffffff55;border-radius:20px;line-height:1.9;color:#cfe2e8}
+.cta{display:inline-flex;gap:12px;align-items:center;background:#ffb703;color:#07131c;font-weight:900;padding:18px 28px;border-radius:999px;text-decoration:none;margin-top:28px;font-size:1.15rem;box-shadow:0 15px 40px #0008;transition:transform .25s}
+section{padding:120px 6vw;position:relative}.ghost{font-size:clamp(4rem,14vw,12rem);font-weight:900;color:#ffffff10;line-height:.8;white-space:nowrap}
+h2{font-size:clamp(2.4rem,6.5vw,5.2rem);line-height:1.12;margin:10px 0 28px}
+p.body{line-height:2.05;font-size:1.08rem;color:#cfe2e8}
+img{filter:saturate(.82) contrast(1.06) hue-rotate(-6deg)}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid #ffffff22;padding:18px 0;background:#0a1d2a}
+.marquee div{display:flex;gap:48px;white-space:nowrap;font-weight:900;letter-spacing:.25em;color:#8fd8e8;animation:mq 26s linear infinite;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* numbers */
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#ffffff1c;border-block:1px solid #ffffff1c;padding:0}
+.num{background:#07131c;padding:70px 5vw}.num b{font-size:clamp(3.5rem,9vw,8rem);line-height:.9;color:#ffb703;display:block}.num span{letter-spacing:.2em;color:#8fd8e8;font-weight:900}.num p{margin-top:14px;color:#cfe2e8;line-height:1.8}
+/* story + water path */
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:center}
+.ph{height:620px;border-radius:32px;overflow:hidden;position:relative}
+.ph img{width:100%;height:115%;object-fit:cover;transform:translateY(var(--py,0))}
+.path{margin-top:36px;background:#0d2231;border:1px solid #ffffff1c;border-radius:28px;padding:28px}
+.path svg{width:100%;height:auto}.dash{stroke-dasharray:8 10;animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-36}}
+.path figcaption{display:flex;justify-content:space-between;color:#8fd8e8;font-weight:900;letter-spacing:.15em;margin-top:8px}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.tool{background:linear-gradient(160deg,#102a3d,#0a1d2a);border:1px solid #ffffff1c;border-radius:24px;padding:26px;min-height:210px;transition:transform .35s,border-color .35s}
+.tool:hover{transform:translateY(-8px);border-color:#ffb703}.tool svg{width:54px;height:54px;stroke:#ffb703;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tool h3{margin:16px 0 8px;font-size:1.25rem}.tool p{color:#cfe2e8;line-height:1.75;font-size:.95rem}
+.tool.wide{grid-column:span 2;background:#ffb703;color:#07131c}.tool.wide p{color:#24333c}.tool.wide svg{stroke:#07131c}
+/* timeline */
+.timeline{max-width:920px;margin:50px auto 0;position:relative;padding-left:56px}
+.timeline:before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:#ffffff22}
+.timeline i{position:absolute;left:19px;top:0;width:2px;height:var(--prog,0%);background:#ffb703}
+.tl{position:relative;padding:34px 0;border-bottom:1px solid #ffffff18}
+.tl:before{content:"";position:absolute;left:-46px;top:44px;width:18px;height:18px;border-radius:50%;background:#07131c;border:3px solid #ffb703}
+.tl small{color:#8fd8e8;letter-spacing:.3em;font-weight:900}.tl h3{font-size:clamp(1.6rem,3.5vw,2.4rem);margin:8px 0}.tl p{color:#cfe2e8;line-height:1.9;max-width:38em}
+/* cases BA */
+.case{display:grid;grid-template-columns:1.25fr .75fr;gap:5vw;align-items:center;margin:70px 0}
+.case:nth-child(even){grid-template-columns:.75fr 1.25fr}.case:nth-child(even) .ba{order:2}
+.ba{position:relative;height:min(62vw,560px);border-radius:34px;overflow:hidden;--pos:55%}
+.ba .scene{position:absolute;inset:0}.ba .scene svg,.scene-main svg{width:100%;height:100%;display:block}
+.ba .before{filter:grayscale(.9) brightness(.55) contrast(1.1)}
+.ba .afterwrap{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos))}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#ffb703;transform:translateX(-50%)}
+.ba .line:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ffb703;color:#07131c;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.ba input{position:absolute;inset:0;width:100%;opacity:0;cursor:ew-resize}
+.ba .tag{position:absolute;top:20px;padding:8px 14px;border-radius:999px;background:#07131cd9;font-weight:900;letter-spacing:.15em}.tag.l{left:20px}.tag.r{right:20px;color:#ffb703}
+.case h3{font-size:clamp(2rem,4.5vw,3.6rem);line-height:1.2;margin:12px 0}.case .no{font-size:5rem;font-weight:900;color:#ffffff18;line-height:1}
+.case ul{list-style:none;padding:0;margin-top:20px}.case li{padding:12px 0;border-top:1px solid #ffffff1c;color:#cfe2e8}.case li b{color:#ffb703;margin-right:12px}
+.note{color:#8fa9b5;font-size:.9rem}
+/* QA */
+.qa{max-width:920px;margin:40px auto 0}
+details{border-top:1px solid #ffffff24;padding:8px 0}
+summary{cursor:pointer;list-style:none;font-size:clamp(1.25rem,2.6vw,1.8rem);font-weight:900;padding:24px 48px 24px 0;position:relative}
+summary:after{content:"+";position:absolute;right:6px;color:#ffb703;font-size:2rem;transition:transform .3s}details[open] summary:after{transform:rotate(45deg)}
+details p{color:#cfe2e8;line-height:2;padding:0 0 28px;max-width:42em}
+/* area */
+.area{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.map{background:radial-gradient(circle at 42% 58%,#16405c,#0a1d2a 65%);border:1px solid #ffffff1c;border-radius:36px;padding:30px}
+.map svg{width:100%;height:auto}.pulse{animation:pulse 2.2s ease-out infinite;transform-origin:center}@keyframes pulse{0%{opacity:.8;r:10}100%{opacity:0;r:52}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chip{border:1px solid #8fd8e866;color:#bfeaf5;border-radius:999px;padding:10px 16px;font-weight:700}
+/* notes */
+.blog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.blog article{border-radius:28px;padding:34px 28px;background:#0d2231;border:1px solid #ffffff1c;transition:transform .35s}.blog article:hover{transform:translateY(-8px) rotate(-.5deg)}
+.blog small{color:#ffb703;letter-spacing:.3em;font-weight:900}.blog h3{font-size:1.7rem;margin:14px 0}.blog p{color:#cfe2e8;line-height:1.85}
+.info{background:#ffb703;color:#07131c;border-radius:40px;margin:0 4vw 110px;padding:80px 6vw;overflow:hidden;position:relative}
+.info h2{margin:0}.info .tel{font-size:clamp(2.6rem,8vw,6.5rem);font-weight:900;text-decoration:none;display:inline-block}
+.info .big{position:absolute;right:-20px;bottom:-70px;font-size:16rem;font-weight:900;color:#00000012;line-height:1}
+aside{margin:0 4vw 130px;padding:28px;border:1px dashed #ffffff55;border-radius:20px;line-height:1.9;color:#cfe2e8}
 .call{position:fixed;right:18px;bottom:18px;z-index:30;background:#ffb703;color:#07131c;font-weight:900;text-decoration:none;padding:16px 22px;border-radius:999px;box-shadow:0 12px 35px #000a}
-.reveal{opacity:0;transform:translateY(36px);transition:1s}.reveal.on{opacity:1;transform:none}
-@media(max-width:800px){.story,.cases,.steps,.blog{grid-template-columns:1fr}.story .ph{height:360px}.case{height:300px}section{padding:80px 6vw}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.on{opacity:1;transform:none}
+.stagger>*{opacity:0;transform:translateY(30px);transition:.8s}.stagger.on>*{opacity:1;transform:none}
+.stagger.on>*:nth-child(2){transition-delay:.1s}.stagger.on>*:nth-child(3){transition-delay:.2s}.stagger.on>*:nth-child(4){transition-delay:.3s}
+.stagger.on>*:nth-child(5){transition-delay:.4s}.stagger.on>*:nth-child(6){transition-delay:.5s}.stagger.on>*:nth-child(7){transition-delay:.6s}
+@media(max-width:860px){.story,.area,.case,.case:nth-child(even){grid-template-columns:1fr}.case:nth-child(even) .ba{order:0}
+.numbers,.blog{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.tool.wide{grid-column:span 2}
+.ph{height:380px}.ba{height:340px}section{padding:84px 6vw}.timeline{padding-left:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.stagger>*{opacity:1;transform:none}}
 </style></head><body>
 <header><div class="logo">雨漏り<b>110</b>番 名古屋北店</div><div>受付 9:00–19:00</div></header>
 <main>
@@ -38,49 +95,114 @@ aside{margin:0 4vw 120px;padding:28px;border:1px dashed #ffffff55;border-radius:
 <p class="kicker">SINCE 1999 / AICHI</p>
 <h1 class="serif">雨漏りは、<br><em>原因</em>を<br>突き止める。</h1>
 <p class="lead">天井のシミは、入口ではありません。1999年から雨漏り工事に向き合い、水の通り道を追って、家の資産価値を守ります。</p>
-<a class="cta" href="tel:0529083013">☎ 052-908-3013</a>
+<a class="cta magnetic" href="tel:0529083013">☎ 052-908-3013</a>
 </div></div>
 
+<div class="marquee" aria-hidden="true"><div><span>原因を突き止める</span><span>1999年から</span><span>愛知県全域</span><span>屋根・防水・改修</span><span>原因を突き止める</span><span>1999年から</span><span>愛知県全域</span><span>屋根・防水・改修</span></div></div>
+
+<section class="numbers reveal">
+<div class="num"><span>SINCE</span><b class="count" data-to="1999">1999</b><p>1999年から雨漏り工事に従事。経験値を基に、原因をしっかり突き止めます。</p></div>
+<div class="num"><span>AREA</span><b>愛知<br>全域</b><p>拠点は名古屋市北区五反田町141。施工エリアは愛知県全域です。</p></div>
+<div class="num"><span>RECEPTION</span><b>9–19</b><p>電話受付 9:00–19:00。雨の日の不安は、まず症状を聞かせてください。</p></div>
+</section>
+
 <section class="story reveal"><div><div class="ghost">DETECTIVE</div>
-<h2 class="serif">雨漏り探偵、<br>現場へ。</h2>
-<p>雨が降るたびに気になる、その一滴。まずは「どこから入って、どこを通って、どこに出たのか」を読み解くことから。狭い場所、見えない裏側、屋根の上まで。原因にたどり着いてこそ、工事は意味を持ちます。</p></div>
-<div class="ph"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400&auto=format&fit=crop" alt="工事現場"></div></section>
+<h2 class="serif">天井のシミは、<br>出口にすぎない。</h2>
+<p class="body">雨が降るたびに気になる、その一滴。水は入口からまっすぐ落ちるとは限りません。屋根裏や壁の中を通り、離れた場所に姿を現すこともあります。だからこそ「どこから入って、どこを通って、どこに出たのか」を読み解くことから始めます。</p>
+<figure class="path"><svg viewBox="0 0 600 220" role="img" aria-label="水の通り道の図解">
+<path d="M40 190 L180 60 L330 60 L470 130 L560 190" fill="none" stroke="#ffffff33" stroke-width="10" stroke-linejoin="round"/>
+<path class="dash" d="M150 72 C240 120 300 90 360 140 C410 180 450 165 500 190" fill="none" stroke="#ffb703" stroke-width="5" stroke-linecap="round"/>
+<circle cx="150" cy="72" r="12" fill="#8fd8e8"/><circle cx="500" cy="190" r="12" fill="#ffb703"/>
+<text x="118" y="42" fill="#8fd8e8" font-weight="bold">入口？</text><text x="462" y="160" fill="#ffb703" font-weight="bold">シミ</text></svg>
+<figcaption><span>入口を探す</span><span>通り道を追う</span><span>出口で確かめる</span></figcaption></figure>
+</div>
+<div class="ph scene-main parallax" role="img" aria-label="屋根と雨のイラスト"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice"><rect width="600" height="700" fill="#0e2a3f"/><g stroke="#8fd8e8" stroke-width="3" opacity=".55"><line x1="40" y1="0" x2="22" y2="70"/><line x1="40" y1="110" x2="22" y2="180"/><line x1="40" y1="220" x2="22" y2="290"/><line x1="40" y1="330" x2="22" y2="400"/><line x1="95" y1="0" x2="77" y2="70"/><line x1="95" y1="110" x2="77" y2="180"/><line x1="95" y1="220" x2="77" y2="290"/><line x1="95" y1="330" x2="77" y2="400"/><line x1="150" y1="0" x2="132" y2="70"/><line x1="150" y1="110" x2="132" y2="180"/><line x1="150" y1="220" x2="132" y2="290"/><line x1="150" y1="330" x2="132" y2="400"/><line x1="205" y1="0" x2="187" y2="70"/><line x1="205" y1="110" x2="187" y2="180"/><line x1="205" y1="220" x2="187" y2="290"/><line x1="205" y1="330" x2="187" y2="400"/><line x1="260" y1="0" x2="242" y2="70"/><line x1="260" y1="110" x2="242" y2="180"/><line x1="260" y1="220" x2="242" y2="290"/><line x1="260" y1="330" x2="242" y2="400"/><line x1="315" y1="0" x2="297" y2="70"/><line x1="315" y1="110" x2="297" y2="180"/><line x1="315" y1="220" x2="297" y2="290"/><line x1="315" y1="330" x2="297" y2="400"/><line x1="370" y1="0" x2="352" y2="70"/><line x1="370" y1="110" x2="352" y2="180"/><line x1="370" y1="220" x2="352" y2="290"/><line x1="370" y1="330" x2="352" y2="400"/><line x1="425" y1="0" x2="407" y2="70"/><line x1="425" y1="110" x2="407" y2="180"/><line x1="425" y1="220" x2="407" y2="290"/><line x1="425" y1="330" x2="407" y2="400"/><line x1="480" y1="0" x2="462" y2="70"/><line x1="480" y1="110" x2="462" y2="180"/><line x1="480" y1="220" x2="462" y2="290"/><line x1="480" y1="330" x2="462" y2="400"/><line x1="535" y1="0" x2="517" y2="70"/><line x1="535" y1="110" x2="517" y2="180"/><line x1="535" y1="220" x2="517" y2="290"/><line x1="535" y1="330" x2="517" y2="400"/><line x1="590" y1="0" x2="572" y2="70"/><line x1="590" y1="110" x2="572" y2="180"/><line x1="590" y1="220" x2="572" y2="290"/><line x1="590" y1="330" x2="572" y2="400"/></g><path d="M40 470 L300 300 L560 470 L520 470 L520 700 L80 700 L80 470Z" fill="#07131c"/><path d="M20 480 L300 290 L580 480" fill="none" stroke="#ffb703" stroke-width="18" stroke-linejoin="round"/><rect x="250" y="540" width="100" height="160" fill="#ffb703" opacity=".9"/><circle cx="430" cy="150" r="52" fill="#ffb703" opacity=".85"/></svg></div></section>
 
-<section class="reveal"><p class="kicker">HOW WE WORK</p><h2 class="serif">止める前に、<br>見極める。</h2>
-<div class="steps">
-<div class="step"><b>01</b><h3>症状を聞く</h3><p>いつ、どこに、どんな雨で出るのか。手がかりを集めます。</p></div>
-<div class="step"><b>02</b><h3>原因を追う</h3><p>屋根・外壁・防水層を調査し、水の入口を突き止めます。</p></div>
-<div class="step"><b>03</b><h3>直して守る</h3><p>原因に合った防水・改修で、住まいそのものを守ります。</p></div>
+<section class="reveal"><p class="kicker">INVESTIGATION</p><h2 class="serif">調査の、<br>7つの視点。</h2>
+<p class="body" style="max-width:42em">狭い場所、見えない裏側、屋根の上。現場ノート「調査の7つ道具」の世界観を、見る・測る・記録する視点で紹介します。</p>
+<div class="tools stagger">
+<div class="tool wide"><svg viewBox="0 0 64 64"><circle cx="28" cy="28" r="16"/><path d="M40 40 L56 56"/></svg><h3>まず、目で追う</h3><p>屋根・外壁・防水層の傷み、継ぎ目、浮き。雨水が入りそうな場所を一つずつ潰していきます。</p></div>
+<div class="tool"><svg viewBox="0 0 64 64"><path d="M32 6 C32 6 14 30 14 42 a18 18 0 0 0 36 0 C50 30 32 6 32 6Z"/></svg><h3>水分計</h3><p>見た目では分からない湿り気を、数字で確かめる。</p></div>
+<div class="tool"><svg viewBox="0 0 64 64"><rect x="10" y="16" width="44" height="32" rx="6"/><circle cx="32" cy="32" r="9"/></svg><h3>赤外線カメラ</h3><p>温度差から、水が回っている範囲の手がかりを読む。</p></div>
+<div class="tool"><svg viewBox="0 0 64 64"><path d="M12 52 L44 12 M36 12 h16 v16"/></svg><h3>屋根の上へ</h3><p>下からでは見えない面を、実際に上がって確認する。</p></div>
+<div class="tool"><svg viewBox="0 0 64 64"><path d="M14 14 h36 v36 h-36z M22 28 h20 M22 38 h14"/></svg><h3>記録する</h3><p>症状・場所・雨の条件を残し、次の判断につなげる。</p></div>
+<div class="tool"><svg viewBox="0 0 64 64"><path d="M10 44 C22 30 42 30 54 44 M18 52 h28"/></svg><h3>狭小スペース</h3><p>入れない場所ほど、答えが隠れていることがある。</p></div>
+<div class="tool"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20"/><path d="M32 20 v12 l9 6"/></svg><h3>雨の条件</h3><p>強い雨か、風を伴う雨か。出る条件が原因を絞る。</p></div>
 </div></section>
 
-<section class="reveal"><p class="kicker">WORKS</p><h2 class="serif">施工事例</h2>
-<div class="cases">
-<div class="case"><img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?q=80&w=1400&auto=format&fit=crop" alt=""><span>ゴムシート防水</span></div>
-<div class="case"><img src="https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?q=80&w=1400&auto=format&fit=crop" alt=""><span>塩ビシート防水</span></div>
-<div class="case"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1400&auto=format&fit=crop" alt=""><span>ウレタン防水</span></div>
-<div class="case"><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=1400&auto=format&fit=crop" alt=""><span>折板屋根の改修</span></div>
+<section class="reveal"><p class="kicker">FLOW</p><h2 class="serif">相談から、<br>笑顔まで。</h2>
+<div class="timeline" id="timeline"><i></i>
+<div class="tl"><small>STEP 01 / CALL</small><h3>症状を聞く</h3><p>いつ、どこに、どんな雨で出るのか。電話受付は9:00–19:00。分かる範囲で大丈夫です。</p></div>
+<div class="tl"><small>STEP 02 / SURVEY</small><h3>原因を追う</h3><p>屋根・外壁・防水層を調査し、水の入口と通り道を突き止めます。ここを省くと、直しても再発します。</p></div>
+<div class="tl"><small>STEP 03 / PLAN</small><h3>直し方を決める</h3><p>原因に合った防水・改修を選びます。工事の内容は、建物の状態によって変わります。</p></div>
+<div class="tl"><small>STEP 04 / WORK</small><h3>直して、守る</h3><p>お客様の大切なお家の資産価値を守り、末永く過ごしやすい環境づくりをお手伝いします。</p></div>
+<div class="tl"><small>STEP 05 / SMILE</small><h3>修理後の笑顔</h3><p>「修理後のお客様の笑顔が、私たちのやりがい」。雨の日を、気にせず過ごせる日常へ。</p></div>
 </div></section>
+
+<section><p class="kicker">WORKS</p><h2 class="serif reveal">施工事例を、<br>めくって見る。</h2>
+<p class="note reveal">※写真はイメージです。スライダーを左右に動かすと、施工前後の見え方の違いを体験できます。</p>
+
+<article class="case reveal"><div class="ba"><div class="scene" style="filter:grayscale(.85) brightness(.55)"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#16405c"/><g stroke="#8fd8e8" stroke-width="3" opacity=".5"><line x1="30" y1="0" x2="16" y2="54"/><line x1="30" y1="100" x2="16" y2="154"/><line x1="30" y1="200" x2="16" y2="254"/><line x1="90" y1="0" x2="76" y2="54"/><line x1="90" y1="100" x2="76" y2="154"/><line x1="90" y1="200" x2="76" y2="254"/><line x1="150" y1="0" x2="136" y2="54"/><line x1="150" y1="100" x2="136" y2="154"/><line x1="150" y1="200" x2="136" y2="254"/><line x1="210" y1="0" x2="196" y2="54"/><line x1="210" y1="100" x2="196" y2="154"/><line x1="210" y1="200" x2="196" y2="254"/><line x1="270" y1="0" x2="256" y2="54"/><line x1="270" y1="100" x2="256" y2="154"/><line x1="270" y1="200" x2="256" y2="254"/><line x1="330" y1="0" x2="316" y2="54"/><line x1="330" y1="100" x2="316" y2="154"/><line x1="330" y1="200" x2="316" y2="254"/><line x1="390" y1="0" x2="376" y2="54"/><line x1="390" y1="100" x2="376" y2="154"/><line x1="390" y1="200" x2="376" y2="254"/><line x1="450" y1="0" x2="436" y2="54"/><line x1="450" y1="100" x2="436" y2="154"/><line x1="450" y1="200" x2="436" y2="254"/><line x1="510" y1="0" x2="496" y2="54"/><line x1="510" y1="100" x2="496" y2="154"/><line x1="510" y1="200" x2="496" y2="254"/><line x1="570" y1="0" x2="556" y2="54"/><line x1="570" y1="100" x2="556" y2="154"/><line x1="570" y1="200" x2="556" y2="254"/></g><path d="M0 420 L600 240 L600 560 L0 560Z" fill="#07131c"/><path d="M0 420 L600 240 L600 560 L0 560Z" fill="none" stroke="#ffb703" stroke-width="10"/><g stroke="#ffb703" stroke-width="3" opacity=".65"><line x1="-100" y1="560" x2="80" y2="240"/><line x1="-10" y1="560" x2="170" y2="240"/><line x1="80" y1="560" x2="260" y2="240"/><line x1="170" y1="560" x2="350" y2="240"/><line x1="260" y1="560" x2="440" y2="240"/><line x1="350" y1="560" x2="530" y2="240"/><line x1="440" y1="560" x2="620" y2="240"/><line x1="530" y1="560" x2="710" y2="240"/></g></svg></div><div class="afterwrap"><div class="scene" style=""><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#16405c"/><g stroke="#8fd8e8" stroke-width="3" opacity=".5"><line x1="30" y1="0" x2="16" y2="54"/><line x1="30" y1="100" x2="16" y2="154"/><line x1="30" y1="200" x2="16" y2="254"/><line x1="90" y1="0" x2="76" y2="54"/><line x1="90" y1="100" x2="76" y2="154"/><line x1="90" y1="200" x2="76" y2="254"/><line x1="150" y1="0" x2="136" y2="54"/><line x1="150" y1="100" x2="136" y2="154"/><line x1="150" y1="200" x2="136" y2="254"/><line x1="210" y1="0" x2="196" y2="54"/><line x1="210" y1="100" x2="196" y2="154"/><line x1="210" y1="200" x2="196" y2="254"/><line x1="270" y1="0" x2="256" y2="54"/><line x1="270" y1="100" x2="256" y2="154"/><line x1="270" y1="200" x2="256" y2="254"/><line x1="330" y1="0" x2="316" y2="54"/><line x1="330" y1="100" x2="316" y2="154"/><line x1="330" y1="200" x2="316" y2="254"/><line x1="390" y1="0" x2="376" y2="54"/><line x1="390" y1="100" x2="376" y2="154"/><line x1="390" y1="200" x2="376" y2="254"/><line x1="450" y1="0" x2="436" y2="54"/><line x1="450" y1="100" x2="436" y2="154"/><line x1="450" y1="200" x2="436" y2="254"/><line x1="510" y1="0" x2="496" y2="54"/><line x1="510" y1="100" x2="496" y2="154"/><line x1="510" y1="200" x2="496" y2="254"/><line x1="570" y1="0" x2="556" y2="54"/><line x1="570" y1="100" x2="556" y2="154"/><line x1="570" y1="200" x2="556" y2="254"/></g><path d="M0 420 L600 240 L600 560 L0 560Z" fill="#07131c"/><path d="M0 420 L600 240 L600 560 L0 560Z" fill="none" stroke="#ffb703" stroke-width="10"/><g stroke="#ffb703" stroke-width="3" opacity=".65"><line x1="-100" y1="560" x2="80" y2="240"/><line x1="-10" y1="560" x2="170" y2="240"/><line x1="80" y1="560" x2="260" y2="240"/><line x1="170" y1="560" x2="350" y2="240"/><line x1="260" y1="560" x2="440" y2="240"/><line x1="350" y1="560" x2="530" y2="240"/><line x1="440" y1="560" x2="620" y2="240"/><line x1="530" y1="560" x2="710" y2="240"/></g></svg></div></div><span class="tag l">BEFORE</span><span class="tag r">AFTER</span><div class="line"></div><input type="range" min="0" max="100" value="55" aria-label="施工前後の比較"></div>
+<div><div class="no">01</div><h3 class="serif">ゴムシート防水</h3><p class="body">面で水を止める、防水の基本形。継ぎ目と端部の処理が、長持ちを決めます。</p><ul><li><b>見る</b>シートの浮き・継ぎ目</li><li><b>止める</b>面全体の防水層</li><li><b>守る</b>下地への浸水</li></ul></div></article>
+
+<article class="case reveal"><div class="ba"><div class="scene" style="filter:grayscale(.85) brightness(.55)"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#12344d"/><g stroke="#8fd8e8" stroke-width="3" opacity=".5"><line x1="30" y1="0" x2="16" y2="54"/><line x1="30" y1="100" x2="16" y2="154"/><line x1="30" y1="200" x2="16" y2="254"/><line x1="90" y1="0" x2="76" y2="54"/><line x1="90" y1="100" x2="76" y2="154"/><line x1="90" y1="200" x2="76" y2="254"/><line x1="150" y1="0" x2="136" y2="54"/><line x1="150" y1="100" x2="136" y2="154"/><line x1="150" y1="200" x2="136" y2="254"/><line x1="210" y1="0" x2="196" y2="54"/><line x1="210" y1="100" x2="196" y2="154"/><line x1="210" y1="200" x2="196" y2="254"/><line x1="270" y1="0" x2="256" y2="54"/><line x1="270" y1="100" x2="256" y2="154"/><line x1="270" y1="200" x2="256" y2="254"/><line x1="330" y1="0" x2="316" y2="54"/><line x1="330" y1="100" x2="316" y2="154"/><line x1="330" y1="200" x2="316" y2="254"/><line x1="390" y1="0" x2="376" y2="54"/><line x1="390" y1="100" x2="376" y2="154"/><line x1="390" y1="200" x2="376" y2="254"/><line x1="450" y1="0" x2="436" y2="54"/><line x1="450" y1="100" x2="436" y2="154"/><line x1="450" y1="200" x2="436" y2="254"/><line x1="510" y1="0" x2="496" y2="54"/><line x1="510" y1="100" x2="496" y2="154"/><line x1="510" y1="200" x2="496" y2="254"/><line x1="570" y1="0" x2="556" y2="54"/><line x1="570" y1="100" x2="556" y2="154"/><line x1="570" y1="200" x2="556" y2="254"/></g><path d="M0 300 L600 180 L600 560 L0 560Z" fill="#07131c"/><path d="M0 300 L600 180 L600 560 L0 560Z" fill="none" stroke="#8fd8e8" stroke-width="10"/><g stroke="#8fd8e8" stroke-width="3" opacity=".65"><line x1="-100" y1="560" x2="80" y2="240"/><line x1="-10" y1="560" x2="170" y2="240"/><line x1="80" y1="560" x2="260" y2="240"/><line x1="170" y1="560" x2="350" y2="240"/><line x1="260" y1="560" x2="440" y2="240"/><line x1="350" y1="560" x2="530" y2="240"/><line x1="440" y1="560" x2="620" y2="240"/><line x1="530" y1="560" x2="710" y2="240"/></g></svg></div><div class="afterwrap"><div class="scene" style=""><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#12344d"/><g stroke="#8fd8e8" stroke-width="3" opacity=".5"><line x1="30" y1="0" x2="16" y2="54"/><line x1="30" y1="100" x2="16" y2="154"/><line x1="30" y1="200" x2="16" y2="254"/><line x1="90" y1="0" x2="76" y2="54"/><line x1="90" y1="100" x2="76" y2="154"/><line x1="90" y1="200" x2="76" y2="254"/><line x1="150" y1="0" x2="136" y2="54"/><line x1="150" y1="100" x2="136" y2="154"/><line x1="150" y1="200" x2="136" y2="254"/><line x1="210" y1="0" x2="196" y2="54"/><line x1="210" y1="100" x2="196" y2="154"/><line x1="210" y1="200" x2="196" y2="254"/><line x1="270" y1="0" x2="256" y2="54"/><line x1="270" y1="100" x2="256" y2="154"/><line x1="270" y1="200" x2="256" y2="254"/><line x1="330" y1="0" x2="316" y2="54"/><line x1="330" y1="100" x2="316" y2="154"/><line x1="330" y1="200" x2="316" y2="254"/><line x1="390" y1="0" x2="376" y2="54"/><line x1="390" y1="100" x2="376" y2="154"/><line x1="390" y1="200" x2="376" y2="254"/><line x1="450" y1="0" x2="436" y2="54"/><line x1="450" y1="100" x2="436" y2="154"/><line x1="450" y1="200" x2="436" y2="254"/><line x1="510" y1="0" x2="496" y2="54"/><line x1="510" y1="100" x2="496" y2="154"/><line x1="510" y1="200" x2="496" y2="254"/><line x1="570" y1="0" x2="556" y2="54"/><line x1="570" y1="100" x2="556" y2="154"/><line x1="570" y1="200" x2="556" y2="254"/></g><path d="M0 300 L600 180 L600 560 L0 560Z" fill="#07131c"/><path d="M0 300 L600 180 L600 560 L0 560Z" fill="none" stroke="#8fd8e8" stroke-width="10"/><g stroke="#8fd8e8" stroke-width="3" opacity=".65"><line x1="-100" y1="560" x2="80" y2="240"/><line x1="-10" y1="560" x2="170" y2="240"/><line x1="80" y1="560" x2="260" y2="240"/><line x1="170" y1="560" x2="350" y2="240"/><line x1="260" y1="560" x2="440" y2="240"/><line x1="350" y1="560" x2="530" y2="240"/><line x1="440" y1="560" x2="620" y2="240"/><line x1="530" y1="560" x2="710" y2="240"/></g></svg></div></div><span class="tag l">BEFORE</span><span class="tag r">AFTER</span><div class="line"></div><input type="range" min="0" max="100" value="45" aria-label="施工前後の比較"></div>
+<div><div class="no">02</div><h3 class="serif">塩ビシート防水</h3><p class="body">丈夫なシートで屋上を覆い直す。既存の状態を見極めて、工法を選ぶことが大切です。</p><ul><li><b>見る</b>既存防水の傷み具合</li><li><b>止める</b>シートの溶着・固定</li><li><b>守る</b>屋上全体の防水性能</li></ul></div></article>
+
+<article class="case reveal"><div class="ba"><div class="scene" style="filter:grayscale(.85) brightness(.55)"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#1b3a4b"/><g stroke="#8fd8e8" stroke-width="3" opacity=".5"><line x1="30" y1="0" x2="16" y2="54"/><line x1="30" y1="100" x2="16" y2="154"/><line x1="30" y1="200" x2="16" y2="254"/><line x1="90" y1="0" x2="76" y2="54"/><line x1="90" y1="100" x2="76" y2="154"/><line x1="90" y1="200" x2="76" y2="254"/><line x1="150" y1="0" x2="136" y2="54"/><line x1="150" y1="100" x2="136" y2="154"/><line x1="150" y1="200" x2="136" y2="254"/><line x1="210" y1="0" x2="196" y2="54"/><line x1="210" y1="100" x2="196" y2="154"/><line x1="210" y1="200" x2="196" y2="254"/><line x1="270" y1="0" x2="256" y2="54"/><line x1="270" y1="100" x2="256" y2="154"/><line x1="270" y1="200" x2="256" y2="254"/><line x1="330" y1="0" x2="316" y2="54"/><line x1="330" y1="100" x2="316" y2="154"/><line x1="330" y1="200" x2="316" y2="254"/><line x1="390" y1="0" x2="376" y2="54"/><line x1="390" y1="100" x2="376" y2="154"/><line x1="390" y1="200" x2="376" y2="254"/><line x1="450" y1="0" x2="436" y2="54"/><line x1="450" y1="100" x2="436" y2="154"/><line x1="450" y1="200" x2="436" y2="254"/><line x1="510" y1="0" x2="496" y2="54"/><line x1="510" y1="100" x2="496" y2="154"/><line x1="510" y1="200" x2="496" y2="254"/><line x1="570" y1="0" x2="556" y2="54"/><line x1="570" y1="100" x2="556" y2="154"/><line x1="570" y1="200" x2="556" y2="254"/></g><path d="M0 380 C200 300 400 460 600 340 L600 560 L0 560Z" fill="#07131c"/><path d="M0 380 C200 300 400 460 600 340 L600 560 L0 560Z" fill="none" stroke="#ffd166" stroke-width="10"/><g stroke="#ffd166" stroke-width="3" opacity=".65"><line x1="-100" y1="560" x2="80" y2="240"/><line x1="-10" y1="560" x2="170" y2="240"/><line x1="80" y1="560" x2="260" y2="240"/><line x1="170" y1="560" x2="350" y2="240"/><line x1="260" y1="560" x2="440" y2="240"/><line x1="350" y1="560" x2="530" y2="240"/><line x1="440" y1="560" x2="620" y2="240"/><line x1="530" y1="560" x2="710" y2="240"/></g></svg></div><div class="afterwrap"><div class="scene" style=""><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#1b3a4b"/><g stroke="#8fd8e8" stroke-width="3" opacity=".5"><line x1="30" y1="0" x2="16" y2="54"/><line x1="30" y1="100" x2="16" y2="154"/><line x1="30" y1="200" x2="16" y2="254"/><line x1="90" y1="0" x2="76" y2="54"/><line x1="90" y1="100" x2="76" y2="154"/><line x1="90" y1="200" x2="76" y2="254"/><line x1="150" y1="0" x2="136" y2="54"/><line x1="150" y1="100" x2="136" y2="154"/><line x1="150" y1="200" x2="136" y2="254"/><line x1="210" y1="0" x2="196" y2="54"/><line x1="210" y1="100" x2="196" y2="154"/><line x1="210" y1="200" x2="196" y2="254"/><line x1="270" y1="0" x2="256" y2="54"/><line x1="270" y1="100" x2="256" y2="154"/><line x1="270" y1="200" x2="256" y2="254"/><line x1="330" y1="0" x2="316" y2="54"/><line x1="330" y1="100" x2="316" y2="154"/><line x1="330" y1="200" x2="316" y2="254"/><line x1="390" y1="0" x2="376" y2="54"/><line x1="390" y1="100" x2="376" y2="154"/><line x1="390" y1="200" x2="376" y2="254"/><line x1="450" y1="0" x2="436" y2="54"/><line x1="450" y1="100" x2="436" y2="154"/><line x1="450" y1="200" x2="436" y2="254"/><line x1="510" y1="0" x2="496" y2="54"/><line x1="510" y1="100" x2="496" y2="154"/><line x1="510" y1="200" x2="496" y2="254"/><line x1="570" y1="0" x2="556" y2="54"/><line x1="570" y1="100" x2="556" y2="154"/><line x1="570" y1="200" x2="556" y2="254"/></g><path d="M0 380 C200 300 400 460 600 340 L600 560 L0 560Z" fill="#07131c"/><path d="M0 380 C200 300 400 460 600 340 L600 560 L0 560Z" fill="none" stroke="#ffd166" stroke-width="10"/><g stroke="#ffd166" stroke-width="3" opacity=".65"><line x1="-100" y1="560" x2="80" y2="240"/><line x1="-10" y1="560" x2="170" y2="240"/><line x1="80" y1="560" x2="260" y2="240"/><line x1="170" y1="560" x2="350" y2="240"/><line x1="260" y1="560" x2="440" y2="240"/><line x1="350" y1="560" x2="530" y2="240"/><line x1="440" y1="560" x2="620" y2="240"/><line x1="530" y1="560" x2="710" y2="240"/></g></svg></div></div><span class="tag l">BEFORE</span><span class="tag r">AFTER</span><div class="line"></div><input type="range" min="0" max="100" value="60" aria-label="施工前後の比較"></div>
+<div><div class="no">03</div><h3 class="serif">ウレタン防水</h3><p class="body">液体を塗って、継ぎ目のない膜をつくる。複雑な形の場所にも追従しやすい工法です。</p><ul><li><b>見る</b>下地のひび・凹凸</li><li><b>止める</b>継ぎ目のない防水膜</li><li><b>守る</b>細部からの浸水</li></ul></div></article>
+
+<article class="case reveal"><div class="ba"><div class="scene" style="filter:grayscale(.85) brightness(.55)"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#102a3d"/><g stroke="#8fd8e8" stroke-width="3" opacity=".5"><line x1="30" y1="0" x2="16" y2="54"/><line x1="30" y1="100" x2="16" y2="154"/><line x1="30" y1="200" x2="16" y2="254"/><line x1="90" y1="0" x2="76" y2="54"/><line x1="90" y1="100" x2="76" y2="154"/><line x1="90" y1="200" x2="76" y2="254"/><line x1="150" y1="0" x2="136" y2="54"/><line x1="150" y1="100" x2="136" y2="154"/><line x1="150" y1="200" x2="136" y2="254"/><line x1="210" y1="0" x2="196" y2="54"/><line x1="210" y1="100" x2="196" y2="154"/><line x1="210" y1="200" x2="196" y2="254"/><line x1="270" y1="0" x2="256" y2="54"/><line x1="270" y1="100" x2="256" y2="154"/><line x1="270" y1="200" x2="256" y2="254"/><line x1="330" y1="0" x2="316" y2="54"/><line x1="330" y1="100" x2="316" y2="154"/><line x1="330" y1="200" x2="316" y2="254"/><line x1="390" y1="0" x2="376" y2="54"/><line x1="390" y1="100" x2="376" y2="154"/><line x1="390" y1="200" x2="376" y2="254"/><line x1="450" y1="0" x2="436" y2="54"/><line x1="450" y1="100" x2="436" y2="154"/><line x1="450" y1="200" x2="436" y2="254"/><line x1="510" y1="0" x2="496" y2="54"/><line x1="510" y1="100" x2="496" y2="154"/><line x1="510" y1="200" x2="496" y2="254"/><line x1="570" y1="0" x2="556" y2="54"/><line x1="570" y1="100" x2="556" y2="154"/><line x1="570" y1="200" x2="556" y2="254"/></g><path d="M0 460 L150 300 L300 460 L450 300 L600 460 L600 560 L0 560Z" fill="#07131c"/><path d="M0 460 L150 300 L300 460 L450 300 L600 460 L600 560 L0 560Z" fill="none" stroke="#ffb703" stroke-width="10"/><g stroke="#ffb703" stroke-width="3" opacity=".65"><line x1="-100" y1="560" x2="80" y2="240"/><line x1="-10" y1="560" x2="170" y2="240"/><line x1="80" y1="560" x2="260" y2="240"/><line x1="170" y1="560" x2="350" y2="240"/><line x1="260" y1="560" x2="440" y2="240"/><line x1="350" y1="560" x2="530" y2="240"/><line x1="440" y1="560" x2="620" y2="240"/><line x1="530" y1="560" x2="710" y2="240"/></g></svg></div><div class="afterwrap"><div class="scene" style=""><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#102a3d"/><g stroke="#8fd8e8" stroke-width="3" opacity=".5"><line x1="30" y1="0" x2="16" y2="54"/><line x1="30" y1="100" x2="16" y2="154"/><line x1="30" y1="200" x2="16" y2="254"/><line x1="90" y1="0" x2="76" y2="54"/><line x1="90" y1="100" x2="76" y2="154"/><line x1="90" y1="200" x2="76" y2="254"/><line x1="150" y1="0" x2="136" y2="54"/><line x1="150" y1="100" x2="136" y2="154"/><line x1="150" y1="200" x2="136" y2="254"/><line x1="210" y1="0" x2="196" y2="54"/><line x1="210" y1="100" x2="196" y2="154"/><line x1="210" y1="200" x2="196" y2="254"/><line x1="270" y1="0" x2="256" y2="54"/><line x1="270" y1="100" x2="256" y2="154"/><line x1="270" y1="200" x2="256" y2="254"/><line x1="330" y1="0" x2="316" y2="54"/><line x1="330" y1="100" x2="316" y2="154"/><line x1="330" y1="200" x2="316" y2="254"/><line x1="390" y1="0" x2="376" y2="54"/><line x1="390" y1="100" x2="376" y2="154"/><line x1="390" y1="200" x2="376" y2="254"/><line x1="450" y1="0" x2="436" y2="54"/><line x1="450" y1="100" x2="436" y2="154"/><line x1="450" y1="200" x2="436" y2="254"/><line x1="510" y1="0" x2="496" y2="54"/><line x1="510" y1="100" x2="496" y2="154"/><line x1="510" y1="200" x2="496" y2="254"/><line x1="570" y1="0" x2="556" y2="54"/><line x1="570" y1="100" x2="556" y2="154"/><line x1="570" y1="200" x2="556" y2="254"/></g><path d="M0 460 L150 300 L300 460 L450 300 L600 460 L600 560 L0 560Z" fill="#07131c"/><path d="M0 460 L150 300 L300 460 L450 300 L600 460 L600 560 L0 560Z" fill="none" stroke="#ffb703" stroke-width="10"/><g stroke="#ffb703" stroke-width="3" opacity=".65"><line x1="-100" y1="560" x2="80" y2="240"/><line x1="-10" y1="560" x2="170" y2="240"/><line x1="80" y1="560" x2="260" y2="240"/><line x1="170" y1="560" x2="350" y2="240"/><line x1="260" y1="560" x2="440" y2="240"/><line x1="350" y1="560" x2="530" y2="240"/><line x1="440" y1="560" x2="620" y2="240"/><line x1="530" y1="560" x2="710" y2="240"/></g></svg></div></div><span class="tag l">BEFORE</span><span class="tag r">AFTER</span><div class="line"></div><input type="range" min="0" max="100" value="50" aria-label="施工前後の比較"></div>
+<div><div class="no">04</div><h3 class="serif">折板屋根の改修</h3><p class="body">工場・倉庫の大きな屋根も、入口は小さな隙間から。ボルト周りや重なり部を丁寧に追います。</p><ul><li><b>見る</b>重なり部・固定部</li><li><b>止める</b>隙間からの吹き込み</li><li><b>守る</b>建物内部と保管物</li></ul></div></article>
+</section>
+
+<section class="reveal"><p class="kicker">Q &amp; A</p><h2 class="serif">よくある不安に、<br>先に答える。</h2>
+<div class="qa">
+<details><summary>どこまで来てもらえますか？</summary><p>施工エリアは愛知県全域です。拠点は名古屋市北区五反田町141。まずはお住まいの地域と症状を、電話（052-908-3013、受付9:00–19:00）でお聞かせください。</p></details>
+<details><summary>原因が分からないまま、工事になりますか？</summary><p>雨漏りは、入口とシミの場所が離れていることがあります。1999年から雨漏り工事に従事してきた経験をもとに、まず原因を突き止めることを大切にしています。</p></details>
+<details><summary>料金はどれくらいですか？</summary><p>建物の状態や原因、工事の範囲によって変わるため、ここでは一律の金額を出しません。症状を聞いたうえで、必要な調査と工事の進め方をご案内します。</p></details>
+<details><summary>狭い場所や、入りにくい屋根裏でも大丈夫ですか？</summary><p>現場ノートでも「都会ならではの狭小スペース」を取り上げています。入れない場所ほど答えが隠れていることもあるため、状況を聞いて調査の方法を考えます。</p></details>
+<details><summary>雨が降っていない日に相談してもいいですか？</summary><p>もちろんです。むしろ、雨の条件（強さ・風向き・出る場所）を覚えているうちに伝えてもらえると、原因を絞る手がかりになります。</p></details>
+</div></section>
+
+<section class="area reveal"><div><p class="kicker">AREA</p><h2 class="serif">名古屋北から、<br>愛知全域へ。</h2>
+<p class="body">名古屋市北区五反田町141を拠点に、愛知県全域が施工エリア。雨漏りの相談は、まず電話で症状から。</p>
+<div class="chips"><span class="chip">名古屋市北区</span><span class="chip">名古屋市内</span><span class="chip">愛知県全域</span><span class="chip">受付 9:00–19:00</span></div></div>
+<div class="map"><svg viewBox="0 0 520 460" role="img" aria-label="愛知県エリアのイメージ図">
+<path d="M150 60 L330 40 L430 120 L400 260 L470 330 L360 420 L190 400 L90 300 L110 160 Z" fill="#12344d" stroke="#8fd8e8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M110 300 C200 260 300 300 400 260 M190 400 C230 300 220 180 330 40" fill="none" stroke="#ffffff22" stroke-width="14"/>
+<circle class="pulse" cx="215" cy="215" r="10" fill="none" stroke="#ffb703" stroke-width="3"/>
+<circle cx="215" cy="215" r="11" fill="#ffb703"/>
+<text x="240" y="208" fill="#fff" font-size="24" font-weight="bold">名古屋北店</text>
+<text x="240" y="238" fill="#8fd8e8" font-size="17">北区五反田町141</text>
+<text x="330" y="390" fill="#8fd8e8" font-size="20" font-weight="bold">愛知県全域</text></svg></div></section>
 
 <section class="reveal"><p class="kicker">FIELD NOTES</p><h2 class="serif">現場ノート</h2>
-<div class="blog">
-<article><small>調査</small><h3>狭小スペースへ</h3><p>入れない場所ほど、雨漏りの答えが隠れている。</p></article>
-<article><small>道具</small><h3>調査の7つ道具</h3><p>原因を追うための、現場の相棒たち。</p></article>
-<article><small>物語</small><h3>雨漏り探偵物語</h3><p>一滴の向こう側にある、家との対話。</p></article>
+<div class="blog stagger">
+<article><small>調査</small><h3>狭小スペースへ</h3><p>都会ならではの狭い場所。入れない場所ほど、雨漏りの答えが隠れている。</p></article>
+<article><small>道具</small><h3>調査の7つ道具</h3><p>水分計、赤外線カメラ。原因を追うための、現場の相棒たち。</p></article>
+<article><small>物語</small><h3>雨漏り探偵物語</h3><p>一滴の向こう側にある、家との対話。前編・後編の記録。</p></article>
 </div></section>
 
-<div class="info reveal"><p>名古屋市北区五反田町141／施工エリア 愛知県全域</p>
+<div class="info reveal"><div class="big">110</div><p>名古屋市北区五反田町141／施工エリア 愛知県全域</p>
 <h2 class="serif">雨が降る前に、<br>相談を。</h2>
-<a class="tel" href="tel:0529083013">052-908-3013</a><p>受付 9:00–19:00</p></div>
+<a class="tel magnetic" href="tel:0529083013">052-908-3013</a><p>受付 9:00–19:00</p></div>
 
 <aside><p>このページは、名古屋で小さなお店向けホームページ制作をしている宇佐美が、提案用に作ったデモです。実際の制作実績：小料理屋 千和 公式サイト <a href="https://chiwa0519.com/">chiwa0519.com</a>／本制作は30,000円（ドメイン・サーバー代は別途実費）。ご相談は<a href="https://www.instagram.com/chaoandruca/" target="_blank" rel="noopener">Instagram（@chaoandruca）のDM</a>からどうぞ。</p>
 <p><strong>※このページは、雨漏り110番 名古屋北店の公式サイトではありません。</strong>掲載内容は公開情報をもとにした提案用デモです。</p></aside>
-</main><a class="call" href="tel:0529083013">☎ 電話する</a>
+</main><a class="call magnetic" href="tel:0529083013">☎ 電話する</a>
 <script>
 const c=document.getElementById('rain'),x=c.getContext('2d');let w,h,d=[];
 function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;d=Array.from({length:130},()=>({x:Math.random()*w,y:Math.random()*h,l:12+Math.random()*22,s:9+Math.random()*10}))}
 rs();addEventListener('resize',rs);
 (function loop(){x.clearRect(0,0,w,h);x.strokeStyle='rgba(170,220,240,.45)';x.lineWidth=1;x.beginPath();
 for(const r of d){x.moveTo(r.x,r.y);x.lineTo(r.x-3,r.y+r.l);r.y+=r.s;r.x-=1;if(r.y>h){r.y=-30;r.x=Math.random()*w}}x.stroke();requestAnimationFrame(loop)})();
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.stagger').forEach(e=>io.observe(e));
+document.querySelectorAll('.ba input').forEach(r=>r.addEventListener('input',()=>r.closest('.ba').style.setProperty('--pos',r.value+'%')));
+const tl=document.getElementById('timeline');
+addEventListener('scroll',()=>{const r=tl.getBoundingClientRect(),p=Math.min(100,Math.max(0,(innerHeight*.75-r.top)/r.height*100));tl.style.setProperty('--prog',p+'%');
+document.querySelectorAll('.parallax').forEach(im=>{const q=im.parentElement.getBoundingClientRect();im.style.setProperty('--py',((q.top-innerHeight/2)*-.06)+'px')})},{passive:true});
+if(matchMedia('(pointer:fine)').matches)document.querySelectorAll('.magnetic').forEach(el=>{
+el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
+el.addEventListener('mouseleave',()=>el.style.transform='')});
 </script></body></html>
