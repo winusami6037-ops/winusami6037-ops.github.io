@@ -280,9 +280,9 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <fieldset class="field" data-required-field="希望メニュー">
 <legend class="label">希望メニュー<span class="req">必須</span></legend>
 <div class="chips">
-<label class="chip"><input type="radio" name="menu" value="ガラスコーティング"><span>ガラスコーティング</span></label>
-<label class="chip"><input type="radio" name="menu" value="ホイール・ガラス施工"><span>ホイール・ガラス施工</span></label>
-<label class="chip"><input type="radio" name="menu" value="室内クリーニング"><span>室内クリーニング</span></label>
+<label class="chip"><input type="radio" name="menu" value="ガラスコーティング"><span>ガラスコーティング（¥19,690〜）</span></label>
+<label class="chip"><input type="radio" name="menu" value="ホイール・ガラス施工"><span>ホイール・ガラス施工（¥11,550〜）</span></label>
+<label class="chip"><input type="radio" name="menu" value="室内クリーニング"><span>室内クリーニング（¥2,890〜）</span></label>
 <label class="chip"><input type="radio" name="menu" value="まだ決まっていない・相談したい"><span>まだ決まっていない・相談したい</span></label>
 </div>
 </fieldset>
@@ -338,7 +338,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <aside class="summary reveal" id="summary" aria-labelledby="summaryTitle">
 <p class="kicker">STEP 04 / SUMMARY</p>
 <h2 id="summaryTitle">相談内容の要約</h2>
-<p class="price-note">金額は自動計算しません。車種と塗装の状態を確認してご案内します（要相談）。</p>
+<p class="price-note">料金は税込の目安レンジで表示します。金額は自動確定しません。正式な金額は車種と塗装の状態を確認して見積もりでご案内します。</p>
 
 <dl class="summary-list">
 <div><dt>車種</dt><dd id="sumCarModel" class="empty">未入力</dd></div>
@@ -346,6 +346,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <div><dt>ボディカラー</dt><dd id="sumBodyColor" class="empty">未入力</dd></div>
 <div><dt>気になる状態</dt><dd id="sumConditions" class="empty">未選択</dd></div>
 <div><dt>希望メニュー</dt><dd id="sumMenu" class="empty">未選択</dd></div>
+<div><dt>料金目安</dt><dd id="sumPriceGuide" class="empty">メニュー選択で表示</dd></div>
 <div><dt>希望時期</dt><dd id="sumTiming" class="empty">未選択</dd></div>
 <div><dt>写真</dt><dd id="sumPhotos" class="empty">なし</dd></div>
 </dl>
@@ -463,6 +464,15 @@ if(state.photoCount>0) points.push('写真で気になる箇所を確認しま�
 if(points.length===0) points.push('車種と塗装の状態を確認して、施工内容をご案内します。');
 return points.slice(0,6);
 }
+function priceGuide(menu){
+var guides={
+'ガラスコーティング':'¥19,690〜¥294,690（税込目安・グレードにより）',
+'ホイール・ガラス施工':'¥11,550〜¥23,210（ホイール施工・税込目安）',
+'室内クリーニング':'¥2,890〜¥71,100（内容により・税込目安）',
+'まだ決まっていない・相談したい':'洗車¥3,230〜／コーティング¥19,690〜（税込目安）'
+};
+return guides[menu]||'';
+}
 function consultText(state){
 var lines=[
 '見積もり相談：Car Beauty FIRST',
@@ -471,6 +481,7 @@ var lines=[
 'ボディカラー：'+(state.bodyColor||'未入力'),
 '気になる状態：'+(state.conditions.length?state.conditions.join('、'):'未選択'),
 '希望メニュー：'+(state.menu||'未選択'),
+'料金目安：'+(priceGuide(state.menu)||'未選択'),
 '希望時期：'+(state.timing||'未選択'),
 '気になっている箇所：'+(state.freeText||'特になし'),
 '車両写真：'+(state.photoCount?state.photoCount+'枚（相談時に添付予定）':'なし')
@@ -487,6 +498,7 @@ setSummary('sumCarYear',state.carYear,'未入力');
 setSummary('sumBodyColor',state.bodyColor,'未入力');
 setSummary('sumConditions',state.conditions.join('、'),'未選択');
 setSummary('sumMenu',state.menu,'未選択');
+setSummary('sumPriceGuide',priceGuide(state.menu),'メニュー選択で表示');
 setSummary('sumTiming',state.timing,'未選択');
 setSummary('sumPhotos',state.photoCount?state.photoCount+'枚選択中（未送信）':'','なし');
 
