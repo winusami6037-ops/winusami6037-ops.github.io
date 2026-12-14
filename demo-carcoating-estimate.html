@@ -338,7 +338,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <aside class="summary reveal" id="summary" aria-labelledby="summaryTitle">
 <p class="kicker">STEP 04 / SUMMARY</p>
 <h2 id="summaryTitle">相談内容の要約</h2>
-<p class="price-note">料金は税込の目安レンジで表示します。金額は自動確定しません。正式な金額は車種と塗装の状態を確認して見積もりでご案内します。</p>
+<p class="price-note">料金は税込の目安で表示します。車両のサイズ・塗装の状態によって変わり、金額は自動確定しません。正式な金額は車種と塗装の状態を確認して見積もりでご案内します。</p>
 
 <dl class="summary-list">
 <div><dt>車種</dt><dd id="sumCarModel" class="empty">未入力</dd></div>
@@ -466,9 +466,9 @@ return points.slice(0,6);
 }
 function priceGuide(menu){
 var guides={
-'ガラスコーティング':'¥19,690〜¥294,690（税込目安・グレードにより）',
-'ホイール・ガラス施工':'¥11,550〜¥23,210（ホイール施工・税込目安）',
-'室内クリーニング':'¥2,890〜¥71,100（内容により・税込目安）',
+'ガラスコーティング':'¥19,690〜（税込目安・グレードにより）',
+'ホイール・ガラス施工':'¥11,550〜（ホイール施工・税込目安）',
+'室内クリーニング':'¥2,890〜（内容により・税込目安）',
 'まだ決まっていない・相談したい':'洗車¥3,230〜／コーティング¥19,690〜（税込目安）'
 };
 return guides[menu]||'';
