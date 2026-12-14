@@ -175,13 +175,26 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 .reveal{opacity:1;transform:none}
 }
+
+/* contact destination slots */
+.contact-slots{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.contact-slots h3{font-size:17px;font-weight:900;margin-bottom:6px}
+.contact-slots .slots-note{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:14px}
+.contact-slot{display:flex;align-items:center;gap:14px;border:1px dashed rgba(255,255,255,.28);border-radius:14px;padding:14px 16px;margin-top:10px;background:rgba(255,255,255,.03);color:var(--muted);cursor:not-allowed;user-select:none}
+.contact-slot .slot-kind{flex:none;font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.1em;font-size:13px;color:var(--text);border-left:4px solid var(--accent);padding-left:10px;min-width:64px}
+.contact-slot.line .slot-kind{border-left-color:var(--yellow)}
+.contact-slot.mail .slot-kind{border-left-color:#fff}
+.contact-slot .slot-value{font-size:13px;color:#d8c98a}
+.contact-slot .slot-badge{margin-left:auto;flex:none;font-size:10.5px;font-weight:900;letter-spacing:.14em;color:var(--yellow);border:1px solid rgba(255,212,0,.6);border-radius:999px;padding:2px 10px}
+@media(min-width:981px){.summary{max-height:calc(100vh - 112px);overflow-y:auto}}
+@media(max-width:640px){.contact-slot{gap:10px;padding:13px 14px}.contact-slot .slot-kind{min-width:50px;padding-left:8px}.contact-slot .slot-value{font-size:12.5px}.contact-slot .slot-badge{padding:2px 8px}}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap hbar">
 <a class="back-link" href="demo-carcoating.html" aria-label="Car Beauty FIRST トップページへ戻る">← トップへ戻る</a>
-<span class="logo-text">Car Beauty F<b>1</b>RST</span>
+<span class="logo-text">Car Beauty F<b>I</b>RST</span>
 <span class="demo-pill">DEMO</span>
 </div>
 </header>
@@ -349,6 +362,14 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <button class="btn ghost reset-btn" type="button" id="resetButton">入力をリセット</button>
 <p class="copy-status" id="copyStatus" aria-live="polite"></p>
 </div>
+
+<section class="contact-slots" aria-labelledby="contactSlotsTitle">
+<h3 id="contactSlotsTitle">コピーした相談文の送り先</h3>
+<p class="slots-note">相談文をコピーしたら、下記の連絡先へ貼って送る想定の掲載枠です。実店舗の連絡先をここに掲載します。</p>
+<div class="contact-slot" aria-disabled="true"><span class="slot-kind">電話</span><span class="slot-value">実店舗の電話番号をここに掲載</span><span class="slot-badge">掲載枠</span></div>
+<div class="contact-slot line" aria-disabled="true"><span class="slot-kind">LINE</span><span class="slot-value">実店舗のLINEをここに掲載</span><span class="slot-badge">掲載枠</span></div>
+<div class="contact-slot mail" aria-disabled="true"><span class="slot-kind">メール</span><span class="slot-value">実店舗のメールアドレスをここに掲載</span><span class="slot-badge">掲載枠</span></div>
+</section>
 </aside>
 </div>
 </div>

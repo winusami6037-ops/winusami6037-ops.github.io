@@ -227,6 +227,20 @@ footer .logo{color:var(--text)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .hero-line>span,.hero .lead,.hero-cta,.hero-meta,.hero-kicker,.hero-logo-wrap,.reveal{opacity:1!important;transform:none!important}
 }
+
+/* shop info slots */
+.shop-info{flex:1 1 440px;max-width:600px;position:relative;overflow:hidden;background:linear-gradient(180deg,#141a1f,#0e1216);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px 10px}
+.shop-info::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--accent),var(--yellow))}
+.shop-info .kicker{margin-bottom:6px}
+.shop-info h3{font-size:20px;font-weight:900;color:var(--text);margin-bottom:8px}
+.shop-info dl{margin-top:6px}
+.shop-info dl>div{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:13px 0;border-top:1px dashed rgba(255,255,255,.14)}
+.shop-info dt{font-weight:900;color:var(--text);font-size:13px;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.shop-info dt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);flex:none}
+.shop-info dd{color:var(--muted);font-size:13.5px}
+.shop-info .slot{display:inline-block;border:1px dashed rgba(255,212,0,.55);border-radius:999px;padding:3px 14px;color:#d8c98a;background:rgba(255,212,0,.06)}
+.foot-lead{margin-top:10px;max-width:340px;line-height:1.9}
+@media(max-width:640px){.shop-info{padding:20px 18px 6px}.shop-info dl>div{grid-template-columns:82px 1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -234,14 +248,14 @@ footer .logo{color:var(--text)}
 
 <header>
   <div class="wrap hbar">
-    <a class="logo" href="#top" aria-label="Car Beauty FIRST トップへ"><span class="logo-text">Car Beauty F<b>1</b>RST</span></a>
+    <a class="logo" href="#top" aria-label="Car Beauty FIRST トップへ"><span class="logo-text">Car Beauty F<b>I</b>RST</span></a>
     <nav>
       <a href="#gloss">艶の違い</a>
       <a href="#process">施工工程</a>
       <a href="#menu">メニュー</a>
       <a href="#faq">よくある質問</a>
     </nav>
-    <a class="btn hcta" href="demo-carcoating-estimate.html?v=20261214-1945">見積もり相談</a>
+    <a class="btn hcta" href="demo-carcoating-estimate.html?v=20261214-1957">見積もり相談</a>
   </div>
 </header>
 
@@ -257,7 +271,7 @@ footer .logo{color:var(--text)}
       <h1><span class="hero-line"><span>水が、滑る。</span></span><span class="hero-line"><span>艶が、戻る。</span></span></h1>
       <p class="lead">洗車だけでは落ちないくすみと、小傷の曇り。下地を整えてから被膜で守るから、雨の日も、洗車のあとも、塗装本来の深い艶が続きます。</p>
       <div class="hero-cta">
-        <a class="btn" href="demo-carcoating-estimate.html?v=20261214-1945">無料見積もりを相談する</a>
+        <a class="btn" href="demo-carcoating-estimate.html?v=20261214-1957">無料見積もりを相談する</a>
         <a class="btn ghost" href="#process">施工工程を見る</a>
       </div>
       <div class="hero-meta">
@@ -378,7 +392,7 @@ footer .logo{color:var(--text)}
             <p class="en">GLASS COATING</p>
             <h3>ガラスコーティング</h3>
             <p>研磨による下地処理＋ガラス被膜。深い艶と撥水で、日常の洗車を軽くしたい方に。</p>
-            <div class="card-foot"><div class="price">要相談<small>車種・状態により見積もり</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-1945">相談する</a></div>
+            <div class="card-foot"><div class="price">要相談<small>車種・状態により見積もり</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-1957">相談する</a></div>
           </div>
         </article>
         <article class="card reveal">
@@ -387,7 +401,7 @@ footer .logo{color:var(--text)}
             <p class="en">WHEEL &amp; GLASS</p>
             <h3>ホイール・ガラス施工</h3>
             <p>ブレーキダストが焼き付きやすいホイールと、雨の日の視界を守るガラス撥水。ボディ施工とのセットがおすすめです。</p>
-            <div class="card-foot"><div class="price">要相談<small>単体施工も可</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-1945">相談する</a></div>
+            <div class="card-foot"><div class="price">要相談<small>単体施工も可</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-1957">相談する</a></div>
           </div>
         </article>
         <article class="card reveal d1">
@@ -396,7 +410,7 @@ footer .logo{color:var(--text)}
             <p class="en">INTERIOR</p>
             <h3>室内クリーニング</h3>
             <p>シート・内張り・天井まで、素材に合わせた洗浄でリフレッシュ。お子さまやペットと乗る車両にも。</p>
-            <div class="card-foot"><div class="price">要相談<small>汚れの状態により見積もり</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-1945">相談する</a></div>
+            <div class="card-foot"><div class="price">要相談<small>汚れの状態により見積もり</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-1957">相談する</a></div>
           </div>
         </article>
       </div>
@@ -437,7 +451,7 @@ footer .logo{color:var(--text)}
       <h2 class="reveal">愛車の艶、<br>取り戻しませんか。</h2>
       <p class="reveal d1">車種と年式、気になっている汚れや傷を教えていただければ、状態に合わせた施工内容をご提案します。</p>
       <div class="hero-cta reveal d2">
-        <a class="btn" href="demo-carcoating-estimate.html?v=20261214-1945">見積もりを相談する</a>
+        <a class="btn" href="demo-carcoating-estimate.html?v=20261214-1957">見積もりを相談する</a>
         <a class="btn ghost" href="#menu">メニューをもう一度見る</a>
       </div>
     </div>
@@ -449,10 +463,18 @@ footer .logo{color:var(--text)}
     <div class="foot-grid">
       <div>
         <p class="foot-name">Car Beauty <b>FIRST</b></p>
+        <p class="foot-lead">カーコーティング専門店。下地処理から被膜まで、塗装本来の艶を取り戻す施工を行います。</p>
       </div>
-      <div>
-        <p>所在地・営業時間・電話番号は、実店舗の情報に合わせて掲載します。</p>
-      </div>
+      <section class="shop-info reveal" aria-labelledby="shopInfoTitle">
+        <p class="kicker">SHOP INFO</p>
+        <h3 id="shopInfoTitle">店舗情報</h3>
+        <dl>
+          <div><dt>所在地</dt><dd><span class="slot">実店舗の住所をここに掲載</span></dd></div>
+          <div><dt>営業時間</dt><dd><span class="slot">実店舗の営業時間をここに掲載</span></dd></div>
+          <div><dt>定休日</dt><dd><span class="slot">実店舗の定休日をここに掲載</span></dd></div>
+          <div><dt>電話番号</dt><dd><span class="slot">実店舗の電話番号をここに掲載</span></dd></div>
+        </dl>
+      </section>
     </div>
     <p class="foot-note">
 写真：Pexels（フリー素材）
@@ -462,7 +484,7 @@ footer .logo{color:var(--text)}
 
 <div class="mobile-cta">
   <a class="call" href="#process">施工工程</a>
-  <a class="est" href="demo-carcoating-estimate.html?v=20261214-1945">見積もり相談</a>
+  <a class="est" href="demo-carcoating-estimate.html?v=20261214-1957">見積もり相談</a>
 </div>
 
 <script>
