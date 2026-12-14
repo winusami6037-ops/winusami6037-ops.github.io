@@ -185,6 +185,32 @@ footer .logo{color:var(--text)}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* extra motion */
+.hero-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero-line>span{display:block;transform:translateY(110%);animation:lineUp 1.1s cubic-bezier(.16,1,.3,1) forwards;will-change:transform}
+.hero-line:nth-child(2)>span{animation-delay:.14s}
+.hero-line:nth-child(3)>span{animation-delay:.28s}
+@keyframes lineUp{to{transform:translateY(0)}}
+.hero .lead,.hero-cta,.hero-meta{opacity:0;transform:translateY(26px);animation:fadeUp 1s cubic-bezier(.16,1,.3,1) forwards}
+.hero .lead{animation-delay:.5s}.hero-cta{animation-delay:.66s}.hero-meta{animation-delay:.82s}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.hero-img{will-change:transform}
+.kicker{position:relative;padding-left:0}
+.kicker::after{content:"";display:block;height:2px;width:0;background:var(--accent);margin-top:10px;transition:width 1s cubic-bezier(.16,1,.3,1) .2s}
+.kicker.in::after{width:56px}
+.step .ph,.card{clip-path:inset(0 0 0 0)}
+.reveal .ph img,.card.reveal img{transform:scale(1.12)}
+.reveal.in .ph img{transform:scale(1)}
+.card.reveal.in img{transform:scale(1)}
+.card.reveal.in:hover img{transform:scale(1.06)}
+.step .ph img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.ba-handle{will-change:left}
+.pillar{will-change:transform}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .hero-line>span,.hero .lead,.hero-cta,.hero-meta,.reveal{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -209,7 +235,7 @@ footer .logo{color:var(--text)}
     <img class="hero-img" src="https://images.pexels.com/photos/5233259/pexels-photo-5233259.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="黒いボンネットを磨き上げる施工風景">
     <div class="sweep"></div>
     <div class="hero-inner">
-      <h1><span class="thin">CAR COATING / DETAILING</span>水が、滑る。<br>艶が、戻る。</h1>
+      <h1><span class="thin hero-line"><span>CAR COATING / DETAILING</span></span><span class="hero-line"><span>水が、滑る。</span></span><span class="hero-line"><span>艶が、戻る。</span></span></h1>
       <p class="lead">洗車だけでは落ちないくすみと、小傷の曇り。下地を整えてから被膜で守るから、雨の日も、洗車のあとも、塗装本来の深い艶が続きます。</p>
       <div class="hero-cta">
         <a class="btn" href="#contact">無料見積もりを相談する</a>
@@ -484,6 +510,34 @@ footer .logo{color:var(--text)}
       if(!open){ item.classList.add('open'); a.style.maxHeight=a.scrollHeight+'px'; }
     });
   });
+
+  // extra motion: hero parallax + BA auto sweep (transform/left via rAF, paused offscreen)
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    var heroImg=document.querySelector('.hero-img');
+    var heroInner=document.querySelector('.hero-inner');
+    var hero=document.querySelector('.hero');
+    var baEl=document.getElementById('ba');
+    var baVisible=false, baTouched=false, baStart=null;
+    if(baEl){
+      baEl.addEventListener('pointerdown',function(){baTouched=true;},{passive:true});
+      new IntersectionObserver(function(es){baVisible=es[0].isIntersecting; if(baVisible&&baStart===null)baStart=performance.now();},{threshold:.35}).observe(baEl);
+    }
+    function tick(now){
+      var y=scrollY;
+      if(heroImg && y < innerHeight*1.2){
+        heroImg.style.translate='0 '+(y*0.22)+'px';
+        if(heroInner){ heroInner.style.transform='translateY('+(y*0.12)+'px)'; heroInner.style.opacity=Math.max(0,1-y/(innerHeight*0.85)); }
+      }
+      if(baEl && baVisible && !baTouched && baStart!==null){
+        var t=(now-baStart)/1000;
+        var pos=50+Math.sin(t*0.9)*26; // smooth 24..76 sweep
+        baEl.style.setProperty('--pos',pos.toFixed(2)+'%');
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
 })();
 </script>
 </body>
