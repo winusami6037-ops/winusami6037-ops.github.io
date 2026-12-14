@@ -116,6 +116,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow);box-shadow:0 
 .missing-message.show{display:block;animation:fadeUp.45s var(--ease) both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
+.photo-notice{display:none;border:1px solid rgba(255,196,0,.65);background:rgba(255,196,0,.09);border-radius:14px;padding:16px 18px;margin:0 0 14px;color:#ffe9a8}
+.photo-notice.show{display:block;animation:fadeUp.45s var(--ease) both}
+.photo-notice strong{display:block;font-size:16px;margin-bottom:6px;color:#fff3c4}
+.photo-notice p{margin:0;font-size:13.5px;line-height:1.7;color:#f3e3ae}
 /* photo */
 .photo-drop{display:grid;place-items:center;gap:6px;min-height:150px;border:1.5px dashed #46545f;border-radius:16px;background:#0e1216;padding:24px;text-align:center;cursor:pointer;transition:border-color.25s ease,transform.25s var(--ease),background.25s ease}
 .photo-drop:hover{border-color:var(--yellow);transform:translateY(-2px)}
@@ -305,11 +309,24 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <section class="panel reveal" aria-labelledby="step3Title">
 <div class="panel-head">
 <span class="step-no">03</span>
-<div><h2 id="step3Title">写真と連絡先</h2><p>どちらも任意です。このデモでは送信・保存されません。</p></div>
+<div><h2 id="step3Title">現車確認・写真と連絡先</h2><p>現車確認の可否を教えてください。このデモでは送信・保存されません。</p></div>
 </div>
 
-<div class="field">
-<span class="label" id="photoLabel">車両写真<span class="opt">任意</span></span>
+<fieldset class="field" data-required-field="現車確認">
+<legend class="label">現車確認はできますか？<span class="req">必須</span></legend>
+<div class="chips">
+<label class="chip"><input type="radio" name="inspection" value="できる"><span>できる（来店できる）</span></label>
+<label class="chip"><input type="radio" name="inspection" value="できない"><span>できない</span></label>
+</div>
+</fieldset>
+
+<div class="photo-notice" id="photoNotice" role="note" aria-live="polite">
+<strong>現車確認ができない場合は、写真を送ってください。</strong>
+<p>正面・側面・気になる箇所が分かる写真を、下の「車両写真」欄から選んでください。写真を見て塗装の状態を確認し、見積もりをご案内します。</p>
+</div>
+
+<div class="field" id="photoField" data-required-field="車両写真（写真を送ってください）">
+<span class="label" id="photoLabel">車両写真<span class="opt" id="photoBadge">任意</span></span>
 <label class="photo-drop" for="photoInput" aria-labelledby="photoLabel">
 <strong>写真を選ぶ</strong>
 <small>気になる箇所の写真を選ぶと、ここにプレビュー表示されます。<br>写真はこのブラウザ内だけで表示され、どこにもアップロードされません。</small>
@@ -348,6 +365,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <div><dt>希望メニュー</dt><dd id="sumMenu" class="empty">未選択</dd></div>
 <div><dt>料金目安</dt><dd id="sumPriceGuide" class="empty">メニュー選択で表示</dd></div>
 <div><dt>希望時期</dt><dd id="sumTiming" class="empty">未選択</dd></div>
+<div><dt>現車確認</dt><dd id="sumInspection" class="empty">未選択</dd></div>
 <div><dt>写真</dt><dd id="sumPhotos" class="empty">なし</dd></div>
 </dl>
 
@@ -431,6 +449,7 @@ bodyColor:textValue('bodyColor'),
 conditions:valuesOf('conditions'),
 menu:valueOf('menu'),
 timing:valueOf('timing'),
+inspection:valueOf('inspection'),
 freeText:textValue('freeText'),
 customerName:textValue('customerName'),
 contactInfo:textValue('contactInfo'),
@@ -438,16 +457,22 @@ photoCount:photos.length
 };
 }
 function requiredStatus(state){
-return [
+var req=[
 {label:'車種', done:!!state.carModel},
 {label:'年式', done:!!state.carYear},
 {label:'気になる状態', done:state.conditions.length>0},
 {label:'希望メニュー', done:!!state.menu},
-{label:'希望時期', done:!!state.timing}
+{label:'希望時期', done:!!state.timing},
+{label:'現車確認', done:!!state.inspection}
 ];
+if(state.inspection==='できない') req.push({label:'車両写真（写真を送ってください）', done:state.photoCount>0});
+return req;
 }
 function checkpoints(state){
 var points=[];
+if(state.inspection==='できる') points.push('現車確認で塗装の状態を見て、正式な見積もりをご案内します。');
+if(state.inspection==='できない' && state.photoCount===0) points.push('現車確認ができないため、送っていただく写真で塗装の状態を確認します。');
+if(state.inspection==='できない' && state.photoCount>0) points.push('送っていただく写真で塗装の状態を確認します（このデモでは写真は送信されません）。');
 if(!state.carModel ||!state.carYear) points.push('車種・年式から、塗装の種類と施工範囲を確認します。');
 if(state.conditions.indexOf('くすみ・色あせ')>-1) points.push('くすみ・色あせの範囲を見て、研磨の工程数を判断します。');
 if(state.conditions.indexOf('洗車傷')>-1) points.push('洗車傷は光の当て方で見え方が変わるため、傷の深さと範囲を確認します。');
@@ -483,8 +508,9 @@ var lines=[
 '希望メニュー：'+(state.menu||'未選択'),
 '料金目安：'+(priceGuide(state.menu)||'未選択'),
 '希望時期：'+(state.timing||'未選択'),
+'現車確認：'+(state.inspection||'未選択'),
 '気になっている箇所：'+(state.freeText||'特になし'),
-'車両写真：'+(state.photoCount?state.photoCount+'枚（相談時に添付予定）':'なし')
+'車両写真：'+(state.photoCount?state.photoCount+'枚（相談時に添付予定）':(state.inspection==='できない'?'未添付（写真を送ってください）':'なし'))
 ];
 if(state.customerName) lines.push('名前：'+state.customerName);
 if(state.contactInfo) lines.push('連絡先：'+state.contactInfo);
@@ -500,7 +526,13 @@ setSummary('sumConditions',state.conditions.join('、'),'未選択');
 setSummary('sumMenu',state.menu,'未選択');
 setSummary('sumPriceGuide',priceGuide(state.menu),'メニュー選択で表示');
 setSummary('sumTiming',state.timing,'未選択');
-setSummary('sumPhotos',state.photoCount?state.photoCount+'枚選択中（未送信）':'','なし');
+setSummary('sumInspection',state.inspection,'未選択');
+setSummary('sumPhotos',state.photoCount?state.photoCount+'枚選択中（未送信）':(state.inspection==='できない'?'未添付（必須）':''),'なし');
+var photoNotice=document.getElementById('photoNotice');
+photoNotice.classList.toggle('show',state.inspection==='できない');
+var photoBadge=document.getElementById('photoBadge');
+photoBadge.textContent=state.inspection==='できない'?'必須':'任意';
+photoBadge.className=state.inspection==='できない'?'req':'opt';
 
 var list=document.getElementById('checkpointList');
 list.innerHTML='';
@@ -517,7 +549,7 @@ document.getElementById('progressBar').style.transform='scaleX('+(done/req.lengt
 
 var step1=state.carModel && state.carYear;
 var step2=state.conditions.length && state.menu && state.timing;
-var step3=state.photoCount>0 || state.customerName || state.contactInfo;
+var step3=!!state.inspection && (state.inspection==='できる' || state.photoCount>0);
 document.querySelectorAll('#stepList li').forEach(function(li){
 var n=Number(li.getAttribute('data-step'));
 li.classList.remove('active','done');
