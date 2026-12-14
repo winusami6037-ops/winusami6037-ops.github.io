@@ -102,12 +102,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow);box-shadow:0 
 .chip{position:relative;display:inline-flex}
 .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
 .chip span{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:#0e1216;color:#d7e2e8;font-weight:700;font-size:15px;cursor:pointer;transition:transform.22s var(--ease),border-color.22s ease,background.22s ease,color.22s ease}
+.nb{white-space:nowrap}
+.chip .chip-label{display:block;min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;line-height:1.55;text-align:left}
+.chip .chip-label .nb{display:inline;min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit}
+.chip .chip-label::before,.chip .chip-label .nb::before{content:none}
 .chip span::before{content:"";width:18px;height:18px;flex:0 0 18px;border:1px solid #53636e;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1}
 .chip input[type="checkbox"]+span::before{border-radius:5px}
 .chip:hover span{transform:translateY(-2px);border-color:rgba(255,212,0,.65)}
 .chip:has(input:checked) span{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(230,0,18,.28)}
 .chip:has(input:checked) span::before{content:"✓";border-color:#fff;background:#fff;color:var(--accent);font-weight:900}
 .chip:has(input:focus-visible) span{outline:3px solid rgba(255,212,0,.75);outline-offset:3px}
+.chip:hover .chip-label,.chip:has(input:checked) .chip-label{transform:none;background:none;box-shadow:none}
 .field.missing.chips,.field.missing input,.field.missing select{animation:shake.38s ease}
 .field.missing label.label,.field.missing legend.label{color:#ffb3ba}
 .field.missing input[type="text"],.field.missing select{border-color:var(--accent)}
@@ -197,9 +202,9 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <body>
 <header>
 <div class="wrap hbar">
-<a class="back-link" href="demo-carcoating.html?v=20261214-2043" aria-label="Car Beauty FIRST トップページへ戻る">← トップへ戻る</a>
+<a class="back-link" href="demo-carcoating.html?v=20261214-2055" aria-label="Car Beauty FIRST トップページへ戻る">← トップへ戻る</a>
 <span class="logo-text">Car Beauty F<b>I</b>RST</span>
-<a class="back-link" href="demo-carcoating-cases.html?v=20261214-2043">施工事例</a>
+<a class="back-link" href="demo-carcoating-cases.html?v=20261214-2055">施工事例</a>
 <span class="demo-pill">DEMO</span>
 </div>
 </header>
@@ -286,7 +291,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <legend class="label">希望メニュー<span class="req">必須</span></legend>
 <div class="chips">
 <label class="chip"><input type="radio" name="menu" value="ガラスコーティング"><span>ガラスコーティング（¥19,690〜）</span></label>
-<label class="chip"><input type="radio" name="menu" value="ホイール・窓ガラス施工・下回り防錆コーティング"><span>ホイール・窓ガラス施工・<wbr>下回り防錆コーティング（¥11,550〜）</span></label>
+<label class="chip"><input type="radio" name="menu" value="ホイール・窓ガラス施工・下回り防錆コーティング"><span><span class="chip-label"><span class="nb">ホイール・窓ガラス施工</span><br><span class="nb">下回り防錆コーティング</span>（¥11,550〜）</span></span></label>
 <label class="chip"><input type="radio" name="menu" value="室内クリーニング"><span>室内クリーニング（¥2,890〜）</span></label>
 <label class="chip"><input type="radio" name="menu" value="まだ決まっていない・相談したい"><span>まだ決まっていない・相談したい</span></label>
 </div>
@@ -399,8 +404,8 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <div class="wrap foot-grid">
 <div>
 <p class="foot-name">Car Beauty <b>FIRST</b></p>
-<p style="margin-top:8px"><a href="demo-carcoating.html?v=20261214-2043">← トップページへ戻る</a></p>
-<p style="margin-top:8px"><a href="demo-carcoating-cases.html?v=20261214-2043">施工事例を見る</a></p>
+<p style="margin-top:8px"><a href="demo-carcoating.html?v=20261214-2055">← トップページへ戻る</a></p>
+<p style="margin-top:8px"><a href="demo-carcoating-cases.html?v=20261214-2055">施工事例を見る</a></p>
 </div>
 <p>デモページのため、入力内容は送信・保存されません。<br>写真：Pexels（フリー素材）／ロゴ：店舗提供素材</p>
 </div>
