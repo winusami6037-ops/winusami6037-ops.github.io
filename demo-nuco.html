@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUCO｜名古屋市港区・築地口のコミュニティスペース＆カフェ（木金土のみ）</title>
+<meta name="description" content="名古屋市港区名港1丁目18-4、築地口のコミュニティスペース／カフェ NUCO。木・金・土12:00〜18:00のみ営業。ハンドドリップコーヒー、プリンアラモード、クリームソーダなど。">
+<link rel="canonical" href="https://winusami6037-ops.github.io/demo-nuco.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NUCO｜築地口のコミュニティスペース＆カフェ">
+<meta property="og:description" content="週3日、木金土だけ開く店。築地口で、コーヒーとプリンアラモードと、人の集まる場所を。">
+<meta property="og:url" content="https://winusami6037-ops.github.io/demo-nuco.html">
+<meta property="og:image" content="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NUCO｜築地口のコミュニティスペース＆カフェ">
+<meta name="twitter:description" content="木・金・土12:00〜18:00のみ。築地口のコミュニティスペース／カフェ。">
+<meta name="twitter:image" content="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"NUCO","address":{"@type":"PostalAddress","addressLocality":"名古屋市港区","streetAddress":"名港1丁目18-4","addressCountry":"JP"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday","Saturday"],"opens":"12:00","closes":"18:00"}],"sameAs":["https://www.instagram.com/nuco.nagoya/"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--teal:#0e6e5c;--mint:#dff0e6;--ink:#14231f;--paper:#fbfaf5;--sun:#f2b544}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--paper);line-height:1.9;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.04) contrast(1.03)}
+a{color:inherit}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+/* VIDEO HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:var(--ink)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,25,20,.72),rgba(10,25,20,0) 55%)}
+.hero-inner{position:relative;z-index:2;padding:8vh 6vw}
+.hero-nav{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:1.6rem 6vw;font-size:.88rem;letter-spacing:.12em}
+.hero-nav a{text-decoration:none;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:.35em 1.1em}
+.hero h1{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(5.5rem,24vw,20rem);line-height:.88;letter-spacing:-.02em}
+.hero h1 span{color:transparent;-webkit-text-stroke:3px #fff}
+.hero-sub{font-size:clamp(1.05rem,2.2vw,1.45rem);font-weight:700;margin-top:1.6rem;max-width:34em}
+.hero-sub em{font-style:normal;background:var(--sun);color:var(--ink);padding:.05em .5em}
+/* CALENDAR */
+.cal{background:var(--teal);color:#fff;padding:15vh 6vw}
+.cal h2{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:900;line-height:1.3;margin-bottom:2rem}
+.cal p.lead{max-width:36em;font-size:1.08rem;margin-bottom:8vh}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:.7rem}
+.day-cell{border:2px solid rgba(255,255,255,.35);border-radius:1rem;padding:1.4rem .6rem;text-align:center;min-height:11rem;display:flex;flex-direction:column;justify-content:space-between}
+.day-cell .d{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:900;line-height:1}
+.day-cell .s{font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.day-cell.open{background:#fff;color:var(--teal);border-color:#fff;transform:translateY(-14px)}
+.day-cell.open .s{opacity:1;font-weight:700}
+.cal .hours{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(2.6rem,8vw,6rem);line-height:1;margin-top:8vh}
+.cal .hours small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:1rem;font-weight:700;letter-spacing:.14em;margin-top:1rem}
+/* MENU editorial */
+.menu{padding:15vh 6vw}
+.menu h2,.place h2,.info h2{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:900;line-height:1.3;margin-bottom:8vh}
+.menu-row{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:6vh 0}
+.menu-row:nth-child(even) .ph{order:2}
+.menu-row .ph{height:420px;border-radius:1.4rem;overflow:hidden}
+.menu-row h3{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.4;margin-bottom:1rem}
+.menu-row p{max-width:28em}
+.chips{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:6vh}
+.chips span{border:2px solid var(--ink);border-radius:999px;padding:.45em 1.3em;font-weight:700}
+/* PLACE */
+.place{background:var(--mint);padding:15vh 6vw}
+.place-grid{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.place .ph{height:520px;border-radius:1.4rem;overflow:hidden;transform:rotate(1.6deg)}
+.place p{font-size:1.1rem;max-width:30em;margin-bottom:1.4em}
+/* INFO */
+.info{padding:15vh 6vw}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+dl{font-size:1.08rem}
+dt{font-weight:900;color:var(--teal);letter-spacing:.12em;margin-top:1.8rem}
+.btn{display:inline-block;margin-top:2.6rem;background:var(--teal);color:#fff;text-decoration:none;padding:.95em 2.4em;border-radius:999px;font-weight:700}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:.8rem}
+.big-days{font-weight:900;font-size:clamp(3.4rem,10vw,7.5rem);line-height:1.1;color:var(--teal)}
+.big-days span{color:var(--sun)}
+.uke{background:#eef3ec;padding:3rem 6vw;font-size:.95rem;line-height:2}
+.uke a{font-weight:700}
+footer{background:var(--ink);color:var(--paper);padding:8vh 6vw;font-size:.9rem}
+footer .big{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(3rem,11vw,8rem);line-height:1;margin-bottom:2rem}
+footer .row{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between}
+@media(max-width:820px){
+ .week{grid-template-columns:repeat(7,1fr);gap:.35rem}
+ .day-cell{min-height:7.5rem;padding:.9rem .2rem;border-radius:.7rem}
+ .day-cell.open{transform:translateY(-8px)}
+ .menu-row,.place-grid,.info-grid{grid-template-columns:1fr}
+ .menu-row:nth-child(even) .ph{order:0}
+ .menu-row .ph{height:280px}
+ .place .ph{height:320px}
+ .btn.alt{margin-left:0}
+}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript></head>
+<body>
+
+<header class="hero">
+  <video autoplay muted loop playsinline poster="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <source src="https://assets.mixkit.co/videos/816/816-720.mp4" type="video/mp4">
+  </video>
+  <div class="hero-nav"><span>名古屋市港区・築地口</span><a href="https://www.instagram.com/nuco.nagoya/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="hero-inner">
+    <h1>NU<span>CO</span></h1>
+    <p class="hero-sub">週3日だけ開く、築地口のコミュニティスペース／カフェ。<em>木・金・土 12:00〜18:00</em></p>
+  </div>
+</header>
+
+<section class="cal">
+  <h2 class="reveal">開いているのは、<br>この3日だけ。</h2>
+  <p class="lead reveal">毎日開いていないからこそ、「今日、NUCOの日だ」が合言葉になる。月・火・水・日はお休み。木曜から土曜の昼下がりに、築地口で会いましょう。</p>
+  <div class="week reveal" aria-label="営業日カレンダー">
+    <div class="day-cell"><span class="d">月</span><span class="s">定休</span></div>
+    <div class="day-cell"><span class="d">火</span><span class="s">定休</span></div>
+    <div class="day-cell"><span class="d">水</span><span class="s">定休</span></div>
+    <div class="day-cell open"><span class="d">木</span><span class="s">12:00〜18:00</span></div>
+    <div class="day-cell open"><span class="d">金</span><span class="s">12:00〜18:00</span></div>
+    <div class="day-cell open"><span class="d">土</span><span class="s">12:00〜18:00</span></div>
+    <div class="day-cell"><span class="d">日</span><span class="s">定休</span></div>
+  </div>
+  <p class="hours reveal">12:00 — 18:00<small>イベント・出店などで変わる日は Instagram @nuco.nagoya でお知らせしています</small></p>
+</section>
+
+<section class="menu">
+  <h2 class="reveal">ゆっくり注ぐ、<br>ゆっくり過ごす。</h2>
+
+  <div class="menu-row reveal">
+    <div class="ph"><img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="コーヒーを注ぐ手元（イメージ写真）" loading="lazy"></div>
+    <div><h3>ハンドドリップ<br>コーヒー</h3><p>一杯ずつ、丁寧に注ぐハンドドリップ。築地口の昼下がりに、ほっとする一杯を。</p></div>
+  </div>
+
+  <div class="menu-row reveal">
+    <div class="ph"><img src="https://images.pexels.com/photos/1721932/pexels-photo-1721932.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="ケーキ（イメージ写真）" loading="lazy"></div>
+    <div><h3>プリンアラモードと、<br>甘いもの。</h3><p>プリンアラモード、レモンケーキ、かき氷。季節や日によって顔ぶれが変わるのも、週3日の店の楽しみです。</p></div>
+  </div>
+
+  <div class="menu-row reveal">
+    <div class="ph"><img src="https://images.pexels.com/photos/103566/pexels-photo-103566.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="色鮮やかなドリンク（イメージ写真）" loading="lazy"></div>
+    <div><h3>クリームソーダの<br>色が似合う場所。</h3><p>懐かしくて、写真にも残したくなる一杯。友だちと並んで飲む時間が、ここではよく似合います。</p></div>
+  </div>
+
+  <div class="chips reveal">
+    <span>ハンドドリップコーヒー</span><span>プリンアラモード</span><span>かき氷</span><span>レモンケーキ</span><span>クリームソーダ</span>
+  </div>
+  <p style="margin-top:2rem" class="reveal">※写真はすべてイメージです。その日のメニューは <a href="https://www.instagram.com/nuco.nagoya/" target="_blank" rel="noopener"><strong>Instagram @nuco.nagoya</strong></a> をご覧ください。</p>
+</section>
+
+<section class="place">
+  <div class="place-grid">
+    <div class="reveal">
+      <h2>カフェであり、<br>集まる場所。</h2>
+      <p>NUCOは、築地口のコミュニティスペース／カフェ。コーヒーを飲むだけじゃなく、イベントや出店の情報も発信しています。</p>
+      <p>「今週末、何かやってる？」の答えが見つかる場所として、港区の日常に少しずつ根づいています。</p>
+    </div>
+    <div class="ph reveal"><img src="https://images.pexels.com/photos/851555/pexels-photo-851555.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="カフェのテーブルとコーヒー（イメージ写真）" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="info">
+  <h2 class="reveal">行き方と、営業日。</h2>
+  <div class="info-grid reveal">
+    <div>
+      <p class="big-days">木<span>・</span>金<span>・</span>土</p>
+      <p style="margin-top:1.4rem;font-size:1.1rem">12:00〜18:00（月・火・水・日 定休）</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=NUCO+%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E6%B8%AF%E5%8C%BA%E5%90%8D%E6%B8%AF1%E4%B8%81%E7%9B%AE18-4" target="_blank" rel="noopener">Googleマップで見る</a>
+      <a class="btn alt" href="https://www.instagram.com/nuco.nagoya/" target="_blank" rel="noopener">Instagramを見る</a>
+    </div>
+    <dl>
+      <dt>住所</dt><dd>名古屋市港区名港1丁目18-4（築地口）</dd>
+      <dt>営業日</dt><dd>木・金・土 12:00〜18:00</dd>
+      <dt>定休日</dt><dd>月・火・水・日</dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/nuco.nagoya/" target="_blank" rel="noopener">@nuco.nagoya</a>（イベント・出店情報もこちら）</dd>
+    </dl>
+  </div>
+</section>
+
+<div class="uke">
+  このページは、名古屋で小さなお店向けホームページ制作をしている宇佐美が、提案用に作ったデモです。実際の制作実績：小料理屋 千和 公式サイト <a href="https://chiwa0519.com" target="_blank" rel="noopener">chiwa0519.com</a>／本制作は30,000円（ドメイン・サーバー代は別途実費）。ご相談は<a href="https://www.instagram.com/chaoandruca/" target="_blank" rel="noopener">InstagramのDM</a>からどうぞ。
+</div>
+
+<footer>
+  <div class="big">NUCO</div>
+  <div class="row">
+    <span>名古屋市港区名港1丁目18-4（築地口）</span>
+    <span>※このページは提案用デモであり、公式サイトではありません。</span>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
