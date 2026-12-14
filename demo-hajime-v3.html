@@ -187,7 +187,7 @@
   }
 
   /* ---------- おばんざいとコース ---------- */
-  .obanzai .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:70px;align-items:center}
+  .obanzai .grid{display:block;max-width:760px;margin:70px auto 0}
   @media(max-width:820px){.obanzai .grid{grid-template-columns:1fr}}
   .obanzai .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
   .obanzai figcaption{margin-top:12px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--ink-dark-dim)}
@@ -223,6 +223,11 @@
   .menu-list .dots{flex:1;border-bottom:2px dotted rgba(34,24,6,.45);transform:translateY(-6px)}
   .menu-list .desc{font-size:clamp(13px,1.8vw,15px);max-width:46%;line-height:1.9}
   @media(max-width:700px){.menu-list .row{flex-wrap:wrap}.menu-list .dots{display:none}.menu-list .desc{max-width:100%}}
+  .menu-cat{margin-top:52px;font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:.12em}
+  .menu-cat:first-child{margin-top:0}
+  .menu-list .price{font-size:clamp(16px,2.4vw,20px);font-weight:800;white-space:nowrap}
+  .menu-list .row{padding:15px 2px}
+  .menu-list .name{font-size:clamp(16px,2.6vw,21px);white-space:normal}
   .menu-note{margin-top:44px;font-size:14px;letter-spacing:.05em;line-height:2}
 
   /* ---------- 店舗情報 ---------- */
@@ -381,13 +386,9 @@
     </div>
     <div class="stroke"></div>
     <div class="grid">
-      <figure class="reveal">
-        <div class="ph"><img class="tone" src="img-hajime/food-mori.jpg" alt="盛り合わせ・コース料理"></div>
-        <figcaption>盛り合わせ・コース料理</figcaption>
-      </figure>
       <div class="txt reveal">
         <h3>手作りの小鉢と、人数に合わせたコースを。</h3>
-        <p>ローストビーフとお刺身の盛り合わせなど、人数に合わせたコースもご用意。おばんざいの小鉢も日替わりで並びます。ご宴会はお電話でご相談ください。</p>
+        <p>人数に合わせたコースもご用意。おばんざいの小鉢も日替わりで並びます。ご宴会はお電話でご相談ください。</p>
         <div class="points">
           <div><b>小鉢</b><span>手作りのおばんざいが日替わりで並びます</span></div>
           <div><b>コース</b><span>人数に合わせた盛り合わせをご用意します</span></div>
@@ -427,11 +428,48 @@
     </div>
     <div class="stroke"></div>
     <div class="menu-list reveal">
-      <div class="row"><div class="name">お刺身の盛り合わせ</div><div class="dots"></div><div class="desc">その日の新鮮なお魚を盛り合わせで。当店の看板です。</div></div>
-      <div class="row"><div class="name">トロトロ牛すじカレー</div><div class="dots"></div><div class="desc">牛すじをトロトロに煮込んだ、お店のインスタでも紹介される一品です。</div></div>
-      <div class="row"><div class="name">盛り合わせ・コース料理</div><div class="dots"></div><div class="desc">人数に合わせたコースもご用意。ご宴会はお電話でご相談ください。</div></div>
+      <h3 class="menu-cat">魚料理</h3>
+      <div class="row"><div class="name">とろほっけ開半身焼</div><div class="dots"></div><div class="price">770円</div></div>
+      <div class="row"><div class="name">とろサバ開焼</div><div class="dots"></div><div class="price">1210円</div></div>
+      <div class="row"><div class="name">ブリカマ（焼・煮）</div><div class="dots"></div><div class="price">1210円</div></div>
+      <h3 class="menu-cat">肉料理</h3>
+      <div class="row"><div class="name">和牛のたたき風</div><div class="dots"></div><div class="price">1870円</div></div>
+      <div class="row"><div class="name">もち豚しょうが焼</div><div class="dots"></div><div class="price">770円</div></div>
+      <div class="row"><div class="name">もち豚とんかつ</div><div class="dots"></div><div class="price">880円</div></div>
+      <div class="row"><div class="name">地鶏セセリのスタミナ焼</div><div class="dots"></div><div class="price">830円</div></div>
+      <div class="row"><div class="name">自家製つくね串（タレ・塩）</div><div class="dots"></div><div class="price">1本 440円</div></div>
+      <div class="row"><div class="name">屋台風ねぎま串</div><div class="dots"></div><div class="price">1本 550円</div></div>
+      <h3 class="menu-cat">揚げ物</h3>
+      <div class="row"><div class="name">タコから</div><div class="dots"></div><div class="price">880円</div></div>
+      <div class="row"><div class="name">ちくわの磯辺あげ</div><div class="dots"></div><div class="price">610円</div></div>
+      <div class="row"><div class="name">ゲソから</div><div class="dots"></div><div class="price">830円</div></div>
+      <div class="row"><div class="name">ながいもの磯辺あげ</div><div class="dots"></div><div class="price">660円</div></div>
+      <div class="row"><div class="name">地鶏ももの和風からあげ</div><div class="dots"></div><div class="price">880円</div></div>
+      <div class="row"><div class="name">うずら卵のフライ串（2本）</div><div class="dots"></div><div class="price">490円</div></div>
+      <h3 class="menu-cat">一品料理・おつまみ</h3>
+      <div class="row"><div class="name">コーンバター</div><div class="dots"></div><div class="price">490円</div></div>
+      <div class="row"><div class="name">かずのこチーズ</div><div class="dots"></div><div class="price">610円</div></div>
+      <div class="row"><div class="name">ポテトフライ</div><div class="dots"></div><div class="price">550円</div></div>
+      <div class="row"><div class="name">梅水晶</div><div class="dots"></div><div class="price">830円</div></div>
+      <div class="row"><div class="name">やみつききゅうり</div><div class="dots"></div><div class="price">440円</div></div>
+      <div class="row"><div class="name">チーズ春巻</div><div class="dots"></div><div class="price">550円</div></div>
+      <div class="row"><div class="name">もずくポン酢</div><div class="dots"></div><div class="price">440円</div></div>
+      <div class="row"><div class="name">丸ごとニンニク爆弾</div><div class="dots"></div><div class="price">550円</div></div>
+      <div class="row"><div class="name">冷奴</div><div class="dots"></div><div class="price">440円</div></div>
+      <div class="row"><div class="name">えだまめ</div><div class="dots"></div><div class="price">550円</div></div>
+      <div class="row"><div class="name">豆腐とろろステーキ</div><div class="dots"></div><div class="price">880円</div></div>
+      <h3 class="menu-cat">サラダ</h3>
+      <div class="row"><div class="name">アボカドサラダ</div><div class="dots"></div><div class="price">720円</div></div>
+      <div class="row"><div class="name">チョレギサラダ</div><div class="dots"></div><div class="price">720円</div></div>
+      <div class="row"><div class="name">シーザーサラダ</div><div class="dots"></div><div class="price">720円</div></div>
+      <div class="row"><div class="name">大根サラダ</div><div class="dots"></div><div class="price">550円</div></div>
+      <h3 class="menu-cat">締め物</h3>
+      <div class="row"><div class="name">黄金ラーメン</div><div class="dots"></div><div class="price">830円</div></div>
+      <div class="row"><div class="name">おにぎり（うめ・こんぶ・さけ）</div><div class="dots"></div><div class="price">440円</div></div>
+      <div class="row"><div class="name">黄金シソうどん</div><div class="dots"></div><div class="price">770円</div></div>
+      <div class="row"><div class="name">お茶づけ（うめ・こんぶ・さけ）</div><div class="dots"></div><div class="price">660円</div></div>
     </div>
-    <p class="menu-note reveal">このほか和食から鍋料理まで多数ご用意しています。仕入れにより内容が変わりますので、詳しくはお電話でお気軽にどうぞ。</p>
+    <p class="menu-note reveal">お刺身の盛り合わせやコース料理もご用意しています。仕入れにより内容が変わりますので、詳しくはお電話でお気軽にどうぞ。</p>
   </div>
 </section>
 
