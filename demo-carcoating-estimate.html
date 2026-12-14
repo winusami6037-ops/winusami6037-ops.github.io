@@ -285,7 +285,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:48px 0 118px;
 <legend class="label">希望メニュー<span class="req">必須</span></legend>
 <div class="chips">
 <label class="chip"><input type="radio" name="menu" value="ガラスコーティング"><span>ガラスコーティング（¥19,690〜）</span></label>
-<label class="chip"><input type="radio" name="menu" value="ホイール・ガラス施工"><span>ホイール・ガラス施工（¥11,550〜）</span></label>
+<label class="chip"><input type="radio" name="menu" value="ホイール窓ガラス施工"><span>ホイール窓ガラス施工（¥11,550〜）</span></label>
 <label class="chip"><input type="radio" name="menu" value="室内クリーニング"><span>室内クリーニング（¥2,890〜）</span></label>
 <label class="chip"><input type="radio" name="menu" value="まだ決まっていない・相談したい"><span>まだ決まっていない・相談したい</span></label>
 </div>
@@ -481,7 +481,7 @@ if(state.conditions.indexOf('鉄粉')>-1) points.push('鉄粉の付着量を確�
 if(state.conditions.indexOf('撥水が弱い')>-1) points.push('今の被膜の残り方と、脱脂・下地調整の必要性を確認します。');
 if(state.conditions.indexOf('室内の汚れ・におい')>-1) points.push('シートや内張りの素材と、汚れ・においの原因を確認します。');
 if(state.menu==='ガラスコーティング') points.push('保管環境と洗車頻度を聞いて、被膜の選び方を相談します。');
-if(state.menu==='ホイール・ガラス施工') points.push('ホイールのブレーキダストと、ガラスの油膜・水垢を確認します。');
+if(state.menu==='ホイール窓ガラス施工') points.push('ホイールのブレーキダストと、ガラスの油膜・水垢を確認します。');
 if(state.menu==='室内クリーニング') points.push('室内素材に合った洗浄方法と、乾くまでの時間を確認します。');
 if(state.menu==='まだ決まっていない・相談したい') points.push('車両の状態を見て、必要な施工だけを一緒に絞り込みます。');
 if(state.timing==='できるだけ早く') points.push('希望時期に合わせて、施工日数と預かり時間を確認します。');
@@ -492,7 +492,7 @@ return points.slice(0,6);
 function priceGuide(menu){
 var guides={
 'ガラスコーティング':'¥19,690〜（税込目安・グレードにより）',
-'ホイール・ガラス施工':'¥11,550〜（ホイール施工・税込目安）',
+'ホイール窓ガラス施工':'¥11,550〜（ホイール施工・税込目安）',
 '室内クリーニング':'¥2,890〜（内容により・税込目安）',
 'まだ決まっていない・相談したい':'洗車¥3,230〜／コーティング¥19,690〜（税込目安）'
 };
