@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>居酒屋 一（はじめ）｜名古屋市北区如意のアットホームな居酒屋</title>
-<meta name="description" content="名古屋市北区如意の居酒屋 一（はじめ）。新鮮なお刺身と牛たたき丼が人気のアットホームな居酒屋です。ご予約はお電話で。">
+<meta name="description" content="名古屋市北区如意の居酒屋 一（はじめ）。新鮮なお刺身とおばんざいが人気のアットホームな居酒屋です。ご予約はお電話で。">
 <!--
   v3（2026-12-10）：ゼロから作り直し。v2の構造・CSS・レイアウトは不使用。
   事実は v2 と同一（店舗情報・メニュー文・Google評価 ★4.1／112件を含む）。
@@ -149,8 +149,8 @@
     font-size:clamp(17px,2.4vw,21px);font-weight:800;line-height:1.9;
   }
 
-  /* ---------- 看板三品：スクロール連動ショーケース ---------- */
-  .showcase{height:340vh;position:relative;background:var(--ai)}
+  /* ---------- 看板二品：スクロール連動ショーケース ---------- */
+  .showcase{height:240vh;position:relative;background:var(--ai)}
   .showcase .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--head-h) + 8px) clamp(20px,5vw,56px) 30px}
   .showcase .ghostword{top:8%}
   .showcase .s-head{position:relative;z-index:3;display:flex;align-items:flex-start;gap:18px;max-width:1080px;margin:0 auto;width:100%}
@@ -314,7 +314,7 @@
         <div class="sub-ph"><img class="tone" src="img-hajime/sign.jpg" alt="「一」の看板"></div>
       </figure>
       <div class="txt reveal">
-        <p>日ごろの慌ただしさを忘れて、ゆったり過ごせる店づくりにこだわった居酒屋です。得意なのはお刺身とおばんざい。旬のお魚と、手作りの小鉢をいろいろご用意しています。牛たたき丼も人気です。</p>
+        <p>日ごろの慌ただしさを忘れて、ゆったり過ごせる店づくりにこだわった居酒屋です。得意なのはお刺身とおばんざい。旬のお魚と、手作りの小鉢をいろいろご用意しています。</p>
         <p>和食から鍋料理まで、豊富なメニューをご用意しています。コースメニューもあるので、団体さまのご利用もお気軽にどうぞ。</p>
         <div class="catch">どれを頼んでもクオリティが高いと、褒めていただける店です。</div>
       </div>
@@ -322,14 +322,14 @@
   </div>
 </section>
 
-<!-- 看板三品：スクロール連動 -->
+<!-- 看板二品：スクロール連動 -->
 <div class="showcase" id="showcase">
   <div class="pin">
     <div class="ghostword" aria-hidden="true" style="color:var(--ai3);opacity:.5">IPPIN</div>
     <div class="s-head">
       <div class="stamp">弐</div>
       <div>
-        <h2 style="font-size:clamp(30px,5.4vw,50px);font-weight:800;letter-spacing:.06em;line-height:1.4">看板の三品</h2>
+        <h2 style="font-size:clamp(30px,5.4vw,50px);font-weight:800;letter-spacing:.06em;line-height:1.4">看板の二品</h2>
         <div style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:12px;font-weight:700;letter-spacing:.34em;margin-top:6px;color:var(--ink-dim)">スクロールで、次のひと品へ</div>
       </div>
     </div>
@@ -343,24 +343,16 @@
         </div>
       </article>
       <article class="slide">
-        <div class="ph"><img class="tone" src="img-hajime/food-don.jpg" alt="牛たたき丼"></div>
-        <div class="tx">
-          <div class="no">二品目</div>
-          <h3>牛たたき丼</h3>
-          <p>香ばしく仕上げた牛たたきを贅沢にのせた丼。卵黄をからめてどうぞ。当店名物の一品です。</p>
-        </div>
-      </article>
-      <article class="slide">
         <div class="ph"><img class="tone" src="img-hajime/food-curry-ig.jpg" alt="トロトロ牛すじカレー"></div>
         <div class="tx">
-          <div class="no">三品目</div>
+          <div class="no">二品目</div>
           <h3>トロトロ牛すじカレー</h3>
           <p>牛すじをトロトロに煮込んだ、お店のインスタでも紹介される一品。アットホームな当店らしい、ほっとする味です。</p>
         </div>
       </article>
     </div>
     <div class="progress"><i id="showBar"></i></div>
-    <div class="count" id="showCount">一品目 ／ 三品</div>
+    <div class="count" id="showCount">一品目 ／ 二品</div>
   </div>
 </div>
 
@@ -436,7 +428,6 @@
     <div class="stroke"></div>
     <div class="menu-list reveal">
       <div class="row"><div class="name">お刺身の盛り合わせ</div><div class="dots"></div><div class="desc">その日の新鮮なお魚を盛り合わせで。当店の看板です。</div></div>
-      <div class="row"><div class="name">牛たたき丼</div><div class="dots"></div><div class="desc">香ばしく仕上げた牛たたきを贅沢にのせた、当店名物の一品です。</div></div>
       <div class="row"><div class="name">トロトロ牛すじカレー</div><div class="dots"></div><div class="desc">牛すじをトロトロに煮込んだ、お店のインスタでも紹介される一品です。</div></div>
       <div class="row"><div class="name">盛り合わせ・コース料理</div><div class="dots"></div><div class="desc">人数に合わせたコースもご用意。ご宴会はお電話でご相談ください。</div></div>
     </div>
@@ -506,12 +497,12 @@
   },{threshold:.15});
   document.querySelectorAll('.reveal,.stroke').forEach(el=>io.observe(el));
 
-  /* 看板三品：スクロール連動のクロスフェード */
+  /* 看板二品：スクロール連動のクロスフェード */
   const showcase = document.getElementById('showcase');
   const slides = [...showcase.querySelectorAll('.slide')];
   const bar = document.getElementById('showBar');
   const count = document.getElementById('showCount');
-  const numerals = ['一品目','二品目','三品目'];
+  const numerals = ['一品目','二品目'];
   let ticking = false;
   function paintShowcase(){
     ticking = false;
@@ -526,7 +517,7 @@
       s.style.pointerEvents = o > .5 ? 'auto' : 'none';
     });
     bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
-    count.textContent = numerals[Math.round(pos)] + ' ／ 三品';
+    count.textContent = numerals[Math.round(pos)] + ' ／ 二品';
   }
   window.addEventListener('scroll', ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(paintShowcase); } }, {passive:true});
   window.addEventListener('resize', paintShowcase);
