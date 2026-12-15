@@ -126,6 +126,19 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
 .foot-links{display:flex;gap:22px;flex-wrap:wrap}
 .foot-links a:hover{color:var(--text)}
 .foot-note{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;line-height:1.9}
+.shop-info{flex:1 1 440px;max-width:600px;position:relative;overflow:hidden;background:linear-gradient(180deg,#141a1f,#0e1216);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px 10px;text-align:left}
+.shop-info::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--accent),var(--yellow))}
+.shop-info .kicker{margin-bottom:6px}
+.shop-info h3{font-size:20px;font-weight:900;color:var(--text);margin-bottom:8px}
+.shop-info dl{margin-top:6px}
+.shop-info dl>div{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:13px 0;border-top:1px dashed rgba(255,255,255,.14)}
+.shop-info dt{font-weight:900;color:var(--text);font-size:13px;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.shop-info dt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);flex:none}
+.shop-info dd{color:var(--muted);font-size:13.5px}
+.shop-info .tel-link{color:var(--text);font-weight:700;text-decoration:none}
+.shop-info .map-link{display:inline-block;margin-top:6px;color:var(--yellow);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,212,0,.5)}
+.foot-lead{margin-top:10px;max-width:340px;line-height:1.9}
+@media(max-width:640px){.shop-info{padding:20px 18px 6px}.shop-info dl>div{grid-template-columns:82px 1fr;gap:12px}}
 .mobile-cta{display:none}
 @media(max-width:820px){
  section{padding:76px 0}
@@ -148,13 +161,13 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
 <div id="progress"></div>
 <header>
   <div class="wrap hbar">
-    <a href="demo-carcoating.html?v=20261214-2155" aria-label="Car Beauty FIRST トップへ"><span class="logo-text">Car Beauty F<b>I</b>RST</span></a>
+    <a href="demo-carcoating.html?v=20261215-1231" aria-label="Car Beauty FIRST トップへ"><span class="logo-text">Car Beauty F<b>I</b>RST</span></a>
     <nav>
-      <a href="demo-carcoating.html?v=20261214-2155">トップ</a>
+      <a href="demo-carcoating.html?v=20261215-1231">トップ</a>
       <a href="#cases" aria-current="page">施工事例</a>
-      <a href="demo-carcoating.html?v=20261214-2155#menu">メニュー</a>
+      <a href="demo-carcoating.html?v=20261215-1231#menu">メニュー</a>
     </nav>
-    <a class="btn hcta" href="demo-carcoating-estimate.html?v=20261214-2155">見積もり相談</a>
+    <a class="btn hcta" href="demo-carcoating-estimate.html?v=20261215-1231">見積もり相談</a>
   </div>
 </header>
 <main>
@@ -169,7 +182,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
       <p class="lead">下地を整えてから被膜で守ると、光の映り込みはここまで変わります。メニューごとに事例を見比べながら、愛車に合う施工をイメージしてください。</p>
       <div class="hero-cta">
         <a class="btn" href="#cases">事例を見る</a>
-        <a class="btn ghost" href="demo-carcoating-estimate.html?v=20261214-2155">見積もりを相談する</a>
+        <a class="btn ghost" href="demo-carcoating-estimate.html?v=20261215-1231">見積もりを相談する</a>
       </div>
     </div>
   </div>
@@ -210,7 +223,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
               <div><dt>施工メニュー</dt><dd>ガラスコーティング</dd></div>
               <div><dt>施工内容</dt><dd><span class="slot">下地処理・研磨の内容をここに掲載</span></dd></div>
             </dl>
-            <div class="case-foot"><div class="price">¥19,690〜<small>税込目安・グレードにより</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-2155">相談する</a></div>
+            <div class="case-foot"><div class="price">¥19,690〜<small>税込目安・グレードにより</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261215-1231">相談する</a></div>
           </div>
         </article>
 
@@ -226,7 +239,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
               <div><dt>施工メニュー</dt><dd>ガラスコーティング</dd></div>
               <div><dt>施工内容</dt><dd><span class="slot">研磨工程・被膜の内容をここに掲載</span></dd></div>
             </dl>
-            <div class="case-foot"><div class="price">¥19,690〜<small>税込目安・グレードにより</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-2155">相談する</a></div>
+            <div class="case-foot"><div class="price">¥19,690〜<small>税込目安・グレードにより</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261215-1231">相談する</a></div>
           </div>
         </article>
 
@@ -242,7 +255,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
               <div><dt>施工メニュー</dt><dd><span class="nb">ホイール・窓ガラス施工</span><br><span class="nb">下回り防錆コーティング</span></dd></div>
               <div><dt>施工内容</dt><dd><span class="slot">ホイール・窓ガラス・下回りの施工範囲をここに掲載</span></dd></div>
             </dl>
-            <div class="case-foot"><div class="price">¥11,550〜<small>ホイール施工の税込目安・単体施工も可</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-2155">相談する</a></div>
+            <div class="case-foot"><div class="price">¥11,550〜<small>ホイール施工の税込目安・単体施工も可</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261215-1231">相談する</a></div>
           </div>
         </article>
 
@@ -258,7 +271,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
               <div><dt>施工メニュー</dt><dd>室内クリーニング</dd></div>
               <div><dt>施工内容</dt><dd><span class="slot">洗浄範囲・素材への対応をここに掲載</span></dd></div>
             </dl>
-            <div class="case-foot"><div class="price">¥2,890〜<small>車内清掃の税込目安・まるごと¥42,800〜</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-2155">相談する</a></div>
+            <div class="case-foot"><div class="price">¥2,890〜<small>車内清掃の税込目安・まるごと¥42,800〜</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261215-1231">相談する</a></div>
           </div>
         </article>
 
@@ -274,7 +287,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
               <div><dt>施工メニュー</dt><dd>室内クリーニング</dd></div>
               <div><dt>施工内容</dt><dd><span class="slot">細部清掃の範囲をここに掲載</span></dd></div>
             </dl>
-            <div class="case-foot"><div class="price">¥2,890〜<small>車内清掃の税込目安・まるごと¥42,800〜</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261214-2155">相談する</a></div>
+            <div class="case-foot"><div class="price">¥2,890〜<small>車内清掃の税込目安・まるごと¥42,800〜</small></div><a class="btn" href="demo-carcoating-estimate.html?v=20261215-1231">相談する</a></div>
           </div>
         </article>
       </div>
@@ -290,8 +303,8 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
       <h2 class="reveal">愛車の艶、<br>取り戻しませんか。</h2>
       <p class="reveal d1">車種と年式、気になっている汚れや傷を教えていただければ、状態に合わせた施工内容をご提案します。</p>
       <div class="hero-cta reveal d1">
-        <a class="btn" href="demo-carcoating-estimate.html?v=20261214-2155">見積もりを相談する</a>
-        <a class="btn ghost" href="demo-carcoating.html?v=20261214-2155">トップへ戻る</a>
+        <a class="btn" href="demo-carcoating-estimate.html?v=20261215-1231">見積もりを相談する</a>
+        <a class="btn ghost" href="demo-carcoating.html?v=20261215-1231">トップへ戻る</a>
       </div>
     </div>
   </section>
@@ -299,20 +312,32 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 120px;
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <div><p class="foot-name">Car Beauty <b>FIRST</b></p>
-      <p style="margin-top:10px">カーコーティング専門店。下地処理から被膜まで、塗装本来の艶を取り戻す施工を行います。</p></div>
-      <div class="foot-links">
-        <a href="demo-carcoating.html?v=20261214-2155">トップへ戻る</a>
-        <a href="#cases">施工事例</a>
-        <a href="demo-carcoating-estimate.html?v=20261214-2155">見積もり相談</a>
+      <div>
+        <p class="foot-name">Car Beauty <b>FIRST</b></p>
+        <p class="foot-lead">カーコーティング専門店。下地処理から被膜まで、塗装本来の艶を取り戻す施工を行います。</p>
+        <div class="foot-links" style="margin-top:22px">
+          <a href="demo-carcoating.html?v=20261215-1231">トップへ戻る</a>
+          <a href="#cases">施工事例</a>
+          <a href="demo-carcoating-estimate.html?v=20261215-1231">見積もり相談</a>
+        </div>
       </div>
+      <section class="shop-info reveal" aria-labelledby="shopInfoTitle">
+        <p class="kicker">SHOP INFO</p>
+        <h3 id="shopInfoTitle">店舗情報</h3>
+        <dl>
+          <div><dt>所在地</dt><dd>〒462-0007 愛知県名古屋市北区如意一丁目11 メゾンベル103<br><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E3%80%92462-0007%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8C%97%E5%8C%BA%E5%A6%82%E6%84%8F%E4%B8%80%E4%B8%81%E7%9B%AE11%20%E3%83%A1%E3%82%BE%E3%83%B3%E3%83%99%E3%83%AB103" target="_blank" rel="noopener">Googleマップで見る</a></dd></div>
+          <div><dt>営業時間</dt><dd>10:00〜18:00</dd></div>
+          <div><dt>定休日</dt><dd>不定休</dd></div>
+          <div><dt>電話番号</dt><dd><a class="tel-link" href="tel:09048526668">090-4852-6668</a></dd></div>
+        </dl>
+      </section>
     </div>
     <p class="foot-note">写真：Pexels（フリー素材）／ロゴ：店舗提供素材<br>掲載中の事例写真はイメージです。実際の施工事例は、写真と内容がそろい次第掲載します。</p>
   </div>
 </footer>
 <div class="mobile-cta">
-  <a class="call" href="demo-carcoating.html?v=20261214-2155">トップへ戻る</a>
-  <a class="est" href="demo-carcoating-estimate.html?v=20261214-2155">見積もり相談</a>
+  <a class="call" href="demo-carcoating.html?v=20261215-1231">トップへ戻る</a>
+  <a class="est" href="demo-carcoating-estimate.html?v=20261215-1231">見積もり相談</a>
 </div>
 <script>
 (function(){
