@@ -22,14 +22,15 @@
   --line-dark:rgba(247,240,223,.18);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
 body{
   font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
   background:var(--paper);color:var(--ink);
   font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  overflow-x:hidden;overflow-x:clip;
+  touch-action:pan-y;
 }
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;touch-action:pan-y}
 a{color:inherit;text-decoration:none}
 .mincho{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
 .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
@@ -194,7 +195,7 @@ nav.main-nav a:hover{border-color:var(--aka)}
 .about-points span{color:var(--brown);font-size:14.5px}
 
 /* ---------- kushi (scroll-linked) ---------- */
-.kushi{height:300vh;background:var(--ink)}
+.kushi{height:300vh;height:300svh;background:var(--ink)}
 .kushi-stage{
   position:sticky;top:0;height:100svh;overflow:hidden;
   display:grid;place-items:center;
@@ -379,7 +380,7 @@ footer .copy{margin-top:26px;font-size:11px;color:rgba(247,240,223,.38)}
     <div class="hero-photo">
       <div class="hero-disc" aria-hidden="true"></div>
       <figure>
-        <img src="img-chiwa/obanzai.jpg" alt="千和のおばんざい小鉢とドリンク">
+        <img draggable="false" src="img-chiwa/obanzai.jpg" alt="千和のおばんざい小鉢とドリンク">
         <figcaption>その日のおばんざい</figcaption>
       </figure>
     </div>
@@ -409,7 +410,7 @@ footer .copy{margin-top:26px;font-size:11px;color:rgba(247,240,223,.38)}
     <div class="about-grid">
       <div class="about-photo reveal">
         <span class="ring" aria-hidden="true"></span>
-        <figure><img src="img-chiwa/storefront-day.jpg" alt="昼間の小料理屋 千和の店舗正面"></figure>
+        <figure><img loading="lazy" decoding="async" draggable="false" src="img-chiwa/storefront-day.jpg" alt="昼間の小料理屋 千和の店舗正面"></figure>
         <div class="rating-badge">
           <div class="num"><span class="star">★</span><span data-count="4.6" data-decimals="1">0.0</span><small> / 5.0</small></div>
           <p>Googleクチコミ評価 ／ クチコミ<b>21件</b></p>
@@ -431,8 +432,8 @@ footer .copy{margin-top:26px;font-size:11px;color:rgba(247,240,223,.38)}
 
 <section class="kushi" id="kushi">
   <div class="kushi-stage">
-    <div class="ph raw"><img id="kushiRaw" src="img-chiwa/skewers-raw.jpg" alt="千和の串もの。肉巻き串と鶏ハツの串"></div>
-    <div class="ph grilled"><img id="kushiGrilled" src="img-chiwa/skewers-grilled.jpg" alt="焼きたての串焼き"></div>
+    <div class="ph raw"><img id="kushiRaw" src="img-chiwa/skewers-raw.jpg" loading="lazy" decoding="async" draggable="false" alt="千和の串もの。肉巻き串と鶏ハツの串"></div>
+    <div class="ph grilled"><img id="kushiGrilled" src="img-chiwa/skewers-grilled.jpg" loading="lazy" decoding="async" draggable="false" alt="焼きたての串焼き"></div>
     <div class="ghost" aria-hidden="true">KUSHI</div>
     <div class="kushi-copy">
       <span class="no">02</span>
@@ -464,7 +465,7 @@ footer .copy{margin-top:26px;font-size:11px;color:rgba(247,240,223,.38)}
     </div>
     <div class="sig-grid">
       <figure class="sig-photo reveal">
-        <img src="img-chiwa/steak.jpg" alt="牛ステーキ">
+        <img loading="lazy" decoding="async" draggable="false" src="img-chiwa/steak.jpg" alt="牛ステーキ">
         <figcaption>ステーキ（一品料理）</figcaption>
       </figure>
       <div class="sig-items reveal d1">
@@ -487,11 +488,11 @@ footer .copy{margin-top:26px;font-size:11px;color:rgba(247,240,223,.38)}
     </div>
     <div class="sig-duo reveal">
       <figure>
-        <img src="img-chiwa/menchi.jpg" alt="メンチカツ">
+        <img loading="lazy" decoding="async" draggable="false" src="img-chiwa/menchi.jpg" alt="メンチカツ">
         <figcaption><span>メンチカツ</span></figcaption>
       </figure>
       <figure>
-        <img src="img-chiwa/kobukuro.jpg" alt="こぶくろピリ辛煮">
+        <img loading="lazy" decoding="async" draggable="false" src="img-chiwa/kobukuro.jpg" alt="こぶくろピリ辛煮">
         <figcaption><span>こぶくろピリ辛煮</span><b>¥600</b></figcaption>
       </figure>
     </div>
@@ -507,7 +508,7 @@ footer .copy{margin-top:26px;font-size:11px;color:rgba(247,240,223,.38)}
       <p>お店のお品書きです。おばんざいは日替わりで、その日の一品が並びます。</p>
     </div>
     <figure class="menu-movie reveal">
-      <img src="video-chiwa/menu.webp" alt="手書きのメニュー表から料理が飛び出すアニメーション">
+      <img loading="lazy" decoding="async" draggable="false" src="video-chiwa/menu.webp" alt="手書きのメニュー表から料理が飛び出すアニメーション">
       <figcaption>手書きのメニュー表から、その日の一品が飛び出します</figcaption>
     </figure>
 
@@ -631,7 +632,7 @@ footer .copy{margin-top:26px;font-size:11px;color:rgba(247,240,223,.38)}
           </div>
         </div>
         <figure class="access-movie">
-          <img src="video-chiwa/fpv.webp" alt="味美駅から空を飛んで千和の店先へ向かうアニメーション">
+          <img loading="lazy" decoding="async" draggable="false" src="video-chiwa/fpv.webp" alt="味美駅から空を飛んで千和の店先へ向かうアニメーション">
           <figcaption>味美駅から、空の散歩でお店まで。</figcaption>
         </figure>
         <a class="map-link" href="https://www.google.com/maps/place/%E5%8D%83%E5%92%8C/@35.2356592,136.9381762,17z" target="_blank" rel="noopener">Googleマップで場所を見る →</a>
