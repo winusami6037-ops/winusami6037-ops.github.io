@@ -1,0 +1,34 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>どれを買えばいい？3つの質問で分かる｜EC自動化テンプレート集の選び方</title>
+<meta name="description" content="問い合わせ返信テンプレート集は、100円入口・前編980円・合本2,480円のどれが合うか。3つの質問で判定します。買う前の不安Q&Aつき。">
+<style>body{font-family:sans-serif;max-width:720px;margin:0 auto;padding:24px 18px;line-height:1.8;color:#222}h1{font-size:25px}.q{border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}button{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid #bbb;border-radius:10px;background:#fff;font-size:16px;cursor:pointer}button.sel{background:#111;color:#fff}.result{display:none;border:2px solid #111;border-radius:12px;padding:18px;margin:18px 0;background:#fffbe6}.cta{display:block;background:#111;color:#fff;text-align:center;padding:16px;border-radius:10px;text-decoration:none;font-weight:bold;margin:12px 0}.sub{color:#555;font-size:14px}details{border-bottom:1px solid #eee;padding:10px 0}summary{font-weight:bold;cursor:pointer}</style></head><body>
+<h1>どれを買えばいい？<br>3つの質問で分かります</h1>
+<p>迷って買えない、をなくすための判定です。当てはまる方を押してください。</p>
+<div class="q"><b>Q1. 夜の返信で一番しんどいのは？</b>
+<button onclick="pick(1,1,this)">問い合わせ・レビュー返信だけ</button>
+<button onclick="pick(1,2,this)">在庫・発送・価格改定まで全部</button></div>
+<div class="q"><b>Q2. まず試したい気持ちは？</b>
+<button onclick="pick(2,0,this)">100円で1本だけ試したい</button>
+<button onclick="pick(2,1,this)">使える形でまとめて欲しい</button></div>
+<div class="q"><b>Q3. 自分の店の言葉に直す作業は？</b>
+<button onclick="pick(3,0,this)">コピペ中心で済ませたい</button>
+<button onclick="pick(3,2,this)">手順まで含めて仕組みにしたい</button></div>
+<div class="result" id="r"></div>
+<h2>買う前の不安、全部答えます</h2>
+<details><summary>買ったあと、追加料金はかかりますか？</summary><p>かかりません。お支払いはこの1回だけです。月額料金はありません。高額な講座やLINE登録への案内もありません。</p></details>
+<details><summary>中身を見てから決めたいです</summary><p>見本3本（送料・在庫切れ・発送ミス謝罪）を全文公開しています。<a href="https://winusami6037-ops.github.io/sample.html">見本ページ</a>でコピペして試してから決めてください。</p></details>
+<details><summary>自分の店に合わなかったら？</summary><p>テンプレートは○○を入れ替える形です。まず100円入口で1本試して、合えば前編へ進む順番をおすすめします。無理に合本から買う必要はありません。</p></details>
+<details><summary>売上は保証されますか？</summary><p>保証はしません。これは夜の返信時間を減らすための道具です。効果は、損失計算機で自分の件数・分数を入れて確かめてください。</p></details>
+<p class="sub">実測（2026-12-20時点）：過去7日PV137、100円入口閲覧12・購入0、前編閲覧17・購入0。数字は正直に公開しています。</p>
+<script>
+let a={};
+function pick(q,v,el){a[q]=v;[...el.parentNode.querySelectorAll('button')].forEach(b=>b.classList.remove('sel'));el.classList.add('sel');
+if(Object.keys(a).length<3)return;
+let s=a[1]+a[2]+a[3],r=document.getElementById('r');r.style.display='block';
+let h='';
+if(a[2]===0&&s<=2)h='<h2>おすすめ：100円入口</h2><p>まず1本、今日終わらせる用です。合えば前編980円へ。</p><a class="cta" href="https://note.com/roi3930/n/n4b5bfc83a4d6">100円入口を見る</a>';
+else if(s>=4)h='<h2>おすすめ：合本2,480円</h2><p>問い合わせから集計まで31本全部入り。各980円×3巻より安く済みます。</p><a class="cta" href="https://note.com/roi3930/n/nd639665e9d6f">合本2,480円を見る</a>';
+else h='<h2>おすすめ：前編980円</h2><p>問い合わせ・レビュー対応9本。夜の返信をコピペ化する本命です。</p><a class="cta" href="https://note.com/roi3930/n/n447e4df6f6b6">前編980円を見る</a>';
+h+='<p class="sub">お支払いはこの1回だけです。月額料金はありません。</p>';
+r.innerHTML=h;r.scrollIntoView({behavior:'smooth'});}
+</script></body></html>
