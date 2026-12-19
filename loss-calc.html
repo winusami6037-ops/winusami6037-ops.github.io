@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年末の問い合わせ返信、月に何時間消えてる？損失計算機</title>
+<meta name="description" content="1日の問い合わせ件数と1件の返信時間から、月に消える時間を計算。年末のEC運営者向け無料ツール。">
+<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#0f1b2d;color:#fff}main{max-width:640px;margin:auto;padding:28px 20px 60px}h1{font-size:28px;line-height:1.4}.sub{color:#bcd}label{display:block;margin:26px 0 6px;font-weight:700}input[type=range]{width:100%;height:36px}.val{font-size:22px;color:#ffd75e;font-weight:800}.result{background:#fff;color:#123;border-radius:16px;padding:22px;margin-top:30px;text-align:center}.big{font-size:44px;font-weight:900;color:#d33}.btn{display:block;background:#ffd75e;color:#123;text-align:center;padding:16px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:16px}.btn2{background:#1d3557;color:#fff;border:1px solid #456}small{color:#89a}</style></head>
+<body><main>
+<h1>年末の問い合わせ返信、<br>月に何時間消えてる？</h1>
+<p class="sub">スライダーを動かすだけ。あなたの数字で計算します。</p>
+<label>1日の問い合わせ件数　<span class="val" id="v1">5件</span></label>
+<input type="range" id="n" min="1" max="30" value="5">
+<label>1件の返信にかかる時間　<span class="val" id="v2">5分</span></label>
+<input type="range" id="m" min="1" max="20" value="5">
+<label>営業日数（月）　<span class="val" id="v3">25日</span></label>
+<input type="range" id="d" min="10" max="31" value="25">
+<div class="result"><div>月に消えている時間</div><div class="big" id="out">10.4時間</div>
+<div id="year"></div><div id="cut" style="margin-top:8px"></div></div>
+<a class="btn" href="https://note.com/roi3930/n/n4b5bfc83a4d6">返信をコピペ化する最初の1本（100円）</a>
+<a class="btn btn2" href="https://winusami6037-ops.github.io/reply-tool.html">無料の返信ツールで試す</a>
+<p><small>計算は単純な掛け算です（件数×分×日数）。コピペ化で1件1分になった場合の差も表示しています。お支払いはこの1回だけです。月額料金はありません。</small></p>
+</main><script>
+const f=()=>{const n=+document.getElementById('n').value,m=+document.getElementById('m').value,d=+document.getElementById('d').value;
+v1.textContent=n+'件';v2.textContent=m+'分';v3.textContent=d+'日';
+const h=n*m*d/60;out.textContent=h.toFixed(1)+'時間';
+year.textContent='1年だと約'+Math.round(h*12)+'時間（'+(h*12/24).toFixed(1)+'日分）';
+const saved=n*Math.max(m-1,0)*d/60;cut.textContent=m>1?'1件1分のコピペ化で、月'+saved.toFixed(1)+'時間を取り戻せます':'';};
+document.querySelectorAll('input').forEach(i=>i.oninput=f);f();
+</script></body></html>

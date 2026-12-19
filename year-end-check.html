@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年末ECチェックシート｜休業・発送・問い合わせの抜け漏れ防止</title>
+<meta name="description" content="年末年始の休業案内・最終出荷・問い合わせ対応を1枚で確認できる無料チェックシート。印刷OK。">
+<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f6f3ec;color:#223}main{max-width:640px;margin:auto;padding:28px 20px 60px}h1{font-size:26px;line-height:1.4}h2{margin-top:30px;font-size:19px;border-left:6px solid #d33;padding-left:10px}label{display:flex;gap:12px;background:#fff;border-radius:12px;padding:14px;margin:8px 0;align-items:flex-start}input{width:22px;height:22px;flex:none}.bar{height:14px;background:#ddd;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#2a9d5c;width:0;transition:.3s}.btn{display:block;background:#123;color:#fff;text-align:center;padding:16px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:14px;border:0;width:100%;font-size:16px}.btn2{background:#ffd75e;color:#123}@media print{.btn{display:none}body{background:#fff}}</style></head>
+<body><main>
+<h1>年末ECチェックシート</h1>
+<p>休業・発送・問い合わせの抜け漏れを、1枚で。チェックはこの端末に保存されます。</p>
+<div class="bar"><i id="bar"></i></div><p id="prog"></p>
+<h2>休業のお知らせ</h2>
+<label><input type="checkbox">休業期間をショップトップに表示した</label>
+<label><input type="checkbox">商品ページにも休業期間を書いた</label>
+<label><input type="checkbox">お知らせを外す日をカレンダーに入れた</label>
+<label><input type="checkbox">自動返信メールに休業期間を入れた</label>
+<h2>発送</h2>
+<label><input type="checkbox">最終出荷日と再開日を決めた</label>
+<label><input type="checkbox">配送遅延の案内文を用意した</label>
+<label><input type="checkbox">在庫切れ時の返信文を用意した</label>
+<h2>問い合わせ</h2>
+<label><input type="checkbox">送料・納期の返信をコピペ化した</label>
+<label><input type="checkbox">発送ミスの謝罪文を用意した</label>
+<label><input type="checkbox">低評価レビューの返信文を用意した</label>
+<label><input type="checkbox">休業中の問い合わせ対応時間を決めた</label>
+<button class="btn" onclick="print()">印刷する</button>
+<a class="btn btn2" href="https://note.com/roi3930/n/n4b5bfc83a4d6">返信テンプレ、最初の1本（100円）</a>
+<a class="btn" href="https://winusami6037-ops.github.io/loss-calc.html">返信で消える時間を計算する</a>
+</main><script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const saved=JSON.parse(localStorage.getItem('yec')||'[]');boxes.forEach((b,i)=>b.checked=!!saved[i]);
+const f=()=>{const done=boxes.filter(b=>b.checked).length;bar.style.width=(done/boxes.length*100)+'%';
+prog.textContent=done+' / '+boxes.length+' 完了'+(done===boxes.length?'。年末の準備、完了です。':'');
+localStorage.setItem('yec',JSON.stringify(boxes.map(b=>b.checked)));};
+boxes.forEach(b=>b.onchange=f);f();
+</script></body></html>
