@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>問い合わせ返信セルフ採点｜送る前に30秒チェック</title>
+<meta name="description" content="ネットショップの問い合わせ返信文を貼るだけで、挨拶・具体的な日付・次に起きること等を100点で採点。無料・登録不要。">
+<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f4f7fa;color:#17324d;line-height:1.8}header{background:#14304d;color:#fff;padding:44px 20px}main{max-width:760px;margin:0 auto;padding:24px 18px 60px}h1{font-size:28px;line-height:1.4;margin:0 0 10px}.card{background:#fff;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(20,48,77,.08)}textarea{width:100%;box-sizing:border-box;min-height:180px;padding:14px;border:1px solid #c9d6e2;border-radius:10px;font:inherit}button,a.btn{display:inline-block;background:#14304d;color:#fff;border:0;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:700;cursor:pointer;margin:8px 6px 8px 0}.score{font-size:52px;font-weight:800;color:#0b7c6f;line-height:1.2}li.ok{color:#0b7c6f}li.ng{color:#b35400}small{color:#5a6b7a}</style></head><body>
+<header><h1>問い合わせ返信、送る前に30秒採点</h1><p>返信文を貼るだけ。「いつ届きますか」の往復が増える文になっていないか、その場で分かります。登録不要・入力内容は送信されません。</p></header>
+<main>
+<div class="card"><label for="t"><b>返信文を貼ってください</b></label>
+<textarea id="t" placeholder="例）ご連絡ありがとうございます。ご注文の商品は、12月23日に発送予定です。発送後に追跡番号をお送りいたします。"></textarea>
+<button onclick="check()">採点する</button>
+<div id="out"></div></div>
+<div class="card"><h2>採点の見方</h2><p>往復が増える原因は、たいてい「具体的な日付がない」「次に何が起きるか書いていない」の2つです。70点未満なら、足りない項目を1行足してから送ってください。</p>
+<p><a class="btn" href="https://winusami6037-ops.github.io/sample.html">見本3本を全文見る（無料）</a>
+<a class="btn" href="https://note.com/roi3930/n/n4b5bfc83a4d6">最初の1本だけ今日終わらせる（100円）</a></p>
+<p><small>無料部分を読んだ方の感想は<a href="https://winusami6037-ops.github.io/sample.html">見本ページ</a>に掲載しています。お支払いはこの1回だけです。月額料金はありません。</small></p></div>
+</main>
+<script>
+function check(){const s=document.getElementById('t').value.trim();const out=document.getElementById('out');
+if(s.length<10){out.innerHTML='<p>もう少し長い文を貼ってください。</p>';return}
+const items=[
+['挨拶・お礼・お詫びがある',/(ありがとう|申し訳|すみません|お詫び|ご連絡)/.test(s),15,'冒頭に「ご連絡ありがとうございます」を1行'],
+['具体的な日付・数字がある',/(\d{1,2}月\d{1,2}日|\d+日以内|\d+円|\d+個)/.test(s),25,'「近日中」を「12月23日」のような日付に'],
+['次に起きることが書いてある',/(発送後|確認でき次第|お送りいたします|ご連絡いたします|手配)/.test(s),25,'「確認でき次第、ご連絡いたします」を1文'],
+['相手に聞く項目がまとまっている',/(お知らせください|ご記入|ご確認ください|教えて)/.test(s)||s.length>80,15,'聞くことがある場合は番号付きでまとめて'],
+['締めの一文がある',/(よろしく|お待ちください|ご了承|お願いいたします)/.test(s),10,'最後に「よろしくお願いいたします」'],
+['長すぎない（400字以内）',s.length<=400,10,'400字を超えたら、結論を先頭へ']];
+let total=0,html='<ul>';
+for(const[n,ok,p,fix]of items){if(ok)total+=p;html+='<li class="'+(ok?'ok':'ng')+'">'+(ok?'○ ':'× ')+n+'（'+p+'点）'+(ok?'':'<br><small>直し方：'+fix+'</small>')+'</li>'}
+html+='</ul>';
+const msg=total>=85?'このまま送って大丈夫です。':total>=70?'あと1行足せば往復が減ります。':'×の項目を足してから送るのがおすすめです。';
+out.innerHTML='<div class="score">'+total+'点</div><p><b>'+msg+'</b></p>'+html;}
+</script></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>発送日逆算＋お客様案内文メーカー｜年末年始の「いつ届く？」対策</title>
+<meta name="description" content="注文日と発送までの営業日を入れると、土日を除いた発送予定日と、お客様への案内文をそのままコピペできる無料ツール。">
+<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f4f7fa;color:#17324d;line-height:1.8}header{background:#14304d;color:#fff;padding:44px 20px}main{max-width:760px;margin:0 auto;padding:24px 18px 60px}h1{font-size:28px;line-height:1.4;margin:0 0 10px}.card{background:#fff;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(20,48,77,.08)}input,select{font:inherit;padding:10px;border:1px solid #c9d6e2;border-radius:10px;margin:4px 8px 12px 0}button,a.btn{display:inline-block;background:#14304d;color:#fff;border:0;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:700;cursor:pointer;margin:8px 6px 8px 0}.copy{background:#eef6f5;border-radius:10px;padding:16px;white-space:pre-wrap}small{color:#5a6b7a}</style></head><body>
+<header><h1>発送日逆算＋案内文メーカー</h1><p>年末年始は「いつ届きますか」が増えます。注文日と発送までの営業日を入れると、土日を除いた発送予定日と案内文が出ます。</p></header>
+<main>
+<div class="card">
+<label>注文日 <input type="date" id="d"></label><br>
+<label>発送まで <input type="number" id="n" value="3" min="0" max="30" style="width:70px"> 営業日</label><br>
+<label>配送にかかる日数（目安） <input type="number" id="m" value="2" min="0" max="14" style="width:70px"> 日</label><br>
+<button onclick="calc()">案内文を作る</button>
+<div id="out"></div></div>
+<div class="card"><h2>使い方のコツ</h2><p>案内文は商品ページと注文確認メールの両方に置くと、問い合わせ自体が減ります。休業日がある場合は、その分を営業日に足してください。</p>
+<p><a class="btn" href="https://winusami6037-ops.github.io/sample.html">見本3本を見る（無料）</a>
+<a class="btn" href="https://note.com/roi3930/n/n4b5bfc83a4d6">最初の1本だけ今日終わらせる（100円）</a></p>
+<p><small>お支払いはこの1回だけです。月額料金はありません。</small></p></div>
+</main>
+<script>
+const fmt=x=>(x.getMonth()+1)+'月'+x.getDate()+'日（'+'日月火水木金土'[x.getDay()]+'）';
+document.getElementById('d').value=new Date().toISOString().slice(0,10);
+function calc(){let d=new Date(document.getElementById('d').value+'T00:00:00');
+let n=+document.getElementById('n').value,m=+document.getElementById('m').value;
+while(n>0){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)n--}
+const arrive=new Date(d);arrive.setDate(arrive.getDate()+m);
+const text='ご注文ありがとうございます。\n発送予定日は'+fmt(d)+'です。\nお届けは'+fmt(arrive)+'頃の見込みです（配送状況により前後する場合があります）。\n発送が完了しましたら、追跡番号をお送りいたします。';
+document.getElementById('out').innerHTML='<p><b>発送予定：'+fmt(d)+'／お届け目安：'+fmt(arrive)+'頃</b></p><div class="copy" id="c">'+text+'</div><button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(\'c\').textContent)">案内文をコピー</button>';}
+calc();
+</script></body></html>

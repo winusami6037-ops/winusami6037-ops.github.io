@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7日間コピペ化チャレンジ｜夜の問い合わせ返信を1日1本ずつ</title>
+<meta name="description" content="ネットショップの問い合わせ返信を7日でコピペ化する無料チャレンジ。1日1本、チェックを付けて進捗保存。">
+<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f4f7fa;color:#17324d;line-height:1.8}header{background:#14304d;color:#fff;padding:44px 20px}main{max-width:760px;margin:0 auto;padding:24px 18px 60px}h1{font-size:28px;line-height:1.4;margin:0 0 10px}.card{background:#fff;border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 10px rgba(20,48,77,.08)}.day{font-weight:800;color:#0b7c6f}label{display:block;cursor:pointer}input{transform:scale(1.4);margin-right:10px}.bar{height:14px;background:#dde7f0;border-radius:999px;overflow:hidden}.fill{height:100%;background:#12b5a5;width:0;transition:width .4s}a.btn{display:inline-block;background:#14304d;color:#fff;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:700;margin:8px 6px 8px 0}small{color:#5a6b7a}</style></head><body>
+<header><h1>7日間コピペ化チャレンジ</h1><p>全部やろうとすると止まります。1日1本、よく来る問い合わせから順にコピペ化する7日間です。チェックはこの端末に保存されます。</p></header>
+<main>
+<div class="card"><b id="prog">0 / 7 完了</b><div class="bar"><div class="fill" id="fill"></div></div></div>
+<div id="days"></div>
+<div class="card"><h2>7日目の先</h2><p>7本できたら、次は「聞く項目を固定する」型を増やすだけです。見本3本は全文無料で読めます。</p>
+<p><a class="btn" href="https://winusami6037-ops.github.io/sample.html">見本3本を見る（無料）</a>
+<a class="btn" href="https://note.com/roi3930/n/n4b5bfc83a4d6">最初の1本だけ今日終わらせる（100円）</a></p>
+<p><small>お支払いはこの1回だけです。月額料金はありません。高額な講座やLINE登録への案内もありません。</small></p></div>
+</main>
+<script>
+const tasks=[
+['送料・納期の問い合わせ','「いつ届きますか」に、日付入りの1文で返せる文を1本保存する'],
+['在庫切れ・入荷未定','入荷未定のときの言い方と、代替案の出し方を1本保存する'],
+['発送ミスの謝罪','謝罪→再送の流れ→次に起きること、の順で1本保存する'],
+['住所変更・キャンセル','出荷前／出荷後の分岐を決めて、聞く項目を固定する'],
+['クレームの初動','謝罪の前に書く3行（受付・確認・期限）を1本保存する'],
+['領収書の宛名・但し書き','聞く項目3つ（宛名・但し書き・受け取り方法）を固定する'],
+['記録を1行残す','返信したら注文メモに1行残す形を決めて、今日の分から実行する']];
+const box=document.getElementById('days');let state={};
+try{state=JSON.parse(localStorage.getItem('challenge7')||'{}')}catch(e){}
+tasks.forEach((t,i)=>{const d=document.createElement('div');d.className='card';
+d.innerHTML='<span class="day">DAY '+(i+1)+'</span><label><input type="checkbox" data-i="'+i+'" '+(state[i]?'checked':'')+'><b>'+t[0]+'</b><br>'+t[1]+'</label>';box.appendChild(d)});
+function upd(){const n=Object.values(state).filter(Boolean).length;
+document.getElementById('prog').textContent=n+' / 7 完了'+(n===7?' — 達成です。夜の返信がコピペで回り始めます。':'');
+document.getElementById('fill').style.width=(n/7*100)+'%';
+try{localStorage.setItem('challenge7',JSON.stringify(state))}catch(e){}}
+box.addEventListener('change',e=>{state[e.target.dataset.i]=e.target.checked;upd()});upd();
+</script></body></html>
