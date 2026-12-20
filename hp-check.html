@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ホームページ公開前チェックリスト｜iPhone真っ黒・スクロール不可・キャッシュ旧画面</title>
+<meta name="description" content="AIで作ったホームページを公開する前に、iPhoneで動画が真っ黒にならないか、スクロールできるか、直した画面が古いまま見えていないかを1枚で確認できる無料チェックリスト。">
+<style>
+html,body{overflow-x:hidden;overflow-x:clip}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;background:#f6f3ec;color:#223;line-height:1.65}
+main{max-width:640px;margin:auto;padding:28px 20px 64px}
+.eyebrow{display:inline-block;background:#123;color:#ffd75e;font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px}
+h1{font-size:27px;line-height:1.4;margin:14px 0 10px}
+.lead{margin:0 0 6px}
+.note{color:#667;font-size:14px}
+.bar{height:14px;background:#ddd;border-radius:99px;overflow:hidden;margin-top:22px}
+.bar i{display:block;height:100%;background:#2a9d5c;width:0;transition:width .3s}
+#prog{font-weight:700;margin:8px 0 0}
+h2{margin:32px 0 4px;font-size:19px;border-left:6px solid #d33;padding-left:10px;line-height:1.45}
+.why{color:#556;font-size:14px;margin:4px 0 12px}
+label{display:flex;gap:12px;background:#fff;border-radius:12px;padding:14px;margin:8px 0;align-items:flex-start;cursor:pointer}
+label:has(input:checked){background:#eaf6ee}
+input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px}
+label b{display:block}
+label small{color:#667;display:block;margin-top:2px}
+code{background:#eef1f5;border-radius:4px;padding:1px 5px;font-size:13px;word-break:break-all}
+.done{background:#123;color:#fff;border-radius:16px;padding:20px;margin-top:32px;display:none}
+.done.show{display:block}
+.btn{display:block;background:#d33;color:#fff;text-align:center;padding:16px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:14px;border:0;width:100%;font-size:16px;box-sizing:border-box}
+.btn2{background:#123}
+.btn3{background:#fff;color:#123;border:2px solid #123}
+.cta{margin-top:36px;background:#fff;border-radius:16px;padding:22px}
+.cta h2{border:0;padding:0;margin:0 0 8px;font-size:21px}
+.price{color:#d33;font-weight:900}
+.trust{font-size:14px;color:#445;background:#f6f3ec;border-radius:10px;padding:12px 14px;margin-top:16px}
+footer{color:#889;font-size:13px;margin-top:28px}
+@media print{.btn,.bar,#prog{display:none}body{background:#fff}label{border:1px solid #ccc}}
+</style></head>
+<body><main>
+<span class="eyebrow">無料・印刷OK・登録不要</span>
+<h1>ホームページ公開前チェックリスト</h1>
+<p class="lead">AIで見た目はできても、公開後に詰まるのはこの3つでした。<b>iPhoneで動画が真っ黒／スクロールできない／直したのに古い画面のまま。</b>公開する前に、実機で1つずつ潰してください。</p>
+<p class="note">チェックはこの端末に保存されます。パソコンのモバイル表示だけでは見つからない不具合があるので、最後は必ずiPhone実機で開いてください。</p>
+<div class="bar"><i id="bar"></i></div><p id="prog"></p>
+
+<h2>1. iPhoneで動画が真っ黒になっていないか</h2>
+<p class="why">パソコンでは再生できるのに、iPhoneでは真っ黒で再生時間も0のまま——実際に起きた不具合です。</p>
+<label><input type="checkbox"><span><b>iPhone実機で動画を再生した</b><small>真っ黒・再生時間0になっていないか、音なしでも動いて見えるか確認する。</small></span></label>
+<label><input type="checkbox"><span><b>動画をリミテッドレンジに変換した</b><small>ffmpegの既定（フルレンジ yuvj420p）のままだとiPhoneで再生できないことがあります。<code>-vf format=yuv420p -color_range tv</code> で変換してから上げる。</small></span></label>
+<label><input type="checkbox"><span><b>短い演出はアニメーションWebPも検討した</b><small>数秒の演出なら、動画ではなく画像として置くアニメーションWebPの方が自動再生の制限を受けにくく確実でした。</small></span></label>
+<label><input type="checkbox"><span><b>自動再生が止まっても静止画として成立している</b><small>低電力モードでは自動再生が止まります。止まった画面だけ見ても、店名と写真で何の店か分かる状態にする。</small></span></label>
+
+<h2>2. iPhoneでスクロールできるか</h2>
+<p class="why">指でなぞっても画面が動かない。パソコンのモバイル表示では問題なし、実機だけの不具合でした。</p>
+<label><input type="checkbox"><span><b>iPhone実機で最初から最後までスクロールした</b><small>途中で固まらないか、横にずれて戻らなくならないか、最後の問い合わせボタンまで届くか。</small></span></label>
+<label><input type="checkbox"><span><b>横スクロール対策を html と body の両方に書いた</b><small><code>html, body { overflow-x: hidden; overflow-x: clip; }</code> ——bodyだけに書くとiOSでページ全体が固まることがあります。</small></span></label>
+<label><input type="checkbox"><span><b>画像の長押し・ドラッグがスワイプを邪魔していない</b><small>画像には <code>touch-action: pan-y</code> とドラッグ無効化を入れ、最初の画面より下の画像は遅延読み込みにする。</small></span></label>
+<label><input type="checkbox"><span><b>スマホ幅で文字がはみ出していない</b><small>店名・価格・電話番号が画面からはみ出していないか、ボタンが指で押しやすい大きさか確認する。</small></span></label>
+
+<h2>3. 直したのに古い画面が見えていないか（キャッシュ）</h2>
+<p class="why">修正して公開したのに、相手のスマホでは前の画面のまま。「直ってない」と言われる原因の多くはキャッシュでした。</p>
+<label><input type="checkbox"><span><b>確認用URLに日付を付けて開き直した</b><small>例：<code>?v=20261220</code> を付けると、スマホは新しいページとして読み直します。日付は直した日に変える。</small></span></label>
+<label><input type="checkbox"><span><b>店主さん・お客さんへの確認URLにも日付を付けた</b><small>「直しました」だけでは相手の画面は変わりません。日付付きURLと「どこが変わったか」を1行で渡す。</small></span></label>
+<label><input type="checkbox"><span><b>変わった場所を自分の目で見た</b><small>公開した＝見えている、ではありません。直した文字・写真が実際に表示されているところまで確認する。</small></span></label>
+
+<h2>4. 公開前の最終確認</h2>
+<p class="why">見た目より先に、間違えると店に迷惑がかかる情報を照合します。確認できない情報は載せません。</p>
+<label><input type="checkbox"><span><b>店名・住所・電話・営業時間・定休日を元の情報と照合した</b><small>AIは数字を平気で作ります。一字一句、元の情報と見比べる。</small></span></label>
+<label><input type="checkbox"><span><b>価格が最新のものか確認した</b><small>分からない価格は推測で書かず、載せないか「要確認」にして店主に聞く。</small></span></label>
+<label><input type="checkbox"><span><b>写真の使用許可を確認した</b><small>店の写真は店主の許可、素材写真は利用条件を確認してから使う。</small></span></label>
+<label><input type="checkbox"><span><b>問い合わせ導線を1つに絞った</b><small>電話・LINE・フォームのどれか1つを主役にして、ボタンが実際に押せるか実機で試す。</small></span></label>
+
+<div class="done" id="done"><b>全部チェックできました。</b><br>実機で開いて、直して、相手の画面で変わったことを確認する——ここまでやって公開完了です。</div>
+<button class="btn btn3" onclick="print()">このチェックリストを印刷する</button>
+
+<section class="cta">
+<h2>直し方の全手順と、AIへの頼み方コピペ集</h2>
+<p>このチェックリストの3つの不具合は、私が実際に踏んで直したものです。その直し方の詳細に加えて、店ごとに構成を変える決め方、AIへの頼み方コピペ集、動きの型5つ、60分で1ページ作る作業の順番までを1本にまとめました。</p>
+<a class="btn" href="https://note.com/roi3930/n/nd70b3e219032">AIで動くホームページを作る方法（note・<span class="price">4,980円</span>）</a>
+<p style="margin:18px 0 0">自分で作る時間が取れない方へ。実写真と動きのある1ページを、スマホ実機確認まで含めて制作します。</p>
+<a class="btn btn2" href="https://coconala.com/services/4471187">ホームページ制作を依頼する（ココナラ・30,000円）</a>
+<p class="trust">お支払いはこの1回だけです。月額料金はありません。高額な講座やLINE登録への案内もありません。</p>
+</section>
+
+<footer>このページは無料の公開前チェックリストです。チェック状態はお使いの端末の中だけに保存され、外部に送信されません。</footer>
+</main><script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const saved=JSON.parse(localStorage.getItem('hp-check')||'[]');
+boxes.forEach((b,i)=>b.checked=!!saved[i]);
+const f=()=>{const done=boxes.filter(b=>b.checked).length;
+bar.style.width=(done/boxes.length*100)+'%';
+prog.textContent=done+' / '+boxes.length+' 完了'+(done===boxes.length?'。公開前の確認、完了です。':'');
+document.getElementById('done').classList.toggle('show',done===boxes.length);
+localStorage.setItem('hp-check',JSON.stringify(boxes.map(b=>b.checked)));};
+boxes.forEach(b=>b.onchange=f);f();
+</script></body></html>
