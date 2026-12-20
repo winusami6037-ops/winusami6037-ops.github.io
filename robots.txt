@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://winusami6037-ops.github.io/sitemap.xml
