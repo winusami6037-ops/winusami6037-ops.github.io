@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="声カード">
+<meta name="description" content="実在のお客様の声を、Instagramやnoteに貼れる正方形カード画像（PNG）に変換する無料ツール。入力内容は外部に送信されません。">
+<title>お客様の声カードメーカー｜レビューを画像に</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a5f'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23f5b942'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#1e3a5f; --navy2:#162c49; --gold:#f5b942; --ink:#22304a;
+    --muted:#66738a; --line:#e2e7f0; --bg:#f4f6fa; --card:#ffffff;
+    --warn-bg:#fff7e6; --warn-line:#f0d48a; --warn-ink:#7a5a12;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.65; padding-bottom:96px;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:0 16px;}
+  header{
+    background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 100%);
+    color:#fff; padding:34px 0 30px; margin-bottom:20px;
+  }
+  header .wrap{max-width:1060px;}
+  .eyebrow{font-size:12px; letter-spacing:.18em; color:var(--gold); font-weight:700; margin:0 0 8px;}
+  h1{font-size:clamp(26px,6vw,40px); line-height:1.3; margin:0 0 10px; font-weight:800;}
+  .lead{margin:0; color:#d7e1f0; font-size:15px; max-width:640px;}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .badge{font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); color:#fff;}
+  .layout{display:grid; grid-template-columns:1fr; gap:18px; align-items:start;}
+  @media(min-width:860px){ .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; box-shadow:0 6px 24px rgba(30,58,95,.06);}
+  .card h2{font-size:17px; margin:0 0 14px; display:flex; align-items:center; gap:8px;}
+  .step{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; background:var(--navy); color:#fff; font-size:13px; font-weight:800; flex:none;}
+  canvas#preview{width:100%; height:auto; display:block; border-radius:12px;
+    border:1px solid var(--line); background:#fff;}
+  .preview-note{font-size:12.5px; color:var(--muted); margin:10px 2px 0;}
+  label.field{display:block; font-weight:700; font-size:14px; margin:18px 0 6px;}
+  label.field:first-of-type{margin-top:0;}
+  .opt{font-weight:400; color:var(--muted); font-size:12px; margin-left:6px;}
+  textarea,input[type="text"]{
+    width:100%; font-size:16px; font-family:inherit; color:var(--ink);
+    border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; background:#fbfcfe;
+  }
+  textarea{min-height:118px; resize:vertical;}
+  textarea:focus,input[type="text"]:focus{outline:none; border-color:var(--navy); background:#fff;
+    box-shadow:0 0 0 3px rgba(30,58,95,.12);}
+  .count{text-align:right; font-size:12px; color:var(--muted); margin-top:4px;}
+  .stars{display:flex; gap:6px;}
+  .stars button{
+    flex:1; min-height:52px; font-size:26px; line-height:1; cursor:pointer;
+    border:1.5px solid var(--line); border-radius:12px; background:#fbfcfe; color:#cfd7e4;
+    transition:transform .08s ease;
+  }
+  .stars button.on{color:var(--gold); border-color:var(--gold); background:#fffaf0;}
+  .stars button:active{transform:scale(.94);}
+  .themes{display:flex; gap:10px;}
+  .themes button{
+    flex:1; min-height:52px; cursor:pointer; border-radius:12px; font-family:inherit;
+    border:2px solid var(--line); font-size:13px; font-weight:700; color:var(--ink);
+    display:flex; align-items:center; justify-content:center; gap:7px; background:#fff;
+  }
+  .themes button .dot{width:18px; height:18px; border-radius:50%; border:1px solid rgba(0,0,0,.12); flex:none;}
+  .themes button.on{border-color:var(--navy); box-shadow:0 0 0 3px rgba(30,58,95,.12);}
+  .error{display:none; background:#fdecec; border:1px solid #f3b8b8; color:#8c2b2b;
+    border-radius:12px; padding:10px 14px; font-size:14px; margin-top:16px;}
+  .error.show{display:block;}
+  .warn{background:var(--warn-bg); border:1.5px solid var(--warn-line); color:var(--warn-ink);
+    border-radius:var(--radius); padding:16px 18px; margin-bottom:18px; font-size:14px;}
+  .warn strong{display:block; font-size:15px; margin-bottom:4px;}
+  .warn p{margin:0;}
+  .cta-paid{margin-top:18px; background:linear-gradient(150deg,#fff8ea,#fff2d6);
+    border:1.5px solid var(--gold); border-radius:var(--radius); padding:20px;}
+  .cta-paid h2{font-size:17px; margin:0 0 6px;}
+  .cta-paid p{margin:0 0 14px; font-size:14px; color:#5c4a1e;}
+  .price{font-size:22px; font-weight:800; color:var(--navy);}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:52px; padding:12px 22px; border-radius:999px; font-weight:800; font-size:16px;
+    text-decoration:none; cursor:pointer; border:none; font-family:inherit; width:100%;}
+  .btn-gold{background:var(--gold); color:#3a2c05; box-shadow:0 6px 16px rgba(245,185,66,.4);}
+  .btn-gold:active{transform:scale(.98);}
+  .btn-sub{background:#fff; color:var(--navy); border:1.5px solid var(--navy); margin-top:10px; display:none;}
+  .btn-sub.show{display:inline-flex;}
+  .guide{margin-top:18px;}
+  .guide ol{margin:0; padding-left:22px; font-size:14.5px;}
+  .guide li{margin-bottom:8px;}
+  .guide .small{font-size:12.5px; color:var(--muted); margin:10px 0 0;}
+  .notes{margin-top:18px; font-size:13px; color:var(--muted);}
+  .notes ul{margin:0; padding-left:20px;}
+  .notes li{margin-bottom:6px;}
+  footer{margin-top:28px; text-align:center; font-size:12.5px; color:var(--muted);}
+  .actionbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .actionbar .inner{max-width:640px; margin:0 auto;}
+  .btn-main{background:var(--navy); color:#fff; box-shadow:0 8px 20px rgba(30,58,95,.35);}
+  .btn-main:active{transform:scale(.98);}
+  .saved-msg{display:none; text-align:center; font-size:13px; color:#1e7a3c; font-weight:700; margin-top:8px;}
+  .saved-msg.show{display:block;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">無料ツール</p>
+    <h1>お客様の声カードメーカー</h1>
+    <p class="lead">実際にいただいたレビューを入力するだけで、Instagramやnoteにそのまま貼れる正方形カード画像（PNG）が作れます。</p>
+    <div class="badges">
+      <span class="badge">登録不要</span>
+      <span class="badge">入力内容は外部に送信されません</span>
+      <span class="badge">1080×1080 PNG</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="warn" role="note">
+    <strong>⚠ 実在のお客様の声だけを入れてください</strong>
+    <p>このツールは、実際にいただいたレビューを見やすく整えるためのものです。存在しないレビュー（偽レビュー）を作って掲載することは、景品表示法に触れるおそれがあり、絶対におやめください。他のサイトに掲載されたレビュー文を転載する場合は、投稿者・掲載元の許可や規約をご確認のうえ、利用者ご自身の責任でご利用ください。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="card" aria-label="プレビュー">
+      <h2><span class="step">2</span>プレビュー</h2>
+      <canvas id="preview" width="1080" height="1080" aria-label="生成されるカード画像のプレビュー"></canvas>
+      <p class="preview-note">入力すると自動で更新されます。無料版は右下に小さいクレジットが入ります。</p>
+      <button type="button" class="btn btn-sub" id="shareBtn">画像を共有する（Instagramなどへ）</button>
+    </section>
+
+    <section class="card" aria-label="入力">
+      <h2><span class="step">1</span>お客様の声を入力</h2>
+
+      <label class="field" for="review">レビュー文</label>
+      <textarea id="review" maxlength="300" placeholder="例：発送が早く、梱包も丁寧でした。また利用したいです。"></textarea>
+      <div class="count"><span id="reviewCount">0</span> / 300文字</div>
+
+      <label class="field" id="starLabel">星の数</label>
+      <div class="stars" role="radiogroup" aria-labelledby="starLabel" id="stars"></div>
+
+      <label class="field" for="reviewer">投稿者名・属性<span class="opt">任意（例：30代・女性／購入者様）</span></label>
+      <input type="text" id="reviewer" maxlength="30" placeholder="購入者様" autocomplete="off">
+
+      <label class="field" for="shop">店名</label>
+      <input type="text" id="shop" maxlength="40" placeholder="例：〇〇商店" autocomplete="off">
+
+      <label class="field" id="themeLabel">デザイン</label>
+      <div class="themes" role="radiogroup" aria-labelledby="themeLabel" id="themes"></div>
+
+      <div class="error" id="error" role="alert"></div>
+    </section>
+  </div>
+
+  <section class="cta-paid" aria-label="クレジットなし版の案内">
+    <h2>クレジットなし＋デザイン追加版</h2>
+    <p>無料版の右下に入る小さいクレジットを消して、デザインも増やした版は <span class="price">¥980</span>（買い切り）でご用意しています。お店の公式投稿にそのまま使いたい方はこちらをどうぞ。</p>
+    <a class="btn btn-gold" href="https://note.com/roi3930/n/n447e4df6f6b6" target="_blank" rel="noopener">クレジットなし版（¥980）を見る</a>
+  </section>
+
+  <section class="card guide" aria-label="ホーム画面への追加方法">
+    <h2>📱 アプリのように使う（iPhone）</h2>
+    <ol>
+      <li>Safariでこのページを開きます。</li>
+      <li>画面下の<strong>共有ボタン</strong>（四角から矢印が出たアイコン）をタップします。</li>
+      <li>メニューを下にスクロールして<strong>「ホーム画面に追加」</strong>をタップします。</li>
+      <li>名前を確認して<strong>「追加」</strong>をタップすると、ホーム画面にアイコンができます。</li>
+    </ol>
+    <p class="small">次回からはアイコンをタップするだけで開けます。Androidの場合はChromeのメニュー（︙）から「ホーム画面に追加」を選んでください。</p>
+  </section>
+
+  <section class="notes" aria-label="ご利用上の注意">
+    <ul>
+      <li>入力した内容はこの端末のブラウザ内だけで処理され、外部のサーバーへ送信されることはありません。店名などの入力は次回のために端末内にのみ保存されます。</li>
+      <li>レビュー文は、実際にいただいた声をそのまま（または意味を変えない範囲で）お使いください。星の数も実際の評価に合わせてください。</li>
+      <li>生成した画像の掲載にあたっては、投稿者の許可や掲載元サービスの規約をご確認ください。</li>
+    </ul>
+  </section>
+
+  <footer>お客様の声カードメーカー（無料版）</footer>
+</div>
+
+<div class="actionbar">
+  <div class="inner">
+    <button type="button" class="btn btn-main" id="downloadBtn">⬇ PNG画像を保存する</button>
+    <div class="saved-msg" id="savedMsg">保存しました。写真アプリ／ダウンロードフォルダをご確認ください。</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var THEMES = [
+    {id:"navy",  name:"ネイビー", bg:"#1e3a5f", bg2:"#2c5282", card:"#ffffff", ink:"#22304a", sub:"#66738a", accent:"#f5b942", pill:"#eef3fa", pillInk:"#1e3a5f", credit:"rgba(255,255,255,.75)"},
+    {id:"sakura",name:"さくら",   bg:"#f7e3e8", bg2:"#f3cfda", card:"#ffffff", ink:"#4a2b36", sub:"#9a7280", accent:"#e8879f", pill:"#fbeef2", pillInk:"#b04a68", credit:"rgba(122,66,84,.65)"},
+    {id:"mint",  name:"ミント",   bg:"#dff2ea", bg2:"#c4e7d8", card:"#ffffff", ink:"#1f4034", sub:"#5f8474", accent:"#2fa37c", pill:"#e9f6f0", pillInk:"#1e7a5c", credit:"rgba(31,84,66,.6)"}
+  ];
+
+  var state = { stars:5, theme:THEMES[0] };
+
+  var els = {
+    review: document.getElementById("review"),
+    reviewer: document.getElementById("reviewer"),
+    shop: document.getElementById("shop"),
+    count: document.getElementById("reviewCount"),
+    stars: document.getElementById("stars"),
+    themes: document.getElementById("themes"),
+    canvas: document.getElementById("preview"),
+    error: document.getElementById("error"),
+    download: document.getElementById("downloadBtn"),
+    share: document.getElementById("shareBtn"),
+    saved: document.getElementById("savedMsg")
+  };
+
+  /* ---------- 星ボタン ---------- */
+  var starBtns = [];
+  for (var i = 1; i <= 5; i++) {
+    (function(n){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "★";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-label", "星" + n + "つ");
+      b.addEventListener("click", function(){
+        state.stars = n;
+        paintStars(); draw(); saveLocal();
+      });
+      els.stars.appendChild(b);
+      starBtns.push(b);
+    })(i);
+  }
+  function paintStars(){
+    starBtns.forEach(function(b, idx){
+      var on = idx < state.stars;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on && idx === state.stars - 1 ? "true" : "false");
+    });
+  }
+
+  /* ---------- テーマボタン ---------- */
+  var themeBtns = [];
+  THEMES.forEach(function(t){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "radio");
+    b.innerHTML = '<span class="dot" style="background:' + t.bg + '"></span>' + t.name;
+    b.addEventListener("click", function(){
+      state.theme = t;
+      paintThemes(); draw(); saveLocal();
+    });
+    els.themes.appendChild(b);
+    themeBtns.push(b);
+  });
+  function paintThemes(){
+    themeBtns.forEach(function(b, idx){
+      var on = THEMES[idx].id === state.theme.id;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+
+  /* ---------- 端末内保存（外部送信なし） ---------- */
+  function saveLocal(){
+    try {
+      localStorage.setItem("voice-card", JSON.stringify({
+        shop: els.shop.value, reviewer: els.reviewer.value,
+        stars: state.stars, themeId: state.theme.id
+      }));
+    } catch(e){}
+  }
+  function loadLocal(){
+    try {
+      var raw = localStorage.getItem("voice-card");
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d.shop) els.shop.value = d.shop;
+      if (d.reviewer) els.reviewer.value = d.reviewer;
+      if (d.stars >= 1 && d.stars <= 5) state.stars = d.stars;
+      THEMES.forEach(function(t){ if (t.id === d.themeId) state.theme = t; });
+    } catch(e){}
+  }
+
+  /* ---------- テキスト折り返し（日本語・禁則つき） ---------- */
+  var NO_LINE_START = "、。．，）」』】!?！？・ー…";
+  function wrapText(ctx, text, maxWidth){
+    var lines = [];
+    text.split(/\n/).forEach(function(para){
+      if (para === "") { lines.push(""); return; }
+      var line = "";
+      for (var i = 0; i < para.length; i++) {
+        var ch = para[i];
+        var test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line !== "") {
+          if (NO_LINE_START.indexOf(ch) !== -1) {
+            line = test; // 句読点などは行頭に置かず前行に付ける
+          } else {
+            lines.push(line);
+            line = ch;
+          }
+        } else {
+          line = test;
+        }
+      }
+      if (line !== "") lines.push(line);
+    });
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  var FONT = '"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif';
+
+  function draw(){
+    var ctx = els.canvas.getContext("2d");
+    var W = 1080, H = 1080, t = state.theme;
+    var review = els.review.value.trim();
+    var reviewer = els.reviewer.value.trim();
+    var shop = els.shop.value.trim();
+
+    /* 背景 */
+    var grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, t.bg);
+    grad.addColorStop(1, t.bg2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 装飾の円 */
+    ctx.save();
+    ctx.globalAlpha = 0.14;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(980, 60, 240, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(40, 1020, 200, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    /* 白カード */
+    var cx = 70, cy = 70, cw = W - 140, ch = H - 140;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.22)";
+    ctx.shadowBlur = 36;
+    ctx.shadowOffsetY = 14;
+    ctx.fillStyle = t.card;
+    roundRect(ctx, cx, cy, cw, ch, 44);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    /* ラベル */
+    var label = "お客様の声";
+    ctx.font = "700 34px " + FONT;
+    var labelW = ctx.measureText(label).width + 64;
+    ctx.fillStyle = t.pill;
+    roundRect(ctx, W/2 - labelW/2, 128, labelW, 62, 31);
+    ctx.fill();
+    ctx.fillStyle = t.pillInk;
+    ctx.fillText(label, W/2, 161);
+
+    /* 星 */
+    var starSize = 64, gap = 14;
+    var totalStarW = starSize * 5 + gap * 4;
+    ctx.font = starSize + "px " + FONT;
+    for (var i = 0; i < 5; i++) {
+      ctx.fillStyle = i < state.stars ? "#f5b942" : "#dde3ec";
+      ctx.fillText("★", W/2 - totalStarW/2 + starSize/2 + i * (starSize + gap), 262);
+    }
+
+    /* 引用符 */
+    ctx.fillStyle = t.accent;
+    ctx.globalAlpha = 0.35;
+    ctx.font = "700 150px Georgia, serif";
+    ctx.fillText("“", W/2, 372);
+    ctx.globalAlpha = 1;
+
+    /* レビュー文（長さに応じて文字サイズ調整） */
+    var bodyText = review || "ここに、実際にいただいた\nお客様の声が入ります。";
+    var maxTextW = cw - 150;
+    var size = bodyText.length <= 40 ? 56
+             : bodyText.length <= 80 ? 50
+             : bodyText.length <= 130 ? 44
+             : bodyText.length <= 200 ? 38 : 33;
+    var lines, lineH;
+    while (true) {
+      ctx.font = "700 " + size + "px " + FONT;
+      lines = wrapText(ctx, bodyText, maxTextW);
+      lineH = size * 1.6;
+      if (lines.length * lineH <= 400 || size <= 26) break;
+      size -= 3;
+    }
+    ctx.fillStyle = review ? t.ink : t.sub;
+    var textTop = 440;
+    var blockH = lines.length * lineH;
+    var startY = textTop + (400 - blockH) / 2 + lineH / 2;
+    lines.forEach(function(line, idx){
+      ctx.fillText(line, W/2, startY + idx * lineH);
+    });
+
+    /* 区切り線 */
+    ctx.strokeStyle = t.accent;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(W/2 - 46, 884);
+    ctx.lineTo(W/2 + 46, 884);
+    ctx.stroke();
+
+    /* 投稿者名 */
+    ctx.fillStyle = t.sub;
+    ctx.font = "500 32px " + FONT;
+    ctx.fillText(reviewer || "購入者様", W/2, 928);
+
+    /* 店名 */
+    ctx.fillStyle = t.ink;
+    var shopText = shop || "店名が入ります";
+    var shopSize = 40;
+    ctx.font = "800 " + shopSize + "px " + FONT;
+    while (ctx.measureText(shopText).width > cw - 140 && shopSize > 22) {
+      shopSize -= 2;
+      ctx.font = "800 " + shopSize + "px " + FONT;
+    }
+    ctx.fillStyle = shop ? t.ink : t.sub;
+    ctx.fillText(shopText, W/2, 982);
+
+    /* 無料版クレジット（小さく右下） */
+    ctx.textAlign = "right";
+    ctx.fillStyle = t.credit;
+    ctx.font = "500 21px " + FONT;
+    ctx.fillText("お客様の声カードメーカーで作成", W - 26, H - 30);
+    ctx.textAlign = "center";
+  }
+
+  /* ---------- 入力イベント ---------- */
+  function onInput(){
+    els.count.textContent = els.review.value.length;
+    hideError();
+    draw();
+    saveLocal();
+  }
+  [els.review, els.reviewer, els.shop].forEach(function(el){
+    el.addEventListener("input", onInput);
+  });
+
+  function showError(msg){
+    els.error.textContent = msg;
+    els.error.classList.add("show");
+  }
+  function hideError(){
+    els.error.classList.remove("show");
+  }
+
+  function validate(){
+    if (!els.review.value.trim()) {
+      showError("レビュー文を入力してください。実際にいただいたお客様の声をそのまま入れてください。");
+      els.review.focus();
+      els.review.scrollIntoView({behavior:"smooth", block:"center"});
+      return false;
+    }
+    if (!els.shop.value.trim()) {
+      showError("店名を入力してください。");
+      els.shop.focus();
+      els.shop.scrollIntoView({behavior:"smooth", block:"center"});
+      return false;
+    }
+    hideError();
+    return true;
+  }
+
+  function fileName(){
+    var d = new Date();
+    var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+    return "voice-card-" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) +
+           "-" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + ".png";
+  }
+
+  function canvasBlob(cb){
+    if (els.canvas.toBlob) {
+      els.canvas.toBlob(cb, "image/png");
+    } else {
+      var data = els.canvas.toDataURL("image/png").split(",")[1];
+      var bin = atob(data), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      cb(new Blob([arr], {type:"image/png"}));
+    }
+  }
+
+  els.download.addEventListener("click", function(){
+    if (!validate()) return;
+    draw();
+    canvasBlob(function(blob){
+      if (!blob) { showError("画像の生成に失敗しました。もう一度お試しください。"); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = fileName();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      els.saved.classList.add("show");
+      setTimeout(function(){ els.saved.classList.remove("show"); }, 5000);
+    });
+  });
+
+  /* 共有（対応端末のみ表示） */
+  if (navigator.canShare && navigator.share) {
+    els.share.classList.add("show");
+    els.share.addEventListener("click", function(){
+      if (!validate()) return;
+      draw();
+      canvasBlob(function(blob){
+        if (!blob) return;
+        var file = new File([blob], fileName(), {type:"image/png"});
+        if (navigator.canShare({files:[file]})) {
+          navigator.share({files:[file], title:"お客様の声カード"}).catch(function(){});
+        } else {
+          showError("この端末では画像の共有に対応していません。「PNG画像を保存する」から保存してください。");
+        }
+      });
+    });
+  }
+
+  /* 初期化 */
+  loadLocal();
+  paintStars();
+  paintThemes();
+  els.count.textContent = els.review.value.length;
+  draw();
+})();
+</script>
+</body>
+</html>

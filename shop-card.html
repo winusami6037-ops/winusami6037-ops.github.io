@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173f35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="名刺メーカー">
+<meta name="description" content="店名・写真・営業時間・住所・電話・Instagramを入れるだけで、スマホ向けのお店の1ページプレビューがその場で作れます。入力内容はサーバーに送信されません。">
+<title>お店の1ページ名刺メーカー｜無料プレビュー</title>
+<style>
+  :root{
+    --ink:#1d2421;
+    --muted:#5d6a64;
+    --paper:#f6f1e7;
+    --card:#fffdf8;
+    --line:#e3dac8;
+    --brand:#173f35;
+    --brand-2:#0f2e27;
+    --accent:#c96f3b;
+    --accent-soft:#f3e2d3;
+    --ok:#1e7a55;
+    --radius:20px;
+    --shadow:0 18px 44px rgba(23,63,53,.14);
+    --preview-accent:#173f35;
+    --preview-accent-2:#2c6e5d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(720px 420px at 110% -80px, rgba(201,111,59,.18), transparent 60%),
+      radial-gradient(640px 460px at -120px 240px, rgba(23,63,53,.14), transparent 60%),
+      var(--paper);
+    line-height:1.65;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+
+  /* ---------- header ---------- */
+  header{padding:34px 0 8px;text-align:center;animation:rise .6s ease both}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+    color:var(--brand);background:#e7efe9;border:1px solid #cfddd3;
+    padding:5px 14px;border-radius:999px;
+  }
+  h1{font-size:clamp(1.7rem,6.4vw,2.7rem);line-height:1.28;margin:16px 0 10px;letter-spacing:.01em}
+  h1 .hl{color:var(--accent);white-space:nowrap}
+  .lead{color:var(--muted);margin:0 auto;max-width:620px;font-size:.98rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+  }
+  .chip svg{width:15px;height:15px;color:var(--ok);flex:none}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;gap:22px;margin-top:24px;align-items:start}
+  @media(min-width:920px){
+    .layout{grid-template-columns:minmax(0,1fr) 400px}
+    .preview-col{position:sticky;top:18px}
+  }
+
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px 18px;animation:rise .6s ease both;
+  }
+  .panel h2{font-size:1.12rem;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  .panel h2 .num{
+    flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;
+    display:grid;place-items:center;font-size:.85rem;font-weight:700;
+  }
+  .panel .sub{color:var(--muted);font-size:.87rem;margin:0 0 16px 38px}
+
+  /* ---------- form ---------- */
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+  label .opt{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:6px}
+  input[type="text"],input[type="tel"],textarea{
+    width:100%;font:inherit;font-size:16px; /* 16px未満だとiPhoneで自動ズームする */
+    padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;appearance:none;
+  }
+  textarea{resize:vertical;min-height:52px}
+  input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,63,53,.16)}
+  .hint{font-size:.8rem;color:var(--muted);margin-top:5px}
+  .grid2{display:grid;gap:14px}
+  @media(min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+
+  .photo-drop{
+    display:flex;align-items:center;gap:14px;border:2px dashed #cbbfa4;border-radius:14px;
+    padding:14px;background:#fbf7ee;cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .photo-drop:active{background:#f4ecdb}
+  .photo-drop:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,63,53,.16)}
+  .photo-thumb{
+    flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#e9e1cf;
+    display:grid;place-items:center;color:#9a8c6c;
+  }
+  .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-thumb svg{width:26px;height:26px}
+  .photo-drop .t1{font-weight:700;font-size:.95rem}
+  .photo-drop .t2{font-size:.8rem;color:var(--muted)}
+  input[type="file"]{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .photo-remove{
+    display:none;margin-top:8px;background:none;border:none;color:#b03a2e;font:inherit;
+    font-size:.85rem;font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline;
+  }
+  .photo-remove.show{display:inline-block}
+
+  .swatches{display:flex;gap:10px}
+  .swatch{
+    width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.15);
+    transition:transform .15s,border-color .15s;
+  }
+  .swatch[aria-checked="true"]{border-color:var(--ink);transform:scale(1.08)}
+  .swatch:focus-visible{outline:3px solid rgba(23,63,53,.4);outline-offset:2px}
+
+  .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-weight:700;font-size:.95rem;border-radius:999px;cursor:pointer;
+    padding:12px 22px;border:1.5px solid transparent;text-decoration:none;
+    transition:transform .12s,opacity .15s;min-height:48px;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(23,63,53,.3)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(201,111,59,.35)}
+
+  .progress{margin-top:18px;background:#f1ead9;border-radius:12px;padding:12px 14px}
+  .progress .row{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700}
+  .bar{height:8px;background:#e0d5ba;border-radius:99px;overflow:hidden;margin-top:7px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:99px;transition:width .35s ease}
+  .progress p{margin:7px 0 0;font-size:.8rem;color:var(--muted)}
+
+  .privacy{
+    display:flex;gap:10px;margin-top:16px;background:#e9f2ec;border:1px solid #cfe0d4;
+    border-radius:12px;padding:12px 14px;font-size:.85rem;color:#27473a;
+  }
+  .privacy svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--ok)}
+
+  /* ---------- preview ---------- */
+  .preview-col{animation:rise .6s .08s ease both}
+  .preview-label{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px;
+    font-weight:700;font-size:.95rem;
+  }
+  .preview-label span{font-weight:500;color:var(--muted);font-size:.8rem}
+  .phone{
+    position:relative;max-width:400px;margin:0 auto;background:#fff;border-radius:34px;
+    border:1px solid #d8cfba;box-shadow:0 26px 60px rgba(29,36,33,.22);overflow:hidden;
+  }
+  @media(min-width:920px){.phone{border-width:10px;border-color:#22281f;border-radius:44px}}
+  .card-hero{position:relative;aspect-ratio:4/3.1;background:linear-gradient(150deg,var(--preview-accent),var(--preview-accent-2));overflow:hidden}
+  .card-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;animation:heroZoom 9s ease-in-out infinite alternate}
+  .card-hero.has-photo img{display:block}
+  .card-hero .pattern{
+    position:absolute;inset:0;opacity:.16;
+    background:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 16px);
+  }
+  .card-hero.has-photo .pattern{display:none}
+  .card-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 30%,rgba(0,0,0,.62))}
+  .hero-text{position:absolute;left:20px;right:20px;bottom:16px;color:#fff;z-index:2}
+  .hero-text .catch{font-size:.85rem;font-weight:600;letter-spacing:.06em;opacity:.94;margin:0 0 2px;min-height:1.2em}
+  .hero-text .shop-name{font-size:1.85rem;font-weight:800;line-height:1.25;margin:0;word-break:break-word;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .sample-badge{
+    position:absolute;top:14px;right:14px;z-index:3;background:rgba(20,26,23,.72);color:#fff;
+    font-size:.72rem;font-weight:700;letter-spacing:.12em;padding:5px 11px;border-radius:999px;
+    backdrop-filter:blur(4px);
+  }
+  .watermark{
+    position:absolute;inset:-40% -20%;z-index:4;pointer-events:none;
+    display:flex;flex-direction:column;justify-content:space-around;transform:rotate(-24deg);
+  }
+  .watermark span{
+    display:block;text-align:center;font-weight:800;letter-spacing:.5em;white-space:nowrap;
+    font-size:1.35rem;color:rgba(255,255,255,.34);text-shadow:0 1px 6px rgba(0,0,0,.25);
+  }
+  .watermark span.dark{color:rgba(23,63,53,.13);text-shadow:none}
+  .card-body{position:relative;padding:18px 20px 22px;background:#fff}
+  .info{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .info li{display:flex;gap:12px;align-items:flex-start;font-size:.94rem}
+  .info .ic{
+    flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--preview-accent);
+  }
+  .info .ic svg{width:18px;height:18px}
+  .info .k{font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--muted);display:block}
+  .info .v{white-space:pre-line;word-break:break-word}
+  .info .v.empty{color:#b3aa94}
+  .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .card-actions .full{grid-column:1/-1}
+  .act{
+    display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;
+    border-radius:14px;font-weight:700;font-size:.93rem;text-decoration:none;padding:10px 8px;
+    border:1.5px solid var(--preview-accent);color:var(--preview-accent);background:#fff;
+    transition:transform .12s,opacity .15s;text-align:center;
+  }
+  .act svg{width:17px;height:17px;flex:none}
+  .act.solid{background:var(--preview-accent);color:#fff}
+  .act:active{transform:scale(.98)}
+  .act.disabled{opacity:.38;pointer-events:none}
+  .card-foot{margin-top:16px;text-align:center;font-size:.74rem;color:#a39a83;letter-spacing:.06em}
+
+  /* ---------- CTA / guide ---------- */
+  .cta{
+    margin-top:22px;background:linear-gradient(150deg,var(--brand),var(--brand-2));color:#fff;
+    border-radius:var(--radius);padding:26px 20px;box-shadow:var(--shadow);animation:rise .6s .12s ease both;
+  }
+  .cta h2{margin:0 0 8px;font-size:1.25rem;line-height:1.45}
+  .cta p{margin:0 0 14px;color:#d8e6de;font-size:.94rem}
+  .price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .price{font-size:2.1rem;font-weight:800;line-height:1}
+  .price small{font-size:.9rem;font-weight:600}
+  .price-note{font-size:.82rem;color:#bcd2c6}
+  .compare{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none;font-size:.9rem}
+  .compare li{display:flex;gap:10px;align-items:flex-start}
+  .compare svg{flex:none;width:18px;height:18px;margin-top:3px;color:#f0b27e}
+  .cta .btn-accent{width:100%;font-size:1.02rem;min-height:54px}
+  .cta .after{margin:10px 0 0;text-align:center;font-size:.8rem;color:#bcd2c6}
+
+  .guide{margin-top:22px}
+  .steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:12px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;font-size:.94rem}
+  .steps li::before{
+    counter-increment:step;content:counter(step);flex:none;width:28px;height:28px;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent);font-weight:800;display:grid;place-items:center;font-size:.88rem;
+  }
+  .steps b{display:block}
+  .steps span{color:var(--muted);font-size:.87rem}
+  .guide .note{margin:14px 0 0;font-size:.83rem;color:var(--muted);background:#f4efe1;border-radius:10px;padding:10px 13px}
+
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.8rem}
+  footer a{color:var(--brand);font-weight:600}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">登録不要・その場でプレビュー</span>
+    <h1>お店の<span class="hl">1ページ名刺</span>メーカー</h1>
+    <p class="lead">店名と写真、営業時間や住所を入れるだけで、スマホで見栄えのいいお店の1ページがその場でできあがります。まずは無料サンプルで、見た目を確かめてください。</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>サーバー送信なし</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>登録・ログイン不要</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>スマホでそのまま</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ===== 入力 ===== -->
+    <div>
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title"><span class="num">1</span>お店の情報を入れる</h2>
+        <p class="sub">入れた内容は右（スマホでは下）のプレビューにすぐ反映されます。</p>
+
+        <form id="shop-form" autocomplete="off">
+          <div class="field">
+            <label for="f-name">店名</label>
+            <input type="text" id="f-name" maxlength="40" placeholder="例：小さな食堂 まる" enterkeyhint="next">
+          </div>
+
+          <div class="field">
+            <label for="f-catch">一言紹介<span class="opt">任意</span></label>
+            <input type="text" id="f-catch" maxlength="40" placeholder="例：地元の野菜を使った日替わり定食" enterkeyhint="next">
+          </div>
+
+          <div class="field">
+            <label id="photo-label">お店の写真1枚<span class="opt">任意</span></label>
+            <label class="photo-drop" for="f-photo">
+              <span class="photo-thumb" id="photo-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+              </span>
+              <span>
+                <span class="t1" id="photo-title">写真を選ぶ</span><br>
+                <span class="t2">外観・店内・一番の商品など。横長の写真が見栄えします。</span>
+              </span>
+            </label>
+            <input type="file" id="f-photo" accept="image/*" aria-labelledby="photo-label">
+            <button type="button" class="photo-remove" id="photo-remove">写真を外す</button>
+            <p class="hint">写真はこのブラウザの中だけで表示されます。どこにもアップロードされません。</p>
+          </div>
+
+          <div class="field">
+            <label for="f-hours">営業時間</label>
+            <textarea id="f-hours" rows="2" maxlength="80" placeholder="例：11:00〜15:00／17:00〜21:00&#10;定休日：火曜日"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f-address">住所</label>
+            <textarea id="f-address" rows="2" maxlength="80" placeholder="例：愛知県名古屋市中区栄1-2-3"></textarea>
+            <p class="hint">住所を入れると、プレビューの「地図で開く」が使えるようになります。</p>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="f-tel">電話番号</label>
+              <input type="tel" id="f-tel" maxlength="20" inputmode="tel" placeholder="例：052-000-0000" enterkeyhint="next">
+            </div>
+            <div class="field">
+              <label for="f-insta">Instagram<span class="opt">任意</span></label>
+              <input type="text" id="f-insta" maxlength="60" placeholder="例：@yourshop" enterkeyhint="done">
+              <p class="hint">ユーザー名だけでも、プロフィールURLの貼り付けでもOKです。</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label id="theme-label">ページの色</label>
+            <div class="swatches" role="radiogroup" aria-labelledby="theme-label">
+              <button type="button" class="swatch" role="radio" aria-checked="true" aria-label="深緑" data-accent="#173f35" data-accent2="#2c6e5d" style="background:linear-gradient(140deg,#173f35,#2c6e5d)"></button>
+              <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="紺" data-accent="#1d3557" data-accent2="#3d6496" style="background:linear-gradient(140deg,#1d3557,#3d6496)"></button>
+              <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="テラコッタ" data-accent="#8c3b1d" data-accent2="#c96f3b" style="background:linear-gradient(140deg,#8c3b1d,#c96f3b)"></button>
+              <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="葡萄色" data-accent="#43264e" data-accent2="#7a4a86" style="background:linear-gradient(140deg,#43264e,#7a4a86)"></button>
+              <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="墨色" data-accent="#26282b" data-accent2="#555a60" style="background:linear-gradient(140deg,#26282b,#555a60)"></button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="btn-sample">見本を入れてみる</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear">入力を消す</button>
+            <a class="btn btn-primary" href="#preview">プレビューを見る</a>
+          </div>
+
+          <div class="progress" aria-live="polite">
+            <div class="row"><span>名刺のできあがり度</span><span id="progress-num">0%</span></div>
+            <div class="bar"><i id="progress-bar"></i></div>
+            <p id="progress-msg">まずは店名を入れてみてください。</p>
+          </div>
+
+          <div class="privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span>入力した情報と写真は、<b>サーバーに送信されず、この画面の中だけ</b>で使われます。ページを閉じると消えます。無料サンプルは保存・公開できません。</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===== ホーム画面追加案内 ===== -->
+      <section class="panel guide" aria-labelledby="guide-title">
+        <h2 id="guide-title"><span class="num">2</span>ホーム画面に追加して、アプリのように開く</h2>
+        <p class="sub">このメーカー自体をホーム画面に置いておくと、次からワンタップで開けます。</p>
+        <ol class="steps">
+          <li><div><b>iPhoneは Safari でこのページを開く</b><span>Instagramなどのアプリ内ブラウザでは追加できないことがあります。その場合はリンクをコピーして Safari に貼ってください。</span></div></li>
+          <li><div><b>画面下の共有ボタン（□に↑）をタップ</b><span>四角から矢印が出ているアイコンです。</span></div></li>
+          <li><div><b>「ホーム画面に追加」を選ぶ</b><span>メニューを下へスクロールすると出てきます。</span></div></li>
+          <li><div><b>右上の「追加」をタップ</b><span>ホーム画面にアイコンができ、次からアプリのように全画面で開けます。</span></div></li>
+        </ol>
+        <p class="note">Androidの場合は、Chromeの右上メニュー（︙）から「ホーム画面に追加」を選んでください。</p>
+      </section>
+    </div>
+
+    <!-- ===== プレビュー＋CTA ===== -->
+    <div class="preview-col" id="preview">
+      <p class="preview-label">プレビュー <span>お客さまのスマホではこう見えます</span></p>
+
+      <div class="phone" role="img" aria-label="お店の1ページ名刺のプレビュー（制作サンプルの透かし入り）">
+        <div class="card-hero" id="card-hero">
+          <div class="pattern" aria-hidden="true"></div>
+          <img id="hero-img" alt="">
+          <div class="shade" aria-hidden="true"></div>
+          <span class="sample-badge">制作サンプル</span>
+          <div class="hero-text">
+            <p class="catch" id="p-catch"></p>
+            <p class="shop-name" id="p-name">あなたのお店</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <ul class="info">
+            <li>
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <span><span class="k">営業時間</span><span class="v empty" id="p-hours">営業時間を入れてください</span></span>
+            </li>
+            <li>
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <span><span class="k">住所</span><span class="v empty" id="p-address">住所を入れてください</span></span>
+            </li>
+            <li>
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+              <span><span class="k">電話</span><span class="v empty" id="p-tel">電話番号を入れてください</span></span>
+            </li>
+          </ul>
+
+          <div class="card-actions">
+            <a class="act solid disabled" id="act-tel" href="#" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              電話する
+            </a>
+            <a class="act disabled" id="act-map" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+              地図で開く
+            </a>
+            <a class="act full disabled" id="act-insta" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+              <span id="act-insta-label">Instagramを見る</span>
+            </a>
+          </div>
+
+          <p class="card-foot">制作サンプル ─ 完成版では透かしは入りません</p>
+        </div>
+
+        <div class="watermark" aria-hidden="true">
+          <span>制作サンプル</span>
+          <span class="dark">制作サンプル</span>
+          <span>制作サンプル</span>
+          <span class="dark">制作サンプル</span>
+        </div>
+      </div>
+
+      <!-- ===== 完成版案内 ===== -->
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">この見た目を、そのまま<br>お店のページにしませんか。</h2>
+        <p>無料サンプルはこの画面だけのプレビューです。完成版は、透かしなしで実際に公開できるホームページとしてお作りします。</p>
+        <div class="price-row">
+          <span class="price">¥30,000<small>（HP制作）</small></span>
+          <span class="price-note">内容・進め方は、まずご相談ください</span>
+        </div>
+        <ul class="compare">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>透かしなし</b>で、そのままお客さまに見せられるページに</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>URLで公開して、InstagramのプロフィールやQRコードから案内できる形に</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>写真・メニュー・電話／地図への導線まで、お店に合わせて相談しながら整えます</span></li>
+        </ul>
+        <a class="btn btn-accent" href="https://winusami6037-ops.github.io/" target="_blank" rel="noopener noreferrer">完成版について問い合わせる</a>
+        <p class="after">問い合わせ先のページが開きます。まずは「名刺メーカーを見た」と一言どうぞ。</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>お店の1ページ名刺メーカー（無料サンプル）／ 入力内容はサーバーに送信されません<br>
+    完成版のご相談は <a href="https://winusami6037-ops.github.io/" target="_blank" rel="noopener noreferrer">こちら</a> から</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  var fields = {
+    name:    $("f-name"),
+    catch:   $("f-catch"),
+    hours:   $("f-hours"),
+    address: $("f-address"),
+    tel:     $("f-tel"),
+    insta:   $("f-insta")
+  };
+  var photoInput = $("f-photo");
+  var photoUrl = null;      // ブラウザ内だけの object URL（送信なし）
+  var hasPhoto = false;
+
+  function setText(el, value, placeholder){
+    var v = (value || "").trim();
+    if (v) {
+      el.textContent = v;
+      el.classList.remove("empty");
+    } else {
+      el.textContent = placeholder;
+      el.classList.add("empty");
+    }
+    return !!v;
+  }
+
+  function setAction(el, href, enabled){
+    if (enabled && href) {
+      el.href = href;
+      el.classList.remove("disabled");
+      el.removeAttribute("aria-disabled");
+    } else {
+      el.href = "#";
+      el.classList.add("disabled");
+      el.setAttribute("aria-disabled", "true");
+    }
+  }
+
+  // Instagram: "@name" / "name" / プロフィールURL のどれでも受け付ける
+  function instaHandle(raw){
+    var v = (raw || "").trim();
+    if (!v) return "";
+    var m = v.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+    if (m) v = m[1];
+    v = v.replace(/^@+/, "").replace(/\/+$/, "");
+    return /^[A-Za-z0-9._]{1,30}$/.test(v) ? v : "";
+  }
+
+  function update(){
+    var name = fields.name.value.trim();
+    $("p-name").textContent = name || "あなたのお店";
+    $("p-catch").textContent = fields.catch.value.trim();
+
+    var hasHours   = setText($("p-hours"),   fields.hours.value,   "営業時間を入れてください");
+    var hasAddress = setText($("p-address"), fields.address.value, "住所を入れてください");
+    var hasTel     = setText($("p-tel"),     fields.tel.value,     "電話番号を入れてください");
+
+    var telDigits = fields.tel.value.replace(/[^\d+]/g, "");
+    setAction($("act-tel"), "tel:" + telDigits, telDigits.replace(/\D/g, "").length >= 9);
+
+    var addr = fields.address.value.trim().replace(/\s+/g, " ");
+    setAction($("act-map"),
+      "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr),
+      !!addr);
+
+    var handle = instaHandle(fields.insta.value);
+    setAction($("act-insta"), "https://www.instagram.com/" + handle + "/", !!handle);
+    $("act-insta-label").textContent = handle ? "@" + handle + " を見る" : "Instagramを見る";
+
+    // できあがり度（店名・写真・営業時間・住所・電話・Instagram）
+    var checks = [
+      { done: !!name,     msg: "まずは店名を入れてみてください。" },
+      { done: hasPhoto,   msg: "お店の写真を入れると、一気に見栄えします。" },
+      { done: hasHours,   msg: "営業時間を入れると、お客さまが来店を決めやすくなります。" },
+      { done: hasAddress, msg: "住所を入れると「地図で開く」が使えるようになります。" },
+      { done: hasTel,     msg: "電話番号を入れると「電話する」ボタンが使えるようになります。" },
+      { done: !!handle,   msg: "Instagramを入れると、投稿への導線ができます。" }
+    ];
+    var doneCount = checks.filter(function(c){ return c.done; }).length;
+    var pct = Math.round(doneCount / checks.length * 100);
+    $("progress-bar").style.width = pct + "%";
+    $("progress-num").textContent = pct + "%";
+    var next = checks.filter(function(c){ return !c.done; })[0];
+    $("progress-msg").textContent = next
+      ? next.msg
+      : "全部入りました。この見た目のまま公開したい場合は、下の完成版をご覧ください。";
+  }
+
+  Object.keys(fields).forEach(function(k){
+    fields[k].addEventListener("input", update);
+  });
+
+  // 写真：ブラウザ内プレビューのみ（アップロードなし）
+  photoInput.addEventListener("change", function(){
+    var file = photoInput.files && photoInput.files[0];
+    if (!file) return;
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = URL.createObjectURL(file);
+    hasPhoto = true;
+
+    var hero = $("hero-img");
+    hero.src = photoUrl;
+    $("card-hero").classList.add("has-photo");
+
+    var thumb = $("photo-thumb");
+    thumb.textContent = "";
+    var t = document.createElement("img");
+    t.src = photoUrl;
+    t.alt = "";
+    thumb.appendChild(t);
+
+    $("photo-title").textContent = "写真を変更する";
+    $("photo-remove").classList.add("show");
+    update();
+  });
+
+  $("photo-remove").addEventListener("click", function(){
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = null;
+    hasPhoto = false;
+    photoInput.value = "";
+    $("hero-img").removeAttribute("src");
+    $("card-hero").classList.remove("has-photo");
+    $("photo-thumb").innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 15-4.5-4.5L6 21"/></svg>';
+    $("photo-title").textContent = "写真を選ぶ";
+    this.classList.remove("show");
+    update();
+  });
+
+  // 色テーマ
+  var swatches = document.querySelectorAll(".swatch");
+  swatches.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      swatches.forEach(function(b){ b.setAttribute("aria-checked", "false"); });
+      btn.setAttribute("aria-checked", "true");
+      document.documentElement.style.setProperty("--preview-accent", btn.dataset.accent);
+      document.documentElement.style.setProperty("--preview-accent-2", btn.dataset.accent2);
+    });
+  });
+
+  // 見本（架空のお店）
+  $("btn-sample").addEventListener("click", function(){
+    fields.name.value    = "小さな食堂 まる";
+    fields.catch.value   = "地元の野菜を使った日替わり定食";
+    fields.hours.value   = "11:00〜15:00／17:00〜21:00\n定休日：火曜日";
+    fields.address.value = "愛知県名古屋市中区栄1-2-3";
+    fields.tel.value     = "052-000-0000";
+    fields.insta.value   = "@maru_shokudo";
+    update();
+    document.getElementById("preview").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("btn-clear").addEventListener("click", function(){
+    Object.keys(fields).forEach(function(k){ fields[k].value = ""; });
+    if (hasPhoto) $("photo-remove").click();
+    update();
+    fields.name.focus();
+  });
+
+  // 無効ボタンのクリックでページ上部へ飛ばないようにする
+  document.querySelectorAll(".act").forEach(function(a){
+    a.addEventListener("click", function(e){
+      if (a.classList.contains("disabled")) e.preventDefault();
+    });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
