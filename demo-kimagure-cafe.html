@@ -68,6 +68,16 @@ footer .btn{border-color:var(--kami);color:var(--kami);margin-top:18px}
 .shoji{display:none}
 .js .fade{opacity:1;transform:none}
 }
+@media(max-width:768px){
+:root{--dock:calc(64px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:var(--dock)}
+.hero{height:calc(100vh - var(--dock) - var(--strip,0px));height:calc(100svh - var(--dock) - var(--strip,0px));min-height:480px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;height:var(--dock);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--dock-bg);border-top:2px solid var(--dock-line)}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;color:var(--dock-fg);font:700 16px/1.2 "Hiragino Sans","Yu Gothic",sans-serif;text-decoration:none}
+.dock a+a{border-left:1px solid var(--dock-line)}
+}
+@media(min-width:769px){.dock{display:none}}
+:root{--dock-bg:#211a13;--dock-fg:#f3ead9;--dock-line:#7a5c3e;--strip:84px} .info-strip{min-height:84px;display:flex;flex-direction:column;justify-content:center;padding:10px 12px;text-align:center;background:var(--kami);font-size:13px;line-height:1.7;border-bottom:3px double var(--cha)} .info-strip br{display:none} .info-strip b{font-size:16px} .sun{margin-top:10px;font-size:15px}
 </style>
 </head>
 <body>
@@ -78,6 +88,7 @@ footer .btn{border-color:var(--kami);color:var(--kami);margin-top:18px}
   <h1 class="name v">きまぐれ<span>kimagure café</span></h1>
   <p class="line">古民家の、<br>ふわとろ時間。</p>
 </header>
+<p class="info-strip"><b>火〜日 11:00–13:00／14:00–17:00</b><br>月曜定休（隔週日曜・祝日休）・江南駅徒歩約12分</p>
 <main>
   <section class="intro fade">
     <h2 class="v">古民家DIYカフェ</h2>
@@ -111,6 +122,7 @@ footer .btn{border-color:var(--kami);color:var(--kami);margin-top:18px}
       <div><span>午後</span><b>14:00–17:00</b></div>
     </div>
     <p class="rest">火〜日曜営業<br>定休日：<b>月曜・隔週日曜・祝日</b></p>
+    <p class="sun"><a href="https://www.instagram.com/kimagurecafe916/" target="_blank" rel="noopener">日曜の営業はInstagramでご確認ください</a></p>
   </section>
   <section class="way fade">
     <h2>道順</h2>
@@ -128,6 +140,7 @@ footer .btn{border-color:var(--kami);color:var(--kami);margin-top:18px}
   <p>ご相談はInstagramのDMへ</p>
   <a class="btn" href="https://www.instagram.com/kimagurecafe916/" target="_blank" rel="noopener">InstagramのDMで相談する</a>
 </footer>
+<nav class="dock" aria-label="お店への連絡"><a href="tel:0587585772">電話</a><a href="https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E6%B1%9F%E5%8D%97%E5%B8%82%E5%B0%BE%E5%B4%8E%E7%94%BA%E4%B8%8A%E7%94%B054%E7%95%AA%E5%9C%B0" target="_blank" rel="noopener">地図</a><a href="https://www.instagram.com/kimagurecafe916/" target="_blank" rel="noopener">Instagram</a></nav>
 <script>
 if('IntersectionObserver' in window){
   document.documentElement.classList.add('js');
