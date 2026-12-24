@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はらかふぇ｜稲沢市のモーニング・ランチ・手作りスイーツ</title>
+<meta name="description" content="愛知県稲沢市日下部北町のはらかふぇ。モーニング7:00–11:00、ランチ11:30–14:00。キッズルームがあり、子ども連れでも食事しやすいカフェです。月曜定休。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="はらかふぇ｜稲沢市">
+<meta property="og:description" content="朝7時からのモーニング、昼はランチ、午後は手作りスイーツ。キッズルームのある、家族で過ごしやすい稲沢市のカフェ。">
+<meta property="og:image" content="https://lh3.ggpht.com/p/AF1QipMKnDxNOqoTG9MoYQvVQu0TX7VzHkqbZppuykiL=s1024">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"はらかふぇ","telephone":"0587-81-4343","address":{"@type":"PostalAddress","addressRegion":"愛知県","addressLocality":"稲沢市","streetAddress":"日下部北町3丁目21-2","addressCountry":"JP"},"openingHours":"Tu-Su 07:00-16:00","sameAs":["https://www.instagram.com/haracafe61/"]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:#3d2c1e;background:#fff8ec;line-height:1.8}
+img{max-width:100%;display:block}
+a{color:inherit}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#5b4632}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slowzoom 18s ease-out forwards;will-change:transform}
+@keyframes slowzoom{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,12,.78) 0%,rgba(43,26,12,.28) 46%,rgba(43,26,12,.05) 72%)}
+.hero-copy{position:relative;z-index:2;width:min(1120px,100%);margin:0 auto;padding:0 22px 56px;color:#fff}
+.hero-kicker{display:inline-block;background:#f4a259;color:#3d2208;font-weight:800;letter-spacing:.14em;font-size:.82rem;padding:.35em 1em;border-radius:999px;animation:rise .9s .15s both}
+.hero h1{font-size:clamp(4.2rem,17vw,10.5rem);line-height:1.02;letter-spacing:.02em;font-weight:900;text-shadow:0 6px 34px rgba(0,0,0,.45);animation:rise 1s .3s both}
+.hero-lead{font-size:clamp(1.15rem,3.4vw,1.7rem);font-weight:700;margin-top:.4em;animation:rise 1s .5s both}
+.hero-meta{margin-top:1.1em;display:flex;flex-wrap:wrap;gap:.6em;animation:rise 1s .7s both}
+.hero-meta span{background:rgba(255,255,255,.92);color:#5a3a17;font-weight:800;padding:.4em 1em;border-radius:999px;font-size:.95rem}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+/* day timeline */
+.day{width:min(1120px,100%);margin:0 auto;padding:84px 22px 30px}
+.day-head{text-align:center;margin-bottom:44px}
+.day-head small{letter-spacing:.35em;color:#c46a1b;font-weight:800}
+.day-head h2{font-size:clamp(1.9rem,5.5vw,3.1rem);line-height:1.35}
+.day-head p{color:#7a5c3d;margin-top:.6em}
+.timeline{position:relative;display:grid;gap:26px}
+.timeline::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:4px;border-radius:4px;background:repeating-linear-gradient(#f0b26b 0 10px,transparent 10px 18px)}
+.slot{position:relative;display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.clock{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:.8rem;text-align:center;line-height:1.15;box-shadow:0 8px 20px rgba(120,70,20,.25)}
+.slot:nth-child(1) .clock{background:#f4a259}.slot:nth-child(2) .clock{background:#e76f51}.slot:nth-child(3) .clock{background:#bc6c25}
+.card{background:#fff;border-radius:26px;padding:28px;box-shadow:0 14px 36px rgba(120,70,20,.12);border:1px solid #f3e2c7}
+.card h3{font-size:clamp(1.4rem,4vw,2rem);line-height:1.3}
+.card .time{color:#c46a1b;font-weight:900;letter-spacing:.06em}
+.card p{color:#6b4e30;margin-top:.4em}
+.menu-names{list-style:none;display:flex;flex-wrap:wrap;gap:.55em;margin-top:1em}
+.menu-names li{background:#fff3df;border:1.5px solid #f0cf9f;color:#7c4a12;font-weight:800;border-radius:999px;padding:.35em 1em}
+/* kids + photos */
+.kids{width:min(1120px,100%);margin:40px auto;padding:0 22px}
+.kids-inner{background:#fef0d8;border:2px dashed #eda85c;border-radius:32px;padding:clamp(28px,6vw,52px);text-align:center}
+.kids h2{font-size:clamp(1.8rem,5vw,2.7rem)}
+.kids p{max-width:640px;margin:.7em auto 0;color:#6b4e30}
+.photos{width:min(1120px,100%);margin:0 auto;padding:30px 22px 80px;display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.photos figure{border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(120,70,20,.16)}
+.photos img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .8s ease}
+.photos figure:hover img{transform:scale(1.05)}
+.photos figure:first-child{grid-row:span 2}
+.photos figure:first-child img{aspect-ratio:auto;min-height:100%}
+/* access */
+.access{background:#3d2c1e;color:#fdf3e3}
+.access-inner{width:min(1120px,100%);margin:0 auto;padding:76px 22px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.access h2{font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:.5em}
+.access dl{display:grid;grid-template-columns:auto 1fr;gap:.55em 1.4em}
+.access dt{color:#f4a259;font-weight:900;white-space:nowrap}
+.access .note{color:#e8d3b3;font-size:.92rem;margin-top:1em}
+.actions{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:900;border-radius:999px;padding:1em 1.4em;font-size:1.05rem;transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-3px)}
+.btn-tel{background:#f4a259;color:#3d2208;box-shadow:0 12px 26px rgba(244,162,89,.35)}
+.btn-map{background:#fff;color:#3d2c1e}
+.btn-ig{background:transparent;color:#fdf3e3;border:2px solid #f4a259}
+/* proposal band */
+.proposal{background:#fff;border-top:6px solid #f4a259}
+.proposal-inner{width:min(880px,100%);margin:0 auto;padding:56px 22px 64px;text-align:center}
+.proposal small{letter-spacing:.3em;color:#c46a1b;font-weight:800}
+.proposal h2{font-size:clamp(1.5rem,4.5vw,2.2rem);margin:.4em 0}
+.proposal p{color:#6b4e30}
+.proposal .price{font-size:1.25rem;font-weight:900;color:#3d2c1e;margin-top:1em}
+.proposal .btn{display:inline-block;margin-top:1.2em;background:#e76f51;color:#fff;padding:1em 2.2em;box-shadow:0 12px 26px rgba(231,111,81,.35)}
+footer{background:#2b1d11;color:#cbb493;text-align:center;padding:26px 18px;font-size:.9rem}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:720px){
+ .access-inner{grid-template-columns:1fr}
+ .photos{grid-template-columns:1fr}
+ .photos figure:first-child img{aspect-ratio:4/3}
+ .card{padding:22px}
+ .slot{grid-template-columns:48px 1fr;gap:12px}
+ .clock{width:48px;height:48px;font-size:.72rem}
+ .timeline::before{left:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-img" src="https://lh3.ggpht.com/p/AF1QipMKnDxNOqoTG9MoYQvVQu0TX7VzHkqbZppuykiL=s1024" alt="はらかふぇの店内">
+  <div class="hero-copy">
+    <span class="hero-kicker">稲沢市・日下部北町</span>
+    <h1>はらかふぇ</h1>
+    <p class="hero-lead">朝も、昼も、午後も。<br>家族みんなで、ほっとひと息。</p>
+    <div class="hero-meta">
+      <span>7:00–16:00</span><span>キッズルームあり</span><span>月曜定休</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="day">
+  <div class="day-head reveal">
+    <small>A DAY AT HARA CAFE</small>
+    <h2>一日の流れで、<br>楽しみ方が変わるお店。</h2>
+    <p>朝のモーニングから午後のスイーツまで、その時間に合わせた過ごし方をどうぞ。</p>
+  </div>
+
+  <div class="timeline">
+    <article class="slot reveal">
+      <div class="clock">7:00</div>
+      <div class="card">
+        <p class="time">モーニング 7:00–11:00</p>
+        <h3>朝は、トーストでゆっくり始める。</h3>
+        <p>一日の始まりに、モーニングトーストセットを。お子さま連れでも、朝の時間を落ち着いて過ごせます。</p>
+        <ul class="menu-names"><li>モーニングトーストセット</li><li>ホットサンド</li></ul>
+      </div>
+    </article>
+
+    <article class="slot reveal">
+      <div class="clock">11:30</div>
+      <div class="card">
+        <p class="time">ランチ 11:30–14:00</p>
+        <h3>昼は、しっかり食べられるランチを。</h3>
+        <p>グラタンやチキン南蛮、プレートランチなど、家族それぞれの好みに合わせて選べる昼の時間です。</p>
+        <ul class="menu-names"><li>グラタン</li><li>チキン南蛮</li><li>プレートランチ</li><li>ホットサンド</li></ul>
+      </div>
+    </article>
+
+    <article class="slot reveal">
+      <div class="clock">14:00</div>
+      <div class="card">
+        <p class="time">手作りスイーツ 14:00–16:00</p>
+        <h3>午後は、甘いものとおしゃべりの時間。</h3>
+        <p>ランチのあとのひと息にも、おやつの時間にも。16:00まで、午後のくつろぎをどうぞ。</p>
+        <ul class="menu-names"><li>ホットサンド</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="kids reveal">
+  <div class="kids-inner">
+    <h2>キッズルームがあるから、<br>子ども連れでも食事しやすい。</h2>
+    <p>はらかふぇにはキッズルームがあります。小さなお子さまがいるご家族にも、食事の時間を楽しんでもらえるお店として紹介されています。</p>
+  </div>
+</section>
+
+<section class="photos" aria-label="お店の写真">
+  <figure class="reveal"><img src="https://cafesnap.me/cafe-app/ontributions/b3f02f633a3b6c1bd622e503fd2c146a/17043084775e77616e795cf_user.jpg" alt="はらかふぇの外観" loading="lazy"></figure>
+  <figure class="reveal"><img src="https://pds.exblog.jp/pds/1/202411/18/20/c0227720_23080388.jpg" alt="はらかふぇの店構え" loading="lazy"></figure>
+  <figure class="reveal"><img src="https://stat.ameba.jp/user_images/20211003/16/rikundayon/c9/1e/j/o1080081015010312551.jpg?caw=800" alt="はらかふぇの建物" loading="lazy"></figure>
+</section>
+
+<section class="access">
+  <div class="access-inner">
+    <div class="reveal">
+      <h2>お店のご案内</h2>
+      <dl>
+        <dt>店名</dt><dd>はらかふぇ</dd>
+        <dt>住所</dt><dd>愛知県稲沢市日下部北町3丁目21-2</dd>
+        <dt>電話</dt><dd><a href="tel:0587814343">0587-81-4343</a></dd>
+        <dt>営業時間</dt><dd>7:00–16:00<br>モーニング 7:00–11:00／ランチ 11:30–14:00</dd>
+        <dt>定休日</dt><dd>月曜定休</dd>
+      </dl>
+      <p class="note">最新の営業時間はInstagramでご確認ください。</p>
+    </div>
+    <div class="actions reveal">
+      <a class="btn btn-tel" href="tel:0587814343">電話する 0587-81-4343</a>
+      <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%A8%B2%E6%B2%A2%E5%B8%82%E6%97%A5%E4%B8%8B%E9%83%A8%E5%8C%97%E7%94%BA3%E4%B8%81%E7%9B%AE21-2+%E3%81%AF%E3%82%89%E3%81%8B%E3%81%B5%E3%81%87" target="_blank" rel="noopener">Googleマップで場所を見る</a>
+      <a class="btn btn-ig" href="https://www.instagram.com/haracafe61/" target="_blank" rel="noopener">Instagram @haracafe61</a>
+    </div>
+  </div>
+</section>
+
+<section class="proposal">
+  <div class="proposal-inner reveal">
+    <small>FOR THE OWNER</small>
+    <h2>このページは、ホームページの提案用デモです。</h2>
+    <p>知人の小料理屋のサイト（<a href="https://chiwa0519.com" target="_blank" rel="noopener">chiwa0519.com</a>）を実際に公開・運用しています。お店の写真や営業時間を載せた、スマホで見やすい1ページのホームページをお作りします。</p>
+    <p class="price">本制作 ¥30,000</p>
+    <a class="btn" href="https://www.instagram.com/chaoandruca/" target="_blank" rel="noopener">相談はInstagram DMへ（@chaoandruca）</a>
+  </div>
+</section>
+</main>
+
+<footer>はらかふぇ｜愛知県稲沢市日下部北町3丁目21-2｜0587-81-4343</footer>
+
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
