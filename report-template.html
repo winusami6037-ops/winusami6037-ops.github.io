@@ -1,0 +1,128 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>雨漏り散水調査報告書テンプレート</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#eef2f5;color:#16212b}
+header{background:#123a5c;color:#fff;padding:16px}header h1{margin:0;font-size:20px}header p{margin:6px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:1100px;margin:auto;padding:14px}.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #0001}
+h2{font-size:17px;border-left:5px solid #1976d2;padding-left:10px}label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #b8c4ce;border-radius:9px;font-size:16px;background:#fff}textarea{min-height:76px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+button{border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer}.primary{background:#1976d2;color:#fff}.sub{background:#e3edf5;color:#123a5c}.danger{background:#fde8e8;color:#a11}.actions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;padding:12px;border-radius:14px;box-shadow:0 -2px 12px #0002}
+.spot{border:2px solid #d5e2ec;border-radius:14px;padding:14px;margin:14px 0}.spothead{display:flex;justify-content:space-between;align-items:center}.spothead b{font-size:17px}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px dashed #9db4c5;border-radius:10px;background:#f5f8fa;display:none;margin-top:8px}
+.note{font-size:13px;color:#526675;line-height:1.6}
+#preview{display:none;background:#fff;margin:20px auto;max-width:210mm}
+.page{width:210mm;min-height:296mm;padding:18mm 16mm;margin:0 auto 10mm;background:#fff;box-shadow:0 2px 12px #0003;page-break-after:always;position:relative}
+.cover{text-align:center;padding-top:45mm}.cover .date{text-align:right;font-size:16px}.cover h1{font-size:30px;line-height:1.6;margin:45mm 0 10mm}.cover .subt{font-size:20px;text-decoration:underline}
+.ptitle{font-size:22px;font-weight:800;text-decoration:underline;margin-bottom:8mm}.meta{font-size:15px;line-height:1.8;white-space:pre-wrap}
+.frame{border:1.5px solid #333;padding:5mm;margin:5mm 0}.frame img{width:100%;max-height:105mm;object-fit:contain;background:#eee}
+.empty{height:80mm;display:flex;align-items:center;justify-content:center;color:#777;background:#f3f3f3;border:1px dashed #999}
+.result{font-size:19px;font-weight:800}.leak{color:#c62828}.noleak{color:#1565c0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #333;padding:3mm;vertical-align:top;text-align:left}th{width:28mm;background:#eef4f8}
+.pnum{position:absolute;bottom:10mm;right:16mm;color:#555}
+@media print{body{background:#fff}header,.wrap{display:none!important}#preview{display:block;margin:0}.page{box-shadow:none;margin:0;width:auto;min-height:auto;height:296mm}@page{size:A4;margin:0}}
+</style></head><body>
+<header><h1>雨漏り散水調査報告書テンプレート</h1><p>入力内容と写真はこの端末のブラウザ内だけで処理され、サーバーへ送信されません。</p></header>
+<div class="wrap">
+<section class="card"><h2>1. 基本情報</h2><div class="grid">
+<div><label>作成日</label><input id="created" value="2026年8月7日"></div>
+<div><label>物件名</label><input id="property" value="中日美容専門学校　様"></div>
+<div><label>所在地</label><input id="address" value="愛知県名古屋市中村区名駅南4丁目11‐10"></div>
+<div><label>建物構造</label><input id="structure" value="RC造"></div>
+<div><label>調査年月日</label><input id="surveyDate" value="2026年8月3日・4日　2日間"></div>
+<div><label>漏水箇所</label><input id="leakPlace" value="9階　ホール　天井"></div>
+</div>
+<label>背景・調査範囲</label><textarea id="background">9階ホール　窓上部　天井より漏水。漏水箇所の上部である屋上（北西～北東にかけて）を中心とした調査を実施する。</textarea>
+<label>調査方法</label><textarea id="method">・散水調査　・赤外線カメラ診断　・目視調査</textarea>
+<label>漏水箇所の説明</label><textarea id="leakDesc">9階ホール窓上天井から漏水するとのお話を伺い、調査を実施致しました。</textarea>
+<label>表紙・漏水箇所写真</label><input type="file" accept="image/*" onchange="setPhoto(this,'coverPhoto')"><img id="coverPhoto" class="photo">
+</section>
+
+<section class="card"><h2>2. 懸念箇所（散水記録）</h2><p class="note">箇所は追加・削除できます。写真はスマホの写真から選べます。</p><div id="spots"></div>
+<button class="sub" onclick="addSpot()">＋ 懸念箇所を追加</button></section>
+
+<section class="card"><h2>3. 見解</h2>
+<label>漏水箇所に対する見解（箇所ごと）</label><textarea id="opinion" style="min-height:150px">【アルミ支柱】
+アルミ支柱の内部に発泡剤と樹脂を注入し内部に雨水が浸入しない状態をつくり、更に表面からの浸入もさせない為の2重処置を施す必要があります。
+
+【防水層　立上りクラック】
+立上りに走っているクラックはコンクリート深くまで走っていると判断致します。Uカットし厚みのある防水処置が必要です。</textarea>
+<label>最終見解</label><textarea id="finalOpinion" style="min-height:180px">今回の調査により施工不良と経年劣化による複数雨漏りと判断いたします。
+立上りのクラックやALC壁のコーキングなどは経年劣化により発生した雨漏りと判断いたします。現在発生しているクラック箇所はもとより別箇所にも今後も発生すると想定した防水処置が必要と考えます。
+アルミ支柱からの漏水は建設時に雨水が浸入してしまう可能性を想定できず内部に雨仕舞の処置ができていないことが要因といえます。同時に設置したアルミ支柱も浸入しやすい構造となっております。
+表面から浸入させない処置と、もし表面が劣化した際に雨水が浸入しても内部で止める2重の対策処置をご提案致します。</textarea>
+</section>
+
+<section class="card"><h2>4. 調査会社</h2><div class="grid">
+<div><label>調査会社</label><input id="company" value="雨漏り110番　名古屋北店"></div>
+<div><label>会社所在地</label><input id="companyAddress" value="名古屋市北区五反田町141"></div>
+<div><label>調査人</label><input id="inspector" value="雨漏り診断士　齋藤　亨"></div>
+<div><label>診断士登録番号</label><input id="regNo" value="26-0032"></div>
+</div></section>
+
+<div class="actions"><button class="primary" onclick="build(true)">報告書プレビューを作る</button><button class="sub" onclick="build(false);window.print()">PDF保存・印刷</button></div>
+<p class="note">PDF保存：ボタンを押す→印刷画面で「PDFとして保存」を選ぶ。iPhoneは共有ボタンから「プリント」→プレビューを拡大→共有で保存できます。</p>
+</div>
+<main id="preview"></main>
+<script>
+const circled=['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬','⑭','⑮'];
+let spots=[
+['屋上　パネル','パネルからの浸入による漏水を懸念し散水を行いました。','8月3日 9時33分～10時33分　60分間','漏水なし','','',''],
+['屋上　ALC取合い・アルミ支柱北西角','各所から吹き込みによる浸入を懸念し散水を行いました。','8月3日 10時36分～10時48分　12分間','漏水あり','9階　ホール　天井（左側）','赤外線画像・目視','天井のパネルジョイントに散水前には無かった赤外線反応を確認し、目視でも水が垂れ落ちる状況を確認しました。'],
+['屋上　立上りクラック部','防水層立上りクラック部から浸入による漏水を懸念し散水を行いました。','8月3日 13時25分～13時49分　24分間','懸念箇所②付近で漏水あり','','',''],
+['屋上　懸念箇所③下　平場','前箇所の真下、平場からの浸入による漏水を懸念し散水を行いました。','8月3日 14時55分～15時45分　50分間','漏水なし','','',''],
+['屋上　アルミ支柱　北西角から6.7本目','アルミ支柱から浸入による漏水を懸念し散水を行いました。','8月4日 9時05分～9時15分　10分間','漏水あり','9階　ホール　天井（中央）','目視','散水位置直下から水が垂れ落ちる状況を確認しました。'],
+['屋上　アルミ支柱　北西角から9.10本目','アルミ支柱から浸入による漏水を懸念し散水を行いました。','8月4日 9時19分～10時19分　60分間','漏水なし','','',''],
+['屋上　アルミ支柱　北西角から11.12本目','アルミ支柱から浸入による漏水を懸念し散水を行いました。','8月4日 10時42分～10時52分　10分間','漏水あり','9階　ホール　天井（右側）','目視','散水位置直下から水が垂れ落ちる状況を確認しました。'],
+['屋上　ALC取合い・アルミ支柱　北東角','各所から吹き込みによる浸入を懸念し散水を行いました。','8月4日 10時56分～11時36分　40分間','漏水あり','9階　ホール　天井（右側）','赤外線画像・目視','天井のパネルジョイントに散水前には無かった赤外線反応を確認し、目視でも水が垂れ落ちる状況を確認しました。※少量の漏水あり']
+].map(a=>({place:a[0],reason:a[1],time:a[2],result:a[3],resultPlace:a[4],confirm:a[5],finding:a[6],photo:'',resultPhoto:''}));
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+function renderSpots(){
+ document.getElementById('spots').innerHTML=spots.map((s,i)=>`<div class="spot">
+ <div class="spothead"><b>懸念箇所${circled[i]||i+1}</b><button class="danger" onclick="removeSpot(${i})">削除</button></div>
+ <label>場所</label><input value="${esc(s.place)}" oninput="spots[${i}].place=this.value">
+ <label>懸念理由</label><textarea oninput="spots[${i}].reason=this.value">${esc(s.reason)}</textarea>
+ <div class="grid"><div><label>散水日時・時間</label><input value="${esc(s.time)}" oninput="spots[${i}].time=this.value"></div>
+ <div><label>結果</label><select onchange="spots[${i}].result=this.value">
+ ${['漏水あり','漏水なし','少量の漏水あり','懸念箇所②付近で漏水あり'].map(v=>`<option ${s.result===v?'selected':''}>${v}</option>`).join('')}
+ </select></div></div>
+ <label>散水写真</label><input type="file" accept="image/*" onchange="spotPhoto(this,${i},'photo')">${s.photo?`<img class="photo" style="display:block" src="${s.photo}">`:''}
+ <label>結果確認場所（漏水ありの場合）</label><input value="${esc(s.resultPlace)}" oninput="spots[${i}].resultPlace=this.value">
+ <label>確認方法</label><select onchange="spots[${i}].confirm=this.value"><option value="">なし</option>${['赤外線画像','目視','赤外線画像・目視'].map(v=>`<option ${s.confirm===v?'selected':''}>${v}</option>`).join('')}</select>
+ <label>結果写真（赤外線・目視）</label><input type="file" accept="image/*" onchange="spotPhoto(this,${i},'resultPhoto')">${s.resultPhoto?`<img class="photo" style="display:block" src="${s.resultPhoto}">`:''}
+ <label>所見文</label><textarea oninput="spots[${i}].finding=this.value">${esc(s.finding)}</textarea></div>`).join('');
+}
+function addSpot(){spots.push({place:'',reason:'浸入による漏水を懸念し散水を行いました。',time:'',result:'漏水なし',resultPlace:'',confirm:'',finding:'',photo:'',resultPhoto:''});renderSpots()}
+function removeSpot(i){if(confirm('この懸念箇所を削除しますか？')){spots.splice(i,1);renderSpots()}}
+function readFile(input,cb){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
+function setPhoto(input,id){readFile(input,src=>{const img=document.getElementById(id);img.src=src;img.style.display='block'})}
+function spotPhoto(input,i,key){readFile(input,src=>{spots[i][key]=src;renderSpots()})}
+const val=id=>document.getElementById(id).value;
+function imgOrEmpty(src,label){return src?`<img src="${src}">`:`<div class="empty">${label}</div>`}
+function build(scroll){
+ const total=3+spots.length+(spots.filter(s=>s.resultPlace||s.finding||s.resultPhoto).length)+2;let p=1;
+ let h=`<section class="page cover"><div class="date">作成日：${esc(val('created'))}</div><h1>${esc(val('property'))}<br>雨漏り診断　調査報告書</h1><div class="subt">散水調査　報告書</div><div class="pnum">${p++} / ${total} ページ</div></section>`;
+ const cover=document.getElementById('coverPhoto').src;
+ h+=`<section class="page"><div class="ptitle">${esc(val('property'))}　散水調査　報告書</div><div class="meta">調査日：${esc(val('surveyDate'))}\n${esc(val('property'))}\n${esc(val('address'))}\n\n${esc(val('leakPlace'))}より漏水の可能性があり、以下の調査を行いました。\n${esc(val('method'))}</div><div class="frame">${imgOrEmpty(cover.startsWith('data:')?cover:'','漏水箇所写真')}</div><h2>漏水箇所　${esc(val('leakPlace'))}</h2><div class="meta">${nl(val('leakDesc'))}</div><div class="pnum">${p++} / ${total} ページ</div></section>`;
+ spots.forEach((s,i)=>{
+  const leak=s.result.includes('あり');
+  h+=`<section class="page"><div class="ptitle">懸念箇所${circled[i]||i+1}散水　${esc(s.place)}</div><div class="frame">${imgOrEmpty(s.photo,'散水写真')}</div><div class="meta">${nl(s.reason)}\n\n${esc(s.time)}</div><p class="result ${leak?'leak':'noleak'}">${esc(s.result)}</p><div class="pnum">${p++} / ${total} ページ</div></section>`;
+  if(s.resultPlace||s.finding||s.resultPhoto){
+   h+=`<section class="page"><div class="ptitle">懸念箇所${circled[i]||i+1}散水結果</div><h2>${esc(s.resultPlace)}</h2><div class="frame">${imgOrEmpty(s.resultPhoto,'結果写真（赤外線・目視）')}</div><div class="meta">${esc(s.confirm)}　確認\n\n${nl(s.finding)}</div><div class="pnum">${p++} / ${total} ページ</div></section>`;
+  }
+ });
+ const list=spots.map((s,i)=>`${circled[i]||i+1}${esc(s.place)}${s.result.includes('あり')?'　漏水あり':''}`).join('<br>');
+ h+=`<section class="page"><div class="ptitle">物件概要・調査結果</div><table>
+ <tr><th>物件名</th><td>${esc(val('property'))}</td></tr><tr><th>所在地</th><td>${esc(val('address'))}</td></tr>
+ <tr><th>建物構造</th><td>${esc(val('structure'))}</td></tr><tr><th>調査年月日</th><td>${esc(val('surveyDate'))}</td></tr>
+ <tr><th>背景・調査範囲</th><td>${nl(val('background'))}</td></tr><tr><th>調査</th><td>${nl(val('method'))}</td></tr>
+ <tr><th>調査個所</th><td>${list}</td></tr></table>
+ <h2 style="margin-top:10mm">漏水箇所に対する見解</h2><div class="meta">${nl(val('opinion'))}</div><div class="pnum">${p++} / ${total} ページ</div></section>`;
+ h+=`<section class="page"><div class="ptitle">最終見解</div><div class="meta">${nl(val('finalOpinion'))}</div>
+ <table style="margin-top:14mm"><tr><th>調査会社</th><td>${esc(val('company'))}</td></tr><tr><th>会社所在地</th><td>${esc(val('companyAddress'))}</td></tr><tr><th>調査人</th><td>${esc(val('inspector'))}</td></tr><tr><th>診断士登録番号</th><td>${esc(val('regNo'))}</td></tr></table>
+ <div class="pnum">${p++} / ${total} ページ</div></section>`;
+ const pv=document.getElementById('preview');pv.innerHTML=h;pv.style.display='block';
+ if(scroll)pv.scrollIntoView({behavior:'smooth'});
+}
+renderSpots();build(false);
+</script></body></html>
