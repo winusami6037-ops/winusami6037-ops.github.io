@@ -45,6 +45,7 @@ li:before{content:"";width:7px;height:7px;background:var(--red);flex:none}
 .js .r{opacity:0;transition:opacity 1.2s}
 .js .r.in{opacity:1}
 footer{border-top:10px solid var(--wood);background:#f3ede8;padding:26px 7vw;font-size:.85rem}
+footer p+p{margin-top:12px}
 footer a{color:var(--red)}
 .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:var(--w);border-top:3px double var(--wood);padding-bottom:env(safe-area-inset-bottom)}
 .bar a{text-align:center;padding:15px;color:var(--ink);text-decoration:none}
@@ -62,12 +63,13 @@ footer a{color:var(--red)}
 <div class="info">
 <p>大阪府和泉市浦田町234-1<br>和泉中央駅から徒歩約20分、駐車場7台</p>
 <p>9:00〜16:00／定休日 日曜〜火曜<br>イートイン・テイクアウト可、お支払いは現金のみ</p>
+<p>価格は店頭・Instagramでご確認ください</p>
 </div>
 <main>
 <section class="r">
 <h2>営業する曜日</h2>
 <div class="week"><span class="x">日</span><span class="x">月</span><span class="x">火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
-<p>年明けは2027年1月13日（水）から営業のご案内です。当日の時間はInstagramでご確認ください。</p>
+<p>2027年は1月13日（水）から営業します。この日の営業時間は、店のInstagramでご確認ください。</p>
 </section>
 <section class="r">
 <div class="pick">
@@ -99,7 +101,12 @@ footer a{color:var(--red)}
 <p>2026年12月9日からのプレオープンを経て、12月16日にグランドオープンしました。</p>
 </section>
 </main>
-<footer>これはホームページ制作の提案用デモです（公式サイトではありません）。知人の小料理屋のサイト <a href="https://chiwa0519.com">chiwa0519.com</a> も実際に公開・運用しています。本制作は制作費0円・月額9,800円・最低6か月で、更新・改善の相談は無制限です。このデモへの感想・制作のご相談は、DMを送ったアカウントへご返信ください。</footer>
+<footer>
+<p>これはホームページ制作の提案用デモです（公式サイトではありません）。知人の小料理屋のサイト <a href="https://chiwa0519.com">chiwa0519.com</a> も実際に公開・運用しています。</p>
+<p><b>制作費0円・月¥9,800・最低6か月（総額¥58,800）・更新・改善・問い合わせ無制限・解約時はサイト非公開</b></p>
+<p>このデモの感想・制作相談は<a href="https://www.instagram.com/chaoandruca/">Instagram @chaoandrucaのDMへ</a></p>
+<p>お店の営業・商品についての確認は<a href="https://www.instagram.com/cake_house_shop/">CAKE HOUSEのInstagram</a>へ</p>
+</footer>
 <nav class="bar">
 <a href="https://www.google.com/maps/search/?api=1&query=大阪府和泉市浦田町234-1">地図</a>
 <a href="https://www.instagram.com/cake_house_shop/">Instagram</a>
@@ -109,6 +116,7 @@ document.documentElement.classList.add('js');
 copy.src=hero.src;
 const bs=document.querySelectorAll('button'),ps=document.querySelectorAll('.p');
 bs.forEach((b,i)=>b.onclick=()=>{
+bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
 ps.forEach((p,j)=>p.hidden=i!==j);
 document.body.style.setProperty('--a',b.dataset.c);
 note.textContent=b.dataset.d;
